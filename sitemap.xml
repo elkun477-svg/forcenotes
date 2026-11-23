@@ -191,6 +191,21 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://elkun477-svg.github.io/forcenotes/trending-30.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://elkun477-svg.github.io/forcenotes/trending-31.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://elkun477-svg.github.io/forcenotes/trending-32.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://elkun477-svg.github.io/forcenotes/certifications.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
