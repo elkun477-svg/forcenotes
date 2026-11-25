@@ -107,6 +107,8 @@ var SEARCH_INDEX = [
   {title:"Salesforce Moves Into Microsoft Copilot With Copilotforce", page:"Trending", url:"trending-30.html"},
   {title:"A Hijacked Third-Party Script Hit Salesforce's Websites. Here's the Lesson", page:"Trending", url:"trending-31.html"},
   {title:"Salesforce Gets a US Government Badge to Sell AI Abroad", page:"Trending", url:"trending-32.html"},
+  {title:"Agentforce Coworker Is Now Included in Starter and Pro Suite", page:"Trending", url:"trending-33.html"},
+  {title:"AI Is Expected to Influence $75.8 Billion of Cyber Week Shopping", page:"Trending", url:"trending-34.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
