@@ -109,6 +109,8 @@ var SEARCH_INDEX = [
   {title:"Salesforce Gets a US Government Badge to Sell AI Abroad", page:"Trending", url:"trending-32.html"},
   {title:"Agentforce Coworker Is Now Included in Starter and Pro Suite", page:"Trending", url:"trending-33.html"},
   {title:"AI Is Expected to Influence $75.8 Billion of Cyber Week Shopping", page:"Trending", url:"trending-34.html"},
+  {title:"Device Flow Logins Stop Working for Connected Apps on November 30", page:"Trending", url:"trending-35.html"},
+  {title:"Salesforce Contact Centre Is Now Live in Australia and New Zealand", page:"Trending", url:"trending-36.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
