@@ -111,6 +111,7 @@ var SEARCH_INDEX = [
   {title:"AI Is Expected to Influence $75.8 Billion of Cyber Week Shopping", page:"Trending", url:"trending-34.html"},
   {title:"Device Flow Logins Stop Working for Connected Apps on November 30", page:"Trending", url:"trending-35.html"},
   {title:"Salesforce Contact Centre Is Now Live in Australia and New Zealand", page:"Trending", url:"trending-36.html"},
+  {title:"Salesforce Switches Off Conga Integrations After Suspicious Activity", page:"Trending", url:"trending-37.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
