@@ -114,6 +114,8 @@ var SEARCH_INDEX = [
   {title:"Salesforce Switches Off Conga Integrations After Suspicious Activity", page:"Trending", url:"trending-37.html"},
   {title:"Spring '27 Moves Sharing Recalculation to the Background", page:"Trending", url:"trending-38.html"},
   {title:"Salesforce Is Cutting Jobs Again. What It Means for Your Career", page:"Trending", url:"trending-39.html"},
+  {title:"SOAP login() Now Needs a Special Permission. Check Your Integrations", page:"Trending", url:"trending-40.html"},
+  {title:"Spring '27 Gives Setup Audit Trail Its Own Permission", page:"Trending", url:"trending-41.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
