@@ -116,6 +116,8 @@ var SEARCH_INDEX = [
   {title:"Salesforce Is Cutting Jobs Again. What It Means for Your Career", page:"Trending", url:"trending-39.html"},
   {title:"SOAP login() Now Needs a Special Permission. Check Your Integrations", page:"Trending", url:"trending-40.html"},
   {title:"Spring '27 Gives Setup Audit Trail Its Own Permission", page:"Trending", url:"trending-41.html"},
+  {title:"Two Old OAuth Login Flows Stop Working on February 20", page:"Trending", url:"trending-42.html"},
+  {title:"Agentforce Coworker Can Now Learn Your Routine Tasks With AI Skills", page:"Trending", url:"trending-43.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
