@@ -126,6 +126,8 @@ var SEARCH_INDEX = [
   {title:"Salesforce Publishes Its Price List for AI Agents in Your Org", page:"Trending", url:"trending-49.html"},
   {title:"SSO Users Without Salesforce MFA Are Losing the Password Back Door", page:"Trending", url:"trending-50.html"},
   {title:"Salesforce Ends Email Verification Exceptions. Check Your Sending Domains", page:"Trending", url:"trending-51.html"},
+  {title:"Salesforce Gives AI Agents Their Own ID Badge and a Shared Memory", page:"Trending", url:"trending-52.html"},
+  {title:"Salesforce Connect's Cross-Org Adapter Must Move to Named Credentials", page:"Trending", url:"trending-53.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
