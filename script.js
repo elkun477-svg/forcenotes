@@ -134,6 +134,7 @@ var SEARCH_INDEX = [
   {title:"Platform Event Triggers Will Roll Back on Errors in Spring '27", page:"Trending", url:"trending-57.html"},
   {title:"Four Einstein Activity Capture Reports Retire in Spring '27", page:"Trending", url:"trending-58.html"},
   {title:"Salesforce Swaps Agentforce Revenue for 'Agentic Work Units' in Q3", page:"Trending", url:"trending-59.html"},
+  {title:"Salesforce Opens AIforce to Lovable, Gamma, Replit and More", page:"Trending", url:"trending-60.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
