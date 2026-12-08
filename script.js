@@ -135,6 +135,8 @@ var SEARCH_INDEX = [
   {title:"Four Einstein Activity Capture Reports Retire in Spring '27", page:"Trending", url:"trending-58.html"},
   {title:"Salesforce Swaps Agentforce Revenue for 'Agentic Work Units' in Q3", page:"Trending", url:"trending-59.html"},
   {title:"Salesforce Opens AIforce to Lovable, Gamma, Replit and More", page:"Trending", url:"trending-60.html"},
+  {title:"Salesforce Plugs Into AWS Quick, With Tableau and Informatica Along", page:"Trending", url:"trending-61.html"},
+  {title:"Slack Can Now Keep Its AI Thinking Inside the EU", page:"Trending", url:"trending-62.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
