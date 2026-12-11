@@ -1039,3 +1039,51 @@ pre.org-only::before{content:"needs a Salesforce org";position:absolute;top:8px;
 .cert-rv-e{margin:8px 0 0;color:var(--ink-soft);line-height:1.6;}
 @media (max-width:900px){.cert-grid,.cert-modes{grid-template-columns:1fr;}.cert-history li{grid-template-columns:1fr;gap:2px;}}
 @media (max-width:600px){.cert-q{padding:16px;}.cert-stem{font-size:16px;}.cert-rv-body{padding-left:14px;}}
+
+/* ---------- data model diagram (inline svg) ---------- */
+/* generated markup: tools/build-datamodel-diagram.js. Everything reads the site tokens, so it follows light and dark. */
+.dm{display:block;width:100%;height:auto;margin:0 auto;}
+.diagram-shell .dm-mobile{display:none;max-width:420px;}
+.diagram-shell:has(.dm){padding:14px;}
+.dm text{font-family:var(--font-body);}
+.dm .dm-dots{opacity:.55;}
+.dm .dm-dot{fill:var(--line);}
+.dm .dm-hub-top{stop-color:var(--accent-soft);}
+.dm .dm-hub-bot{stop-color:var(--surface-2);}
+.dm .c-teal{--c:var(--accent);--cs:var(--accent-soft);}
+.dm .c-cyan{--c:var(--cyan);--cs:var(--cyan-soft);}
+.dm .c-violet{--c:var(--violet);--cs:var(--violet-soft);}
+.dm .c-coral{--c:var(--coral);--cs:var(--coral-soft);}
+.dm .c-gold{--c:var(--gold);--cs:var(--gold-soft);}
+.dm .dm-card{fill:var(--surface-2);stroke:var(--line);stroke-width:1.5;}
+.dm .dm-bar{fill:var(--c);}
+.dm .dm-hub{stroke:var(--accent);stroke-width:1.75;}
+.dm .dm-glow{fill:var(--accent);opacity:.16;}
+.dm .dm-name{font:700 18px var(--font-display);fill:var(--ink);letter-spacing:-.01em;}
+.dm .dm-hub-name{font:700 27px var(--font-display);fill:var(--ink);letter-spacing:-.02em;}
+.dm .dm-desc{font:500 12.5px var(--font-body);fill:var(--ink-soft);}
+.dm .dm-mono{font:500 11px var(--font-mono);fill:var(--ink-soft);}
+.dm .dm-small{font-size:10px;}
+.dm .dm-faint{fill:var(--ink-faint);}
+.dm .dm-kicker{font-size:10px;font-weight:600;letter-spacing:.14em;fill:var(--accent);}
+.dm .dm-tagbg{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;}
+.dm .dm-tagtxt{font-size:10px;font-weight:600;letter-spacing:.09em;fill:var(--accent);}
+.dm .dm-rule{stroke:var(--line);stroke-width:1.25;}
+.dm .dm-fld{fill:var(--surface);stroke:var(--line);stroke-width:1;}
+.dm .dm-fk{fill:var(--cs);stroke:var(--c);stroke-width:1.1;}
+.dm .dm-fk-t{fill:var(--c);font-weight:600;}
+.dm .dm-link{fill:none;stroke:var(--ink-faint);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+.dm .dm-link.dm-md{stroke:var(--gold);stroke-width:3.2;}
+.dm .dm-foot{stroke-width:2;}
+.dm .dm-flow{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 15;animation:dm-dash 1.8s linear infinite;}
+@keyframes dm-dash{to{stroke-dashoffset:-32;}}
+.dm .dm-rel{fill:var(--surface);stroke:var(--ink-faint);stroke-width:1.2;}
+.dm .dm-rel-md{stroke:var(--gold);}
+.dm .dm-rel-t{font-weight:600;fill:var(--ink);}
+.dm .dm-md-t{fill:var(--gold);}
+@media (max-width:700px){
+  .diagram-shell .dm-desktop{display:none;}
+  .diagram-shell .dm-mobile{display:block;}
+  .diagram-shell:has(.dm){padding:10px;}
+}
+@media (prefers-reduced-motion:reduce){.dm .dm-flow{animation:none;display:none;}}
