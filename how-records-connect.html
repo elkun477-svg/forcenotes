@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Salesforce records connect: the Account data model | ForceNotes</title>
+<meta name="description" content="See how Salesforce records connect: an Account is the hub, and Contacts, Opportunities and Cases hang off it as child records. A diagram of the shape behind sharing, automation and reporting.">
+<link rel="canonical" href="https://elkun477-svg.github.io/forcenotes/how-records-connect.html">
+<meta property="og:title" content="How records connect">
+<meta property="og:description" content="See how Salesforce records connect: an Account is the hub, and Contacts, Opportunities and Cases hang off it as child records. A diagram of the shape behind sharing, automation and reporting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elkun477-svg.github.io/forcenotes/how-records-connect.html">
+<meta property="og:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta property="og:site_name" content="ForceNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How records connect">
+<meta name="twitter:description" content="See how Salesforce records connect: an Account is the hub, and Contacts, Opportunities and Cases hang off it as child records. A diagram of the shape behind sharing, automation and reporting.">
+<meta name="twitter:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta name="theme-color" content="#0B0E14">
+<script>try{if(localStorage.getItem("fn-theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json" data-fn="breadcrumb">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ForceNotes",
+      "item": "https://elkun477-svg.github.io/forcenotes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How records connect",
+      "item": "https://elkun477-svg.github.io/forcenotes/how-records-connect.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <a class="brand" href="index.html" aria-label="ForceNotes home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+        <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Learn<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="pillars.html"><strong>Core pillars</strong><span>Six topics, admin to architect</span></a>
+          <a href="roadmap.html"><strong>Study roadmap</strong><span>Three stages, in order</span></a>
+          <a href="how-records-connect.html"><strong>How records connect</strong><span>How records connect</span></a>
+          <a href="design-patterns.html"><strong>Design patterns</strong><span>Apex patterns and SOLID, runnable</span></a>
+          <a href="cheat-sheets.html"><strong>Cheat sheets</strong><span>Limits, SOQL, field types and Flow</span></a>
+          <a href="glossary.html"><strong>Glossary</strong><span>Salesforce terms in plain English</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Practice<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="interview-questions.html"><strong>Interview questions</strong><span>260+ Q&amp;As by level, flashcards</span></a>
+          <a href="certifications.html"><strong>Certification practice</strong><span>Mock exams for nine certifications</span></a>
+          <a href="mock-interview.html"><strong>Mock interview</strong><span>Timed rounds you score yourself</span></a>
+          <a href="scenarios.html"><strong>Scenario walkthroughs</strong><span>Decide what you would do, with feedback</span></a>
+          <a href="study-plans.html"><strong>Study plans</strong><span>30-day and 6-week schedules</span></a>
+          <a href="progress.html"><strong>My progress</strong><span>Scores, weak spots, reviews due</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Code<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="soql-practice.html"><strong>SOQL practice</strong><span>Run queries on sample data</span></a>
+          <a href="apex-practice.html"><strong>Apex practice</strong><span>Write and test code in the browser</span></a>
+          <a href="playground.html"><strong>Try it yourself</strong><span>Run HTML, CSS and JS in your browser</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Read<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="study-notes.html"><strong>Study notes</strong><span>Short worked explanations</span></a>
+          <a href="trending-archive.html"><strong>Trending</strong><span>What's new in the ecosystem</span></a>
+          <a href="release-notes.html"><strong>Release notes</strong><span>What changed, in plain English</span></a>
+          <a href="subscribe.html"><strong>Subscribe</strong><span>One note a week</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="search-toggle" id="searchToggle" aria-label="Open search">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1.4"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="search-toggle theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3.4" stroke="currentColor" stroke-width="1.4"/><path d="M9 1.8V3.4M9 14.6V16.2M1.8 9H3.4M14.6 9H16.2M3.9 3.9L5 5M13 13L14.1 14.1M3.9 14.1L5 13M13 5L14.1 3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 11.2A6 6 0 0 1 6.8 3.5A6 6 0 1 0 14.5 11.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary nav-cta" href="pillars.html">Start learning</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5H16M2 9H16M2 13.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="mobile-menu">
+      <span class="mobile-group">Learn</span>
+      <a href="pillars.html">Core pillars</a>
+      <a href="roadmap.html">Study roadmap</a>
+      <a href="how-records-connect.html">How records connect</a>
+      <a href="design-patterns.html">Design patterns</a>
+      <a href="cheat-sheets.html">Cheat sheets</a>
+      <a href="glossary.html">Glossary</a>
+      <span class="mobile-group">Practice</span>
+      <a href="interview-questions.html">Interview questions</a>
+      <a href="certifications.html">Certification practice</a>
+      <a href="mock-interview.html">Mock interview</a>
+      <a href="scenarios.html">Scenario walkthroughs</a>
+      <a href="study-plans.html">Study plans</a>
+      <a href="progress.html">My progress</a>
+      <span class="mobile-group">Code</span>
+      <a href="soql-practice.html">SOQL practice</a>
+      <a href="apex-practice.html">Apex practice</a>
+      <a href="playground.html">Try it yourself</a>
+      <span class="mobile-group">Read</span>
+      <a href="study-notes.html">Study notes</a>
+      <a href="trending-archive.html">Trending</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="subscribe.html">Subscribe</a>
+    </div>
+  </div>
+</header>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search ForceNotes..." aria-label="Search"/>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="breadcrumb"><a href="index.html">ForceNotes</a> <span class="crumb-sep">&rsaquo;</span> How records connect</div>
+
+  <section class="topic-hero">
+    <span class="eyebrow">Fundamental #1</span>
+    <h1>How records actually connect</h1>
+    <p class="lede">Almost every Salesforce concept, including sharing, automation and reporting, sits on top of this one shape. An Account is the hub; Contacts, Opportunities and Cases hang off it as child records.</p>
+  </section>
+
+  <div class="diagram-shell">
+      <!-- dm-diagram:start (generated by tools/build-datamodel-diagram.js) -->
+<svg class="dm dm-desktop" viewBox="0 0 1000 540" role="img" aria-labelledby="dmd-t dmd-d" preserveAspectRatio="xMidYMid meet">
+  <title id="dmd-t">Account data model</title><desc id="dmd-d">The Account object is the parent record. Contact, Opportunity and Case are each linked to it by a lookup in a one-to-many relationship, and Opportunity Line Item is linked to Opportunity by a master-detail relationship, also one-to-many.</desc><defs>
+    <pattern id="dd-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" class="dm-dot"/></pattern>
+    <linearGradient id="dd-hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="dm-hub-top"/><stop offset="1" class="dm-hub-bot"/></linearGradient>
+    <filter id="dd-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1000" height="540" fill="url(#dd-dots)" class="dm-dots"/><text x="20" y="38" class="dm-mono dm-kicker">HOW TO READ</text>
+  <text x="20" y="62" class="dm-mono dm-faint">Each child record stores its</text>
+  <text x="20" y="80" class="dm-mono dm-faint">parent's Id in a relationship</text>
+  <text x="20" y="98" class="dm-mono dm-faint">field, so one Account can own</text>
+  <text x="20" y="116" class="dm-mono dm-faint">many Contacts, Opportunities</text>
+  <text x="20" y="134" class="dm-mono dm-faint">and Cases.</text><path d="M282 270 V106 Q282 92 296 92 H404" class="dm-link"/><path d="M230 270 H404" class="dm-link"/><path d="M282 270 V434 Q282 448 296 448 H404" class="dm-link"/><path d="M628 270 H748" class="dm-link dm-md"/><path d="M282 270 V106 Q282 92 296 92 H404" class="dm-flow"/><path d="M230 270 H404" class="dm-flow"/><path d="M282 270 V434 Q282 448 296 448 H404" class="dm-flow"/><path d="M628 270 H748" class="dm-flow"/><path d="M242 262 V278" class="dm-link dm-foot"/><path d="M640 262 V278" class="dm-link dm-foot"/><path d="M386 92 L404 83 M386 92 L404 101" class="dm-link dm-foot"/><path d="M386 270 L404 261 M386 270 L404 279" class="dm-link dm-foot"/><path d="M386 448 L404 439 M386 448 L404 457" class="dm-link dm-foot"/><path d="M730 270 L748 261 M730 270 L748 279" class="dm-link dm-foot"/><g class="c-teal"><rect x="20" y="150" width="210" height="240" rx="16" class="dm-glow" filter="url(#dd-blur)"/>
+  <rect x="20" y="150" width="210" height="240" rx="16" class="dm-hub" style="fill:url(#dd-hub)"/>
+  <rect x="36" y="168" width="122" height="20" rx="10" class="dm-tagbg"/>
+  <text x="45" y="182" class="dm-mono dm-tagtxt">STANDARD OBJECT</text>
+  <text x="36" y="224" class="dm-hub-name">Account</text>
+  <text x="36" y="246" class="dm-desc">The parent record</text>
+  <path d="M36 260 H214" class="dm-rule"/>
+  <text x="36" y="284" class="dm-mono">Id</text><text x="214" y="284" text-anchor="end" class="dm-mono dm-faint dm-small">ID</text><text x="36" y="305" class="dm-mono">Name</text><text x="214" y="305" text-anchor="end" class="dm-mono dm-faint dm-small">Text</text><text x="36" y="326" class="dm-mono">Industry</text><text x="214" y="326" text-anchor="end" class="dm-mono dm-faint dm-small">Picklist</text><text x="36" y="347" class="dm-mono">OwnerId</text><text x="214" y="347" text-anchor="end" class="dm-mono dm-faint dm-small">Lookup</text><text x="36" y="368" class="dm-mono">ParentId</text><text x="214" y="368" text-anchor="end" class="dm-mono dm-faint dm-small">Lookup</text></g><g class="c-cyan"><clipPath id="dd-clip1"><rect x="404" y="36" width="224" height="112" rx="14"/></clipPath><rect x="404" y="36" width="224" height="112" rx="14" class="dm-card"/><rect x="404" y="36" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip1)"/><text x="428" y="70" class="dm-name">Contact</text><text x="428" y="92" class="dm-desc">People at the account</text><rect x="428" y="110" width="75" height="24" rx="12" class="dm-fk"/><text x="465.5" y="126" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="511" y="110" width="49" height="24" rx="12" class="dm-fld"/><text x="535.5" y="126" text-anchor="middle" class="dm-mono ">Email</text></g><g class="c-violet"><clipPath id="dd-clip2"><rect x="404" y="214" width="224" height="112" rx="14"/></clipPath><rect x="404" y="214" width="224" height="112" rx="14" class="dm-card"/><rect x="404" y="214" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip2)"/><text x="428" y="248" class="dm-name">Opportunity</text><text x="428" y="270" class="dm-desc">Deals in progress</text><rect x="428" y="288" width="75" height="24" rx="12" class="dm-fk"/><text x="465.5" y="304" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="511" y="288" width="56" height="24" rx="12" class="dm-fld"/><text x="539" y="304" text-anchor="middle" class="dm-mono ">Amount</text></g><g class="c-coral"><clipPath id="dd-clip3"><rect x="404" y="392" width="224" height="112" rx="14"/></clipPath><rect x="404" y="392" width="224" height="112" rx="14" class="dm-card"/><rect x="404" y="392" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip3)"/><text x="428" y="426" class="dm-name">Case</text><text x="428" y="448" class="dm-desc">Support requests</text><rect x="428" y="466" width="75" height="24" rx="12" class="dm-fk"/><text x="465.5" y="482" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="511" y="466" width="56" height="24" rx="12" class="dm-fld"/><text x="539" y="482" text-anchor="middle" class="dm-mono ">Status</text></g><g class="c-gold"><clipPath id="dd-clip4"><rect x="748" y="214" width="236" height="112" rx="14"/></clipPath><rect x="748" y="214" width="236" height="112" rx="14" class="dm-card"/><rect x="748" y="214" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip4)"/><text x="772" y="248" class="dm-name">Opportunity Line Item</text><text x="772" y="270" class="dm-desc">Products on the deal</text><rect x="772" y="288" width="102" height="24" rx="12" class="dm-fk"/><text x="823" y="304" text-anchor="middle" class="dm-mono dm-fk-t">OpportunityId</text><rect x="882" y="288" width="69" height="24" rx="12" class="dm-fld"/><text x="916.5" y="304" text-anchor="middle" class="dm-mono ">Quantity</text></g><text x="343" y="73" text-anchor="middle" class="dm-mono dm-faint dm-small ">lookup</text><rect x="308" y="80" width="70" height="24" rx="12" class="dm-rel "/><text x="343" y="96" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><text x="343" y="251" text-anchor="middle" class="dm-mono dm-faint dm-small ">lookup</text><rect x="308" y="258" width="70" height="24" rx="12" class="dm-rel "/><text x="343" y="274" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><text x="343" y="429" text-anchor="middle" class="dm-mono dm-faint dm-small ">lookup</text><rect x="308" y="436" width="70" height="24" rx="12" class="dm-rel "/><text x="343" y="452" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><text x="686" y="251" text-anchor="middle" class="dm-mono dm-faint dm-small dm-md-t">master-detail</text><rect x="651" y="258" width="70" height="24" rx="12" class="dm-rel dm-rel-md"/><text x="686" y="274" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><g class="dm-legend"><path d="M20 462 H48" class="dm-link"/><text x="58" y="466" class="dm-mono dm-faint">Lookup: child can stand alone</text>
+  <path d="M20 486 H48" class="dm-link dm-md"/><text x="58" y="490" class="dm-mono dm-faint">Master-detail: child needs its parent</text>
+  <path d="M20 510 H36 M36 510 L48 503 M36 510 L48 517" class="dm-link dm-foot"/><text x="58" y="514" class="dm-mono dm-faint">Crow's foot: the "many" side</text></g>
+</svg>
+<svg class="dm dm-mobile" viewBox="0 0 360 740" role="img" aria-labelledby="dmm-t dmm-d" preserveAspectRatio="xMidYMid meet">
+  <title id="dmm-t">Account data model</title><desc id="dmm-d">The Account object is the parent record. Contact, Opportunity and Case are each linked to it by a lookup in a one-to-many relationship, and Opportunity Line Item is linked to Opportunity by a master-detail relationship, also one-to-many.</desc><defs>
+    <pattern id="dm-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" class="dm-dot"/></pattern>
+    <linearGradient id="dm-hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="dm-hub-top"/><stop offset="1" class="dm-hub-bot"/></linearGradient>
+    <filter id="dm-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="360" height="740" fill="url(#dm-dots)" class="dm-dots"/><path d="M40 206 V272 Q40 286 54 286 H72" class="dm-link"/><path d="M40 206 V400 Q40 414 54 414 H72" class="dm-link"/><path d="M40 206 V528 Q40 542 54 542 H72" class="dm-link"/><path d="M96 594 V656 Q96 670 110 670 H132" class="dm-link dm-md"/><path d="M40 206 V272 Q40 286 54 286 H72" class="dm-flow"/><path d="M40 206 V400 Q40 414 54 414 H72" class="dm-flow"/><path d="M40 206 V528 Q40 542 54 542 H72" class="dm-flow"/><path d="M96 594 V656 Q96 670 110 670 H132" class="dm-flow"/><path d="M32 218 H48" class="dm-link dm-foot"/><path d="M88 606 H104" class="dm-link dm-foot"/><path d="M54 286 L72 277 M54 286 L72 295" class="dm-link dm-foot"/><path d="M54 414 L72 405 M54 414 L72 423" class="dm-link dm-foot"/><path d="M54 542 L72 533 M54 542 L72 551" class="dm-link dm-foot"/><path d="M114 670 L132 661 M114 670 L132 679" class="dm-link dm-foot"/><g class="c-teal"><rect x="20" y="16" width="320" height="190" rx="16" class="dm-glow" filter="url(#dm-blur)"/>
+  <rect x="20" y="16" width="320" height="190" rx="16" class="dm-hub" style="fill:url(#dm-hub)"/>
+  <rect x="38" y="34" width="122" height="20" rx="10" class="dm-tagbg"/>
+  <text x="47" y="48" class="dm-mono dm-tagtxt">STANDARD OBJECT</text>
+  <text x="38" y="88" class="dm-hub-name">Account</text>
+  <text x="38" y="108" class="dm-desc">The parent record: one company or customer</text>
+  <path d="M38 122 H322" class="dm-rule"/>
+  <text x="38" y="146" class="dm-mono">Id</text><text x="168" y="146" text-anchor="end" class="dm-mono dm-faint dm-small">ID</text><text x="38" y="166" class="dm-mono">Name</text><text x="168" y="166" text-anchor="end" class="dm-mono dm-faint dm-small">Text</text><text x="38" y="186" class="dm-mono">Industry</text><text x="168" y="186" text-anchor="end" class="dm-mono dm-faint dm-small">Pick</text>
+  <text x="190" y="146" class="dm-mono">OwnerId</text><text x="322" y="146" text-anchor="end" class="dm-mono dm-faint dm-small">Lkp</text><text x="190" y="166" class="dm-mono">ParentId</text><text x="322" y="166" text-anchor="end" class="dm-mono dm-faint dm-small">Lkp</text><text x="190" y="186" class="dm-mono">Type</text><text x="322" y="186" text-anchor="end" class="dm-mono dm-faint dm-small">Pick</text></g><g class="c-cyan"><clipPath id="dm-clip5"><rect x="72" y="234" width="268" height="104" rx="14"/></clipPath><rect x="72" y="234" width="268" height="104" rx="14" class="dm-card"/><rect x="72" y="234" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip5)"/><text x="96" y="268" class="dm-name">Contact</text><text x="324" y="267" text-anchor="end" class="dm-mono dm-faint dm-small">lookup · 1 : many</text><text x="96" y="290" class="dm-desc">People at the account</text><rect x="96" y="300" width="75" height="24" rx="12" class="dm-fk"/><text x="133.5" y="316" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="179" y="300" width="49" height="24" rx="12" class="dm-fld"/><text x="203.5" y="316" text-anchor="middle" class="dm-mono ">Email</text></g><g class="c-coral"><clipPath id="dm-clip6"><rect x="72" y="362" width="268" height="104" rx="14"/></clipPath><rect x="72" y="362" width="268" height="104" rx="14" class="dm-card"/><rect x="72" y="362" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip6)"/><text x="96" y="396" class="dm-name">Case</text><text x="324" y="395" text-anchor="end" class="dm-mono dm-faint dm-small">lookup · 1 : many</text><text x="96" y="418" class="dm-desc">Support requests</text><rect x="96" y="428" width="75" height="24" rx="12" class="dm-fk"/><text x="133.5" y="444" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="179" y="428" width="56" height="24" rx="12" class="dm-fld"/><text x="207" y="444" text-anchor="middle" class="dm-mono ">Status</text></g><g class="c-violet"><clipPath id="dm-clip7"><rect x="72" y="490" width="268" height="104" rx="14"/></clipPath><rect x="72" y="490" width="268" height="104" rx="14" class="dm-card"/><rect x="72" y="490" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip7)"/><text x="96" y="524" class="dm-name">Opportunity</text><text x="324" y="523" text-anchor="end" class="dm-mono dm-faint dm-small">lookup · 1 : many</text><text x="96" y="546" class="dm-desc">Deals in progress</text><rect x="96" y="556" width="75" height="24" rx="12" class="dm-fk"/><text x="133.5" y="572" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="179" y="556" width="56" height="24" rx="12" class="dm-fld"/><text x="207" y="572" text-anchor="middle" class="dm-mono ">Amount</text></g><g class="c-gold"><clipPath id="dm-clip8"><rect x="132" y="618" width="208" height="104" rx="14"/></clipPath><rect x="132" y="618" width="208" height="104" rx="14" class="dm-card"/><rect x="132" y="618" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip8)"/><text x="156" y="652" class="dm-name">Line Item</text><text x="324" y="651" text-anchor="end" class="dm-mono dm-faint dm-small">master-detail</text><text x="156" y="674" class="dm-desc">Products on the deal</text><rect x="156" y="684" width="102" height="24" rx="12" class="dm-fk"/><text x="207" y="700" text-anchor="middle" class="dm-mono dm-fk-t">OpportunityId</text></g><text x="156" y="736" class="dm-mono dm-faint dm-small">1 : many from Opportunity</text>
+</svg>
+<!-- dm-diagram:end -->
+    </div>
+
+  <nav class="pillar-nav">
+    <a href="index.html">&larr; Back to ForceNotes</a>
+    <a class="next" href="data-model-relationships.html">Data model and relationships &rarr;</a>
+  </nav>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+          <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+          <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+          <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+        </div>
+        <p>An independently owned and written study blog covering Salesforce platform fundamentals. Not affiliated with, endorsed by, or sponsored by Salesforce.com.</p>
+        <div class="foot-author">
+          <span class="author-name">Sayed Muneer Mohsin</span>
+          <span class="author-title">Founder &middot; Salesforce Enthusiast</span>
+          <div class="author-links">
+            <a href="https://www.salesforce.com/trailblazer/msayedmuneer" target="_blank" rel="noopener">Trailblazer</a>
+            <a href="https://www.linkedin.com/in/sayed-mohsin-7923a09b/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Study</h4>
+        <a href="pillars.html">Core pillars</a>
+        <a href="how-records-connect.html">How records connect</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="cheat-sheets.html">Cheat sheets</a>
+        <a href="study-plans.html">Study plans</a>
+        <a href="glossary.html">Glossary</a>
+      </div>
+      <div class="foot-col">
+        <h4>Read</h4>
+        <a href="study-notes.html">Latest notes</a>
+        <a href="interview-questions.html">Interview prep</a>
+        <a href="certifications.html">Certification practice</a>
+        <a href="playground.html">Try it yourself</a>
+        <a href="soql-practice.html">SOQL practice</a>
+        <a href="apex-practice.html">Apex practice</a>
+        <a href="mock-interview.html">Mock interview</a>
+        <a href="scenarios.html">Scenario walkthroughs</a>
+        <a href="progress.html">My progress</a>
+        <a href="release-notes.html">Release notes</a>
+        <a href="trending-archive.html">All trending</a>
+        <a href="subscribe.html">Subscribe</a>
+      </div>
+      <div class="foot-col">
+        <h4>Tracks</h4>
+        <a href="platform-crm-basics.html">Administrator</a>
+        <a href="automation.html">App Builder</a>
+        <a href="apex-development.html">Developer</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 ForceNotes. Independently written and maintained.</span>
+      <span>"Salesforce" is a trademark of Salesforce, Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site-config.js"></script>
+<script src="script.js"></script>
+<script src="assistant.js"></script>
+<script src="streak.js"></script>
+</body>
+</html>

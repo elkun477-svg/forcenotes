@@ -508,6 +508,14 @@ var SEARCH_INDEX = [
   run();
 })();
 
+/* ---------- old homepage section links (index.html#pillars and friends) now live on their own pages ---------- */
+(function(){
+  var OLD_HOME_ANCHORS = {pillars:'pillars.html', roadmap:'roadmap.html', 'data-model':'how-records-connect.html', articles:'study-notes.html', subscribe:'subscribe.html', learn:'pillars.html', practice:'interview-questions.html', 'interview-prep':'interview-questions.html', 'cert-promo':'certifications.html'};
+  if(!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
+  var h = location.hash.replace('#','');
+  if(h && OLD_HOME_ANCHORS[h]) location.replace(OLD_HOME_ANCHORS[h]);
+})();
+
 /* ---------- homepage: tabs, chat modal, accordion, collapsed notes ---------- */
 (function(){
   var tabs = [].slice.call(document.querySelectorAll('.seg-tab'));
