@@ -4,11 +4,13 @@
   if(toggle && menu){
     toggle.addEventListener('click', function(){
       var open = menu.classList.toggle('open');
+      document.documentElement.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     menu.querySelectorAll('a').forEach(function(a){
       a.addEventListener('click', function(){
         menu.classList.remove('open');
+        document.documentElement.classList.remove('menu-open');
         toggle.setAttribute('aria-expanded','false');
       });
     });

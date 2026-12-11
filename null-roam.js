@@ -29,7 +29,8 @@
   var toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'null-toggle';
   document.body.appendChild(el); document.body.appendChild(toggle);
 
-  var SIZE = 58, pos = { x: 24, y: 0 }, timer = null, bubT = null, busy = false, lastMouse = null, lastScroll = 0;
+  var SIZE = 58, pos = { x: 24, y: 0 }, timer = null, bubT = null, busy = false, lastMouse = null, dragging = false, talkT = null, moved = false;
+  var POS_KEY = 'fn-null-pos';
   function vw() { return document.documentElement.clientWidth; }
   function vh() { return window.innerHeight; }
   function clamp(x, y) {
@@ -39,21 +40,26 @@
     return { x: Math.max(8, Math.min(maxX, x)), y: Math.max(76, Math.min(maxY, y)) };
   }
   function place(p, walking) { pos = p; el.classList.toggle('walk', !!walking); el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; }
-  function say(t) { bub.textContent = t || QUIPS[Math.floor(Math.random() * QUIPS.length)]; bub.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(function () { bub.classList.remove('on'); }, 3200); }
+  function say(t) {
+    bub.textContent = t || QUIPS[Math.floor(Math.random() * QUIPS.length)];
+    // keep the bubble on screen: lean it right or left near the edges, and drop it below when Null is near the top
+    bub.classList.toggle('left', pos.x < 110); bub.classList.toggle('right', pos.x > vw() - 160 && pos.x >= 110); bub.classList.toggle('below', pos.y < 130);
+    bub.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(function () { bub.classList.remove('on'); }, 3200); }
   function hop() { if (calm) return; el.classList.add('hop'); setTimeout(function () { el.classList.remove('hop'); }, 520); }
   function walkTo(x, y, quip) {
     var p = clamp(x, y); if (p.x < pos.x - 4) flip.style.transform = 'scaleX(-1)'; else if (p.x > pos.x + 4) flip.style.transform = 'scaleX(1)';
     // the bubble must not be mirrored with the bug
     bub.style.transform = 'translateX(-50%)';
     place(p, true); clearTimeout(walkTo._t);
-    walkTo._t = setTimeout(function () { el.classList.remove('walk'); if (quip) say(quip === true ? null : quip); }, calm ? 0 : 1800);
+    walkTo._t = setTimeout(function () { el.classList.remove('walk'); if (quip && !dragging) say(quip === true ? null : quip); }, calm ? 0 : 1800);
   }
   function wander() {
     if (!on() || calm || small.matches || document.hidden || busy) return;
     walkTo(20 + Math.random() * (vw() - 120), 90 + Math.random() * (vh() - 190), Math.random() < 0.45);
   }
 
-  function restPosition() { place(clamp(18, vh() - SIZE - 24), false); }
+  function savedPos() { try { var p = JSON.parse(localStorage.getItem(POS_KEY)); if (p && typeof p.x === 'number' && typeof p.y === 'number') return p; } catch (e) { /* ignore */ } return null; }
+  function restPosition() { var p = savedPos(); place(p ? clamp(p.x, p.y) : clamp(18, vh() - SIZE - 24), false); }
   function apply() {
     var enabled = on();
     el.style.display = enabled ? '' : 'none';
@@ -65,6 +71,39 @@
       if (calm || small.matches) restPosition(); else timer = setInterval(wander, 5200);
     }
   }
+  // Null speaks up now and then on his own, whether or not he is walking
+  function talkLater() {
+    clearTimeout(talkT);
+    talkT = setTimeout(function () {
+      if (on() && !document.hidden && !dragging && !document.documentElement.classList.contains('menu-open')) say();
+      talkLater();
+    }, (calm ? 22000 : 9000) + Math.random() * (calm ? 14000 : 8000));
+  }
+  talkLater();
+
+  // pick him up: press and hold (or just drag) to move him anywhere; he stays where you drop him
+  var grab = null, holdT = null;
+  el.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button > 0) return;
+    grab = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: pos.x, oy: pos.y }; moved = false;
+    try { el.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    holdT = setTimeout(function () { if (grab) startDrag(); }, 300);
+  });
+  function startDrag() { dragging = true; moved = true; clearTimeout(walkTo._t); el.classList.remove('walk'); el.classList.add('drag'); bub.classList.remove('on'); if (navigator.vibrate) { try { navigator.vibrate(12); } catch (err) { /* ignore */ } } }
+  el.addEventListener('pointermove', function (e) {
+    if (!grab || e.pointerId !== grab.id) return;
+    var dx = e.clientX - grab.sx, dy = e.clientY - grab.sy;
+    if (!dragging && Math.hypot(dx, dy) > 8) { clearTimeout(holdT); startDrag(); }
+    if (dragging) { e.preventDefault(); var p = clamp(grab.ox + dx, grab.oy + dy); pos = p; el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; }
+  });
+  function drop(e) {
+    if (!grab || (e && e.pointerId !== grab.id)) return;
+    clearTimeout(holdT); var was = dragging; grab = null; dragging = false; el.classList.remove('drag');
+    try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch (err) { /* ignore */ }
+    if (was) { hop(); say('Whee!'); busy = true; setTimeout(function () { busy = false; }, 4000); }
+  }
+  el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+
   toggle.addEventListener('click', function () { setOn(!on()); apply(); if (on()) { restPosition(); say('Miss me?'); } });
   window.addEventListener('resize', function () { place(clamp(pos.x, pos.y), false); apply(); });
   small.addEventListener && small.addEventListener('change', apply);
@@ -84,11 +123,11 @@
     var cx = pos.x + SIZE / 2, cy = pos.y + SIZE / 2, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.max(1, Math.hypot(dx, dy));
     pl.setAttribute('cx', 87 + dx / d * 4); pl.setAttribute('cy', 66 + dy / d * 4); pr.setAttribute('cx', 117 + dx / d * 4); pr.setAttribute('cy', 66 + dy / d * 4);
   }, { passive: true });
-  el.addEventListener('click', function () { hop(); say(); });
+  el.addEventListener('click', function () { if (moved) { moved = false; return; } hop(); say(); });
   // pointer-events are off except on Null himself, so he never blocks a link
   document.addEventListener('visibilitychange', function () { if (document.hidden) bub.classList.remove('on'); });
 
-  place({ x: 24, y: Math.max(76, vh() - SIZE - 24) }, false);
+  restPosition();
   apply();
   var seen = false; try { seen = sessionStorage.getItem('fn-null-hi') === '1'; sessionStorage.setItem('fn-null-hi', '1'); } catch (e) { /* ignore */ }
   if (on() && !seen) setTimeout(function () { say('Hi, I am Null. I live here.'); hop(); }, 900);
