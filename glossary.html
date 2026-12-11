@@ -24,6 +24,543 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json" data-fn="breadcrumb">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ForceNotes",
+      "item": "https://elkun477-svg.github.io/forcenotes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Glossary",
+      "item": "https://elkun477-svg.github.io/forcenotes/glossary.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" data-fn="page">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "name": "Salesforce glossary: terms explained in plain English",
+  "description": "A searchable A to Z Salesforce glossary: 101 terms such as SOQL, governor limits, Flow, sharing rules and permission sets, explained simply.",
+  "url": "https://elkun477-svg.github.io/forcenotes/glossary.html",
+  "inLanguage": "en",
+  "hasDefinedTerm": [
+    {
+      "@type": "DefinedTerm",
+      "name": "Account",
+      "description": "A company or organisation you do business with. Most other CRM records connect back to one."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Agentforce",
+      "description": "Salesforce's platform for building AI agents that can answer questions and take actions on your data using instructions and tools you configure."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Aggregate query",
+      "description": "A SOQL query that summarises rows with functions such as COUNT, SUM, AVG, MIN and MAX, usually with GROUP BY."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Apex",
+      "description": "Salesforce's Java-like programming language for server-side logic. It runs on the platform and is subject to governor limits."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Apex trigger",
+      "description": "Apex code that runs automatically before or after records are inserted, updated, deleted or undeleted."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "API name",
+      "description": "The unique technical name of an object or field, used in code and formulas. Custom ones end in __c."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "App",
+      "description": "A group of tabs and utilities that together serve a job, such as Sales or Service, chosen from the app launcher."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "AppExchange",
+      "description": "The marketplace where you can find packaged apps and components built by Salesforce partners."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Approval process",
+      "description": "A defined sequence of approval steps a record goes through, with approvers, actions and rules for each stage."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Asynchronous Apex",
+      "description": "Apex that runs outside the user's request, such as future methods, Queueable, Batch and Schedulable classes, usually with higher limits."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Batch Apex",
+      "description": "An Apex class that processes very large numbers of records in smaller chunks, each chunk getting its own set of limits."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Before-save flow",
+      "description": "A record-triggered flow that changes the triggering record before it is written to the database. It is the fastest kind of flow."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Big object",
+      "description": "A storage option for very large volumes of data, such as audit history, with a limited feature set."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Bulkification",
+      "description": "Writing code so it handles many records at once, with queries and DML outside loops, rather than assuming one record at a time."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Business Analyst",
+      "description": "A role that gathers requirements and translates them into solutions. Also the name of a Salesforce certification."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Campaign",
+      "description": "A marketing initiative you track, with members, responses and influenced opportunities."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Case",
+      "description": "A record of a customer question or problem that support tracks until it is resolved."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Change set",
+      "description": "A way to move metadata between related orgs, such as sandbox to production, using the Setup UI."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Chatter",
+      "description": "The built-in social feed for posting updates, files and mentions on records and groups."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Community / Experience Cloud",
+      "description": "A site you build for customers, partners or employees outside your main org, with controlled access to records."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Contact",
+      "description": "A person associated with an account. Contacts can also exist without an account in the right setup."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "CRUD",
+      "description": "Create, Read, Update and Delete: the four basic object-level permissions a user can have."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Custom metadata type",
+      "description": "A configuration table stored as metadata that can be deployed between orgs, ideal for settings and mappings."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Custom object",
+      "description": "An object you create yourself to store data specific to your business."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Dashboard",
+      "description": "A visual page of charts and tables built from reports so you can see the state of the business at a glance."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Data Loader",
+      "description": "A client tool for importing, updating, exporting and deleting large numbers of records."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Data skew",
+      "description": "When a very large number of child records point at one parent or one owner, which can cause locking and slow sharing calculations."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Dependency injection",
+      "description": "Passing an object's collaborators in from outside instead of creating them inside, which makes code easier to test and change."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Deployment",
+      "description": "Moving configuration and code from one org to another, using change sets, the CLI or a CI pipeline."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Developer Console",
+      "description": "A browser tool for writing and debugging Apex, running queries and reading logs."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "DML",
+      "description": "Data Manipulation Language: the operations that change records, namely insert, update, upsert, delete and undelete."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Duplicate rule",
+      "description": "A rule that decides what happens when someone tries to create a record that looks like an existing one."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Einstein",
+      "description": "Salesforce's umbrella name for its AI features embedded in the platform."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Email template",
+      "description": "A reusable email layout with merge fields filled in from record data."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Entitlement",
+      "description": "A record that defines the level of support a customer is owed, such as response times."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Event (platform event)",
+      "description": "A message published by one system or process that others can subscribe to, supporting loosely coupled integrations."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "External ID",
+      "description": "A custom field marked as a record identifier from another system, used to upsert and match records without knowing the Salesforce Id."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Field-level security",
+      "description": "Controls whether each field on an object is visible or editable for a given user."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Flow",
+      "description": "The main declarative automation tool. Flows can be record-triggered, screen-based, scheduled or autolaunched."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Formula field",
+      "description": "A read-only field whose value is calculated from other fields, merge fields and functions."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Future method",
+      "description": "A simple way to run Apex asynchronously by marking a static method with the @future annotation."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Governor limits",
+      "description": "Runtime limits that stop one customer's code using too many shared resources, such as 100 synchronous SOQL queries per transaction."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Hierarchy custom setting",
+      "description": "A configuration object whose values can differ by org, profile or user."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Id (record Id)",
+      "description": "The unique 15 or 18 character identifier of a record. The 18-character form is case-insensitive and safer for integrations."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Idempotent",
+      "description": "An operation that gives the same result however many times you run it, important for safe retries in integrations."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Junction object",
+      "description": "An object with two master-detail relationships that creates a many-to-many link between two other objects."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Lead",
+      "description": "A person or company who has shown interest but is not yet qualified. When qualified, a lead is converted into an account, contact and optionally an opportunity."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Lightning App Builder",
+      "description": "A drag-and-drop tool for composing app, home and record pages from components."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Lightning Web Components (LWC)",
+      "description": "Salesforce's modern UI framework, built on web standards such as custom elements and modules."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Lookup relationship",
+      "description": "A loose link between two objects. The child can exist without the parent and sharing is independent."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Master-detail relationship",
+      "description": "A tight link where the child record is owned by the parent, inherits its sharing and is deleted with it."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Metadata",
+      "description": "The configuration that describes your org, such as objects, fields, flows and page layouts, as opposed to the data in records."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Metadata API",
+      "description": "The API used to retrieve and deploy configuration between orgs and tools."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Multi-org",
+      "description": "Running more than one Salesforce org, often after acquisitions, with decisions about how they share data."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "My Domain",
+      "description": "Your org's own sign-in URL and domain name."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Named credential",
+      "description": "A secure place to store the endpoint and authentication details for a callout, so credentials never sit in code."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "OAuth",
+      "description": "An authorisation standard that lets one system access another on a user's behalf without sharing the password."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Object",
+      "description": "A table-like container for one kind of record, such as Account or Invoice."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Omni-Channel",
+      "description": "A feature that routes work items such as cases and chats to the right available agents."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Opportunity",
+      "description": "A potential sale you are tracking, with an amount, a close date and a stage."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Org",
+      "description": "A single Salesforce instance with its own data, configuration and users."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Org-wide defaults (OWD)",
+      "description": "The baseline record access for each object, set to the most restrictive level any user needs. Other features open access up from here."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Owner",
+      "description": "The user or queue that owns a record. Ownership can drive sharing and reporting."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Package",
+      "description": "A container for metadata that can be installed in other orgs, either managed (by partners) or unlocked (by teams)."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Page layout",
+      "description": "Decides which fields, sections and related lists appear on a record page, and which are required or read-only."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Permission set",
+      "description": "A collection of permissions that adds access on top of a user's profile."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Permission set group",
+      "description": "A bundle of permission sets assigned together, usually matching a job role."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Picklist",
+      "description": "A field where users choose from a defined list of values."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Platform event",
+      "description": "See Event (platform event)."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Process Builder",
+      "description": "The older point-and-click automation tool, now replaced for new work by Flow."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Profile",
+      "description": "A baseline set of permissions and settings, assigned to every user."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Queueable Apex",
+      "description": "An asynchronous Apex interface that supports chaining jobs and passing complex data."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Record type",
+      "description": "Lets different groups see different picklist values and page layouts on the same object."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Record-triggered flow",
+      "description": "A flow that starts automatically when a record is created, updated or deleted."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Relationship",
+      "description": "A link between two objects. Types include lookup, master-detail, many-to-many and hierarchical."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Report",
+      "description": "A saved query over your data, displayed as a table, summary or matrix."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "REST API",
+      "description": "A web API that uses standard HTTP verbs and JSON to create, read, update and delete Salesforce records."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Role",
+      "description": "A position in the role hierarchy. People higher up can generally see records owned by people below them."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Role hierarchy",
+      "description": "A tree of roles that opens record access upwards, so managers can see what their reports own."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Roll-up summary field",
+      "description": "A field on a master record that counts, sums or finds the min or max of its detail records."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Sales Cloud",
+      "description": "The Salesforce product focused on leads, opportunities, accounts and forecasting."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Sandbox",
+      "description": "A copy of your production org, used for building and testing safely. Types include Developer, Developer Pro, Partial Copy and Full."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Schema Builder",
+      "description": "A visual tool for viewing and editing objects, fields and relationships."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Service Cloud",
+      "description": "The Salesforce product focused on cases, knowledge and customer support."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Sharing rule",
+      "description": "Gives access to records beyond the org-wide default based on ownership or field criteria."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "SOAP API",
+      "description": "A web service API that uses XML messages and a WSDL contract."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "SOLID",
+      "description": "Five design principles (single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion) for maintainable code."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "SOQL",
+      "description": "Salesforce Object Query Language: how you read records, similar to SQL but object-oriented, with no joins and limited syntax."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "SOSL",
+      "description": "Salesforce Object Search Language: searches text across multiple objects at once."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Standard object",
+      "description": "An object that ships with Salesforce, such as Account, Contact or Opportunity."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Static resource",
+      "description": "A file such as an image, script or style sheet uploaded to the org for use in pages and components."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Test class",
+      "description": "Apex code that checks other Apex works. Production deployments need 75% code coverage across the org."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Trailhead",
+      "description": "Salesforce's free, hands-on learning platform with modules, projects and badges."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Trigger handler",
+      "description": "A class that holds trigger logic so the trigger itself stays tiny, making the code testable and reusable."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Unlocked package",
+      "description": "A package type that groups metadata for a team to version, install and upgrade between orgs."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "User",
+      "description": "A person with a login to the org, having a profile, optional role, and permission sets."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Validation rule",
+      "description": "A formula that stops a record being saved when it evaluates to true, showing an error message you write."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Visualforce",
+      "description": "The older server-side page framework using markup tags, still found in many orgs but not used for new UI work."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Wire service",
+      "description": "The LWC feature that provisions data to a component reactively from Apex methods or the platform."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "With sharing",
+      "description": "An Apex keyword that makes a class respect the running user's record access instead of running with full access."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "Workflow rule",
+      "description": "The older automation tool for simple field updates and alerts. Replaced by Flow for new work."
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -58,7 +595,9 @@
           <a href="playground.html"><strong>Try it yourself</strong><span>Run HTML, CSS and JS in your browser</span></a>
           <a href="certifications.html"><strong>Certification practice</strong><span>Mock exams for nine certifications</span></a>
           <a href="soql-practice.html"><strong>SOQL practice</strong><span>Run queries on sample data</span></a>
+          <a href="apex-practice.html"><strong>Apex practice</strong><span>Write and test code in the browser</span></a>
           <a href="mock-interview.html"><strong>Mock interview</strong><span>Timed rounds you score yourself</span></a>
+          <a href="scenarios.html"><strong>Scenario walkthroughs</strong><span>Decide what you would do, with feedback</span></a>
           <a href="progress.html"><strong>My progress</strong><span>Scores, weak spots, reviews due</span></a>
           <a href="index.html#ask"><strong>Ask the assistant</strong><span>Research topics with live web search</span></a>
         </div>
@@ -102,7 +641,9 @@
       <a href="playground.html">Try it yourself</a>
       <a href="certifications.html">Certification practice</a>
       <a href="soql-practice.html">SOQL practice</a>
+      <a href="apex-practice.html">Apex practice</a>
       <a href="mock-interview.html">Mock interview</a>
+      <a href="scenarios.html">Scenario walkthroughs</a>
       <a href="progress.html">My progress</a>
       <a href="index.html#ask">Ask the assistant</a>
       <span class="mobile-group">Read</span>
@@ -332,7 +873,9 @@
         <a href="certifications.html">Certification practice</a>
         <a href="playground.html">Try it yourself</a>
         <a href="soql-practice.html">SOQL practice</a>
+        <a href="apex-practice.html">Apex practice</a>
         <a href="mock-interview.html">Mock interview</a>
+        <a href="scenarios.html">Scenario walkthroughs</a>
         <a href="progress.html">My progress</a>
         <a href="release-notes.html">Release notes</a>
         <a href="trending-archive.html">All trending</a>
@@ -355,6 +898,7 @@
 <script src="site-config.js"></script>
 <script src="script.js"></script>
 <script src="assistant.js"></script>
+<script src="streak.js"></script>
 <script>(function(){var f=document.getElementById('glFilter'),items=[].slice.call(document.querySelectorAll('.gl-item')),groups=[].slice.call(document.querySelectorAll('.gl-group')),c=document.getElementById('glCount'),e=document.getElementById('glEmpty');
 function run(){var q=f.value.trim().toLowerCase(),n=0;items.forEach(function(i){var m=!q||i.textContent.toLowerCase().indexOf(q)>-1;i.hidden=!m;if(m)n++;});groups.forEach(function(g){g.hidden=!g.querySelector('.gl-item:not([hidden])');});c.textContent=q?n+' of '+items.length+' terms':items.length+' terms';e.hidden=n>0;}
 f.addEventListener('input',run);run();})();</script>

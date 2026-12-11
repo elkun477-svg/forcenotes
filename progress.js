@@ -2,7 +2,7 @@
 (function () {
   var root = document.getElementById('progressApp');
   if (!root) return;
-  var CERTS = window.FN_CERTS || {}, PLANS = window.FN_PLANS || [], SOQL = window.FN_SOQL_CHALLENGES || [];
+  var CERTS = window.FN_CERTS || {}, PLANS = window.FN_PLANS || [], SOQL = window.FN_SOQL_CHALLENGES || [], APEX = window.FN_APEX_CHALLENGES || [], SCEN = window.FN_SCENARIOS || [];
   var DAY = 86400000;
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
@@ -16,7 +16,8 @@
 
   function render() {
     clear(root);
-    var certStore = get('fn-cert-v1', {}), studied = get('fn-studied-v1', []), soql = get('fn-soql-v1', { solved: {} }), mock = get('fn-mock-v1', { rounds: [] }), plans = get('fn-plans-v1', {});
+    var certStore = get('fn-cert-v1', {}), studied = get('fn-studied-v1', []), soql = get('fn-soql-v1', { solved: {} }), mock = get('fn-mock-v1', { rounds: [] }), plans = get('fn-plans-v1', {}), apexS = get('fn-apex-v1', { solved: {} }), scenS = get('fn-scen-v1', { done: {} }), fc = get('fn-fc-v1', {});
+    var streak = window.fnStreak ? window.fnStreak() : { current: 0, best: 0, doneToday: false, total: 0 };
     var now = Date.now(), totalSeen = 0, totalRight = 0, totalDue = 0, attempts = 0, weak = [], dueByCert = [], certRows = [];
 
     Object.keys(CERTS).forEach(function (id) {
@@ -38,7 +39,9 @@
 
     var rounds = mock.rounds || [], studiedN = studied.length, solvedN = SOQL.filter(function (q) { return soql.solved && soql.solved[q.id]; }).length;
     var planDone = 0, planTotal = 0; PLANS.forEach(function (p) { planTotal += p.steps.length; planDone += p.steps.filter(function (s) { return plans[p.id] && plans[p.id][s.id]; }).length; });
-    var any = totalSeen || studiedN || solvedN || rounds.length || planDone;
+    var apexN = APEX.filter(function (q) { return apexS.solved && apexS.solved[q.id]; }).length, scenN = SCEN.filter(function (q) { return scenS.done && scenS.done[q.id]; }).length;
+    var fcDue = 0; Object.keys(fc).forEach(function (k) { if (fc[k] && fc[k].due && fc[k].due <= now) fcDue++; });
+    var any = totalSeen || studiedN || solvedN || rounds.length || planDone || apexN || scenN || streak.total;
 
     if (!any) {
       var e = el('div', 'pg-empty');
@@ -49,18 +52,22 @@
       e.appendChild(row); root.appendChild(e);
     } else {
       var tiles = el('div', 'pg-tiles');
+      tiles.appendChild(tile(String(streak.current), 'day streak', streak.best ? 'best ' + streak.best + ' · ' + streak.total + ' active day' + (streak.total === 1 ? '' : 's') : ''));
       tiles.appendChild(tile(String(totalSeen), 'exam questions practised', totalSeen ? pct(totalRight, totalSeen) + '% last answered right' : ''));
-      tiles.appendChild(tile(String(totalDue), 'due for review', totalDue ? 'ready now' : 'nothing due'));
+      tiles.appendChild(tile(String(totalDue + fcDue), 'due for review', totalDue + fcDue ? (totalDue + ' exam, ' + fcDue + ' flashcard') : 'nothing due'));
       tiles.appendChild(tile(String(studiedN), 'interview answers studied', ''));
       tiles.appendChild(tile(solvedN + '/' + SOQL.length, 'SOQL challenges solved', ''));
+      tiles.appendChild(tile(apexN + '/' + APEX.length, 'Apex exercises solved', ''));
+      tiles.appendChild(tile(scenN + '/' + SCEN.length, 'scenarios completed', ''));
       tiles.appendChild(tile(String(rounds.length), 'mock interview rounds', rounds.length ? 'last score ' + rounds[rounds.length - 1].score + '%' : ''));
       tiles.appendChild(tile(planTotal ? pct(planDone, planTotal) + '%' : '0%', 'study plan steps done', planDone + ' of ' + planTotal));
       root.appendChild(tiles);
 
-      if (totalDue) {
+      if (totalDue || fcDue) {
         var s1 = section('Due for review today', 'Questions you missed come back after 1, 3 and 7 days. Clear them to lock them in.');
         var ul = el('ul', 'pg-list');
         dueByCert.forEach(function (x) { var li = el('li'); li.appendChild(el('span', '', x.c.name)); var a = el('a', 'btn btn-primary', 'Review ' + x.due + ' now'); a.href = 'certifications.html#' + x.c.id; li.appendChild(a); ul.appendChild(li); });
+        if (fcDue) { var fli = el('li'); fli.appendChild(el('span', '', 'Interview flashcards')); var fa = el('a', 'btn btn-primary', 'Flip ' + fcDue + ' now'); fa.href = 'interview-questions.html?flashcards=due'; fli.appendChild(fa); ul.appendChild(fli); }
         s1.appendChild(ul); root.appendChild(s1);
       }
       if (weak.length) {
@@ -101,6 +108,8 @@
       }
     }
 
+    if (any) root.appendChild(scoreCard({ streak: streak, seen: totalSeen, right: totalRight, soql: solvedN, soqlTotal: SOQL.length, apex: apexN, apexTotal: APEX.length, scen: scenN, scenTotal: SCEN.length, rounds: rounds.length, studied: studiedN }));
+
     /* backup */
     var s6 = section('Back up or move your progress', 'Progress lives only in this browser. Export it to keep a copy, or to move to another device, then import it there.');
     var acts = el('div', 'pg-links'), msg = el('p', 'pg-msg'); msg.setAttribute('aria-live', 'polite');
@@ -138,5 +147,51 @@
     }));
     s6.appendChild(acts); s6.appendChild(file); s6.appendChild(msg); root.appendChild(s6);
   }
+  /* Score card: drawn on a canvas in this browser and downloaded as a PNG. Nothing is uploaded. */
+  function scoreCard(d) {
+    var sec = section('Share your progress', 'Make a picture of your stats to post or keep. It is drawn on your device and nothing is uploaded. Add a name if you like.');
+    var row = el('div', 'pg-links'), lab = el('label', 'visually-hidden', 'Name on the card'); lab.setAttribute('for', 'pgName');
+    var inp = el('input', 'gl-filter'); inp.id = 'pgName'; inp.type = 'text'; inp.maxLength = 40; inp.placeholder = 'Your name (optional)'; inp.autocomplete = 'off';
+    var prof = get('fn-profile-v1', {}); inp.value = typeof prof.name === 'string' ? prof.name : '';
+    row.appendChild(lab); row.appendChild(inp);
+    var canvas = el('canvas', 'pg-card-canvas'); canvas.width = 1200; canvas.height = 630; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'Preview of your progress card');
+    function draw() {
+      var c = canvas.getContext('2d'), W = 1200, H = 630;
+      c.fillStyle = '#0f1720'; c.fillRect(0, 0, W, H);
+      c.fillStyle = '#16212d'; c.fillRect(0, 0, W, 8);
+      var g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#2ee6a6'); g.addColorStop(1, '#5aa9ff'); c.fillStyle = g; c.fillRect(0, 0, W, 8);
+      c.fillStyle = '#e8eef5'; c.font = '700 54px system-ui, -apple-system, Segoe UI, sans-serif'; c.textBaseline = 'alphabetic';
+      c.fillText('My Salesforce practice', 64, 112);
+      c.fillStyle = '#8fa3b8'; c.font = '400 28px system-ui, -apple-system, Segoe UI, sans-serif';
+      var nm = inp.value.trim(); c.fillText(nm ? nm + ' · ' + new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }), 64, 158);
+      var acc = d.seen ? Math.round(d.right / d.seen * 100) + '% right' : 'none yet';
+      var cells = [
+        [String(d.streak.current), 'day streak', 'best ' + Math.max(d.streak.best, d.streak.current)],
+        [String(d.seen), 'exam questions', acc],
+        [d.soql + '/' + d.soqlTotal, 'SOQL challenges', 'solved'],
+        [d.apex + '/' + d.apexTotal, 'Apex exercises', 'solved'],
+        [d.scen + '/' + d.scenTotal, 'scenarios', 'completed'],
+        [String(d.rounds), 'mock interviews', d.studied + ' answers studied']
+      ];
+      cells.forEach(function (x, i) {
+        var cx = 64 + (i % 3) * 372, cy = 215 + Math.floor(i / 3) * 170;
+        c.fillStyle = '#16212d'; c.beginPath(); if (c.roundRect) c.roundRect(cx, cy, 348, 150, 18); else c.rect(cx, cy, 348, 150); c.fill();
+        c.fillStyle = '#2ee6a6'; c.font = '700 64px system-ui, -apple-system, Segoe UI, sans-serif'; c.fillText(x[0], cx + 24, cy + 76);
+        c.fillStyle = '#e8eef5'; c.font = '600 24px system-ui, -apple-system, Segoe UI, sans-serif'; c.fillText(x[1], cx + 24, cy + 112);
+        c.fillStyle = '#8fa3b8'; c.font = '400 20px system-ui, -apple-system, Segoe UI, sans-serif'; c.fillText(x[2], cx + 24, cy + 138);
+      });
+      c.fillStyle = '#e8eef5'; c.font = '700 30px system-ui, -apple-system, Segoe UI, sans-serif'; c.fillText('ForceNotes', 64, 580);
+      c.fillStyle = '#8fa3b8'; c.font = '400 22px system-ui, -apple-system, Segoe UI, sans-serif'; c.fillText('Free Salesforce study notes and practice · ' + location.host, 230, 580);
+    }
+    inp.addEventListener('input', function () { try { localStorage.setItem('fn-profile-v1', JSON.stringify({ name: inp.value.trim() })); } catch (e) { /* ignore */ } draw(); });
+    var acts = el('div', 'pg-links');
+    acts.appendChild(btn('Download card (PNG)', 'btn-primary', function () {
+      draw(); canvas.toBlob(function (b) { if (!b) return; var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'forcenotes-progress-card.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); }, 'image/png');
+    }));
+    acts.appendChild(btn('Print this summary', 'btn-ghost', function () { window.print(); }));
+    sec.appendChild(row); sec.appendChild(canvas); sec.appendChild(acts); draw();
+    return sec;
+  }
+
   render();
 })();

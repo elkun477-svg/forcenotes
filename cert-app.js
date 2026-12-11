@@ -415,6 +415,7 @@
     item.checked = true;
     var cs = certStore(session.cert), r = cs.q[item.q.id] || { s: 0, c: 0 };
     r.s++; var ok = isCorrect(item); track(r, ok); if (ok) r.c++; r.l = ok; r.t = Date.now(); cs.q[item.q.id] = r; saveStore();
+    if (window.fnActivity) window.fnActivity();
     viewQuestion();
   }
   function navigator(summary) {
@@ -466,6 +467,7 @@
     cs.attempts.push({ at: Date.now(), mode: session.mode, right: right, total: total, pct: pct(right, total), secs: secs });
     if (cs.attempts.length > 60) cs.attempts = cs.attempts.slice(-60);
     saveStore(); if (exam) clearExam();
+    if (exam && window.fnActivity) window.fnActivity();
     viewResults(cert, right, total, byDomain, secs, timeUp);
   }
   function viewResults(cert, right, total, byDomain, secs, timeUp) {

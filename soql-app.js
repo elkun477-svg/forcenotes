@@ -67,7 +67,7 @@
     r.rows.forEach(function (row) { var tr = el('tr'); r.columns.forEach(function (c3) { tr.appendChild(cell(row[c3.key])); }); t.appendChild(tr); });
     wrap.appendChild(t); out.appendChild(wrap);
   }
-  function exec() { store.runs = (store.runs || 0) + 1; save(); var res = E.run(input.value); render(res); return res; }
+  function exec() { store.runs = (store.runs || 0) + 1; save(); if (window.fnActivity && store.runs > 1) window.fnActivity(); var res = E.run(input.value); render(res); return res; }
   run.addEventListener('click', exec);
   input.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); exec(); } });
   sel.addEventListener('change', function () { if (sel.value !== '') { input.value = EXAMPLES[+sel.value][1]; sel.value = ''; exec(); } });

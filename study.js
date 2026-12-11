@@ -101,6 +101,31 @@
   var hint = document.getElementById('fcHint');
   var counter = document.getElementById('fcCount');
   var onlyNew = document.getElementById('fcUnstudied');
+  var onlyDue = document.getElementById('fcDue');
+  var dueCount = document.getElementById('fcDueN');
+
+  /* Spaced repetition: a card you mark "Not yet" comes back after 1 day, then 3, then 7, until you get it right each time. */
+  var FCKEY = 'fn-fc-v1', DAY = 86400000, STEPS = [1, 3, 7], fcs = {};
+  try { var rawFc = JSON.parse(localStorage.getItem(FCKEY)); if(rawFc && typeof rawFc === 'object') fcs = rawFc; } catch(e){}
+  function saveFc(){ try { localStorage.setItem(FCKEY, JSON.stringify(fcs)); } catch(e){} }
+  function isDue(id){ var r = fcs[id]; return !!(r && r.due && r.due <= Date.now()); }
+  function track(id, ok){
+    var now = Date.now(), r = fcs[id];
+    if(!ok){ fcs[id] = { b: 0, due: now + DAY * STEPS[0], t: now }; }
+    else if(r && r.due && now >= r.due){
+      r.b = (r.b || 0) + 1; r.t = now;
+      if(r.b >= STEPS.length){ delete r.due; r.b = STEPS.length; } else r.due = now + DAY * STEPS[r.b];
+    }
+    saveFc();
+    if(window.fnActivity) window.fnActivity();
+    refreshDue();
+  }
+  function refreshDue(){
+    if(!dueCount) return;
+    var n = 0; items.forEach(function(i){ if(isDue(i.dataset.qid)) n++; });
+    dueCount.textContent = n;
+  }
+  refreshDue();
   var empty = document.getElementById('fcEmpty');
   var controls = section.querySelector('.fc-controls');
   var deck = [], pos = 0, active = false;
@@ -115,6 +140,7 @@
     deck = visibleItems();
     if(deck.length === 0) deck = items.slice();
     if(onlyNew.checked) deck = deck.filter(function(i){ return !studied[i.dataset.qid]; });
+    if(onlyDue && onlyDue.checked) deck = items.filter(function(i){ return isDue(i.dataset.qid); });
     pos = 0;
     show();
   }
@@ -158,10 +184,20 @@
     pos = (pos + step + deck.length) % deck.length;
     show();
   }
+  function again(){
+    if(!deck.length) return;
+    track(deck[pos].dataset.qid, false);
+    if(onlyDue && onlyDue.checked){
+      deck.splice(pos, 1);
+      if(pos >= deck.length) pos = 0;
+      show();
+    } else move(1);
+  }
   function got(){
     if(!deck.length) return;
+    track(deck[pos].dataset.qid, true);
     setStudied(deck[pos], true);
-    if(onlyNew.checked){
+    if(onlyNew.checked || (onlyDue && onlyDue.checked)){
       deck.splice(pos, 1);
       if(pos >= deck.length) pos = 0;
       show();
@@ -188,7 +224,7 @@
   document.getElementById('fcExit').addEventListener('click', close);
   document.getElementById('fcPrev').addEventListener('click', function(){ move(-1); });
   document.getElementById('fcNext').addEventListener('click', function(){ move(1); });
-  document.getElementById('fcAgain').addEventListener('click', function(){ move(1); });
+  document.getElementById('fcAgain').addEventListener('click', again);
   document.getElementById('fcGot').addEventListener('click', got);
   document.getElementById('fcShuffle').addEventListener('click', function(){
     for(var i = deck.length - 1; i > 0; i--){
@@ -199,6 +235,7 @@
     show();
   });
   onlyNew.addEventListener('change', build);
+  if(onlyDue) onlyDue.addEventListener('change', build);
   card.addEventListener('click', function(e){
     if(e.target.closest('a, pre')) return;
     flip();
@@ -217,4 +254,6 @@
   });
   var qs = document.getElementById('qaSearch');
   if(qs) qs.addEventListener('input', function(){ if(active) build(); });
+  // Deep link from the homepage card: interview-questions.html?flashcards=due
+  if(onlyDue && /[?&]flashcards=due(&|$)/.test(location.search)){ onlyDue.checked = true; open(); }
 })();

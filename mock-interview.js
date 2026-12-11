@@ -116,7 +116,7 @@
       rate.appendChild(el('p', 'mock-rate-label', 'How did your answer compare?'));
       var row = el('div', 'mock-rate-row');
       [['Nailed it', 2, 'good'], ['Partly there', 1, 'mid'], ['Missed it', 0, 'bad']].forEach(function (r) {
-        row.appendChild(btn(r[0], 'btn-ghost rate-' + r[2], function () { it.r = r[1]; stopTimer(); if (s.idx < s.items.length - 1) { s.idx++; show(); } else finish(); }));
+        row.appendChild(btn(r[0], 'btn-ghost rate-' + r[2], function () { it.r = r[1]; if (window.fnActivity) window.fnActivity(); stopTimer(); if (s.idx < s.items.length - 1) { s.idx++; show(); } else finish(); }));
       });
       rate.appendChild(row);
       if (window.fnHighlight) { try { window.fnHighlight(); } catch (e) { /* ignore */ } }

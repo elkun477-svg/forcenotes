@@ -33,6 +33,26 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json" data-fn="breadcrumb">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ForceNotes",
+      "item": "https://elkun477-svg.github.io/forcenotes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Interview Prep",
+      "item": "https://elkun477-svg.github.io/forcenotes/interview-questions.html"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -67,7 +87,9 @@
           <a href="playground.html"><strong>Try it yourself</strong><span>Run HTML, CSS and JS in your browser</span></a>
           <a href="certifications.html"><strong>Certification practice</strong><span>Mock exams for nine certifications</span></a>
           <a href="soql-practice.html"><strong>SOQL practice</strong><span>Run queries on sample data</span></a>
+          <a href="apex-practice.html"><strong>Apex practice</strong><span>Write and test code in the browser</span></a>
           <a href="mock-interview.html"><strong>Mock interview</strong><span>Timed rounds you score yourself</span></a>
+          <a href="scenarios.html"><strong>Scenario walkthroughs</strong><span>Decide what you would do, with feedback</span></a>
           <a href="progress.html"><strong>My progress</strong><span>Scores, weak spots, reviews due</span></a>
           <a href="index.html#ask"><strong>Ask the assistant</strong><span>Research topics with live web search</span></a>
         </div>
@@ -111,7 +133,9 @@
       <a href="playground.html">Try it yourself</a>
       <a href="certifications.html">Certification practice</a>
       <a href="soql-practice.html">SOQL practice</a>
+      <a href="apex-practice.html">Apex practice</a>
       <a href="mock-interview.html">Mock interview</a>
+      <a href="scenarios.html">Scenario walkthroughs</a>
       <a href="progress.html">My progress</a>
       <a href="index.html#ask">Ask the assistant</a>
       <span class="mobile-group">Read</span>
@@ -138,6 +162,7 @@
     <span class="eyebrow">Interview Prep &middot; Updated monthly</span>
     <h1>Salesforce interview questions</h1>
     <p class="lede">304 real questions that come up in Admin, Developer and Architect interviews, across 16 topics from data model and security to Flow, Apex, LWC, integration and AI. Every question is tagged Beginner, Intermediate or Advanced, so you can start at your level. Short, practical answers, scenario questions, coding exercises with working code, and cheat sheets. Click any question to reveal the answer.</p>
+    <!--rv--><p class="rv-badge"><strong>Last reviewed <time datetime="2026-12-11">December 11, 2026</time>.</strong> Answers on Apex security enforcement, sharing keywords and heap limits were updated for Summer ’26 and Winter ’27.</p><!--/rv-->
   </section>
 
   <div class="try-band">
@@ -194,6 +219,7 @@
     <div class="fc-top">
       <span class="fc-count" id="fcCount">Card 1 of 1</span>
       <label class="fc-only"><input type="checkbox" id="fcUnstudied"/> Only cards I haven't studied</label>
+      <label class="fc-only"><input type="checkbox" id="fcDue"/> Only cards due for review (<span id="fcDueN">0</span>)</label>
       <button type="button" class="pg-link-btn" id="fcExit">Back to list</button>
     </div>
     <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Flip card">
@@ -210,7 +236,7 @@
       <button class="btn btn-ghost" id="fcNext" type="button">Next &rarr;</button>
     </div>
     <p class="fc-keys">Keys: <kbd>Space</kbd> flip &middot; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> move &middot; <kbd>G</kbd> got it</p>
-    <div class="fc-empty" id="fcEmpty" hidden><img class="mascot mascot-sm" src="null-bug.svg" alt="" aria-hidden="true"/><p><strong>Nothing left in this deck.</strong> You've studied every card here. Pick another topic or untick "Only cards I haven't studied".</p></div>
+    <div class="fc-empty" id="fcEmpty" hidden><img class="mascot mascot-sm" src="null-bug.svg" alt="" aria-hidden="true"/><p><strong>Nothing left in this deck.</strong> You've gone through every card here, or none are due for review. Pick another topic or untick "Only cards I haven't studied" or "Only cards due for review".</p></div>
   </section>
 
   <div class="prose article-content" style="max-width:760px;">
@@ -1879,7 +1905,9 @@ List&lt;Messaging.SendEmailResult&gt; results =
         <a href="certifications.html">Certification practice</a>
         <a href="playground.html">Try it yourself</a>
         <a href="soql-practice.html">SOQL practice</a>
+        <a href="apex-practice.html">Apex practice</a>
         <a href="mock-interview.html">Mock interview</a>
+        <a href="scenarios.html">Scenario walkthroughs</a>
         <a href="progress.html">My progress</a>
         <a href="release-notes.html">Release notes</a>
         <a href="trending-archive.html">All trending</a>
@@ -1902,6 +1930,7 @@ List&lt;Messaging.SendEmailResult&gt; results =
 <script src="site-config.js"></script>
 <script src="script.js"></script>
 <script src="assistant.js"></script>
+<script src="streak.js"></script>
 <script src="study.js"></script>
 </body>
 </html>

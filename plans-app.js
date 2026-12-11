@@ -50,7 +50,7 @@
     }
     p.steps.forEach(function (s) {
       var li = el('li', 'plan-step'), lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = !!(store[p.id] && store[p.id][s.id]);
-      cb.addEventListener('change', function () { if (!store[p.id]) store[p.id] = {}; if (cb.checked) store[p.id][s.id] = Date.now(); else delete store[p.id][s.id]; save(); refresh(); });
+      cb.addEventListener('change', function () { if (!store[p.id]) store[p.id] = {}; if (cb.checked) { store[p.id][s.id] = Date.now(); if (window.fnActivity) window.fnActivity(); } else delete store[p.id][s.id]; save(); refresh(); });
       lab.appendChild(cb);
       var body = el('span', 'plan-body');
       body.appendChild(el('span', 'plan-day', p.unit + ' ' + s.id.slice(1)));
