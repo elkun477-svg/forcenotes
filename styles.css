@@ -374,7 +374,8 @@ form.sub-form input[type="email"]:focus{outline:2px solid var(--accent);outline-
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding-block:40px 48px;}
-.foot-top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px;}
+.foot-top{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px;}
+.foot-col h4.foot-sub{margin-top:22px;}
 .foot-brand p{color:var(--ink-soft);font-size:13.5px;max-width:34ch;margin-top:10px;}
 .foot-author{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);}
 .foot-author .author-name{display:block;font-family:var(--font-display);font-weight:600;font-size:14.5px;color:var(--ink);}
