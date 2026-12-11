@@ -19,7 +19,7 @@
     'certifications.html': 'Mock exams. I got 74%. The pass mark was 75. Tragic.', 'soql-practice.html': 'Write a query. Do not forget the WHERE.',
     'apex-practice.html': 'I wrote a bug in there. On purpose.', 'scenarios.html': 'Scenarios! Where nothing is ever just a quick fix.',
     'study-notes.html': 'Short notes. My favourite kind.', 'cheat-sheets.html': 'Cheating, but legally.', 'glossary.html': 'Words, but explained nicely.',
-    'subscribe.html': 'One note a week. I will not spam you. I am a bug, not a spammer.', 'progress.html': 'Look at you go.', 'study-plans.html': 'Day 1: panic. Day 2: plan.'
+    'daily-challenge.html': 'Three questions a day. I got two. The third got me.', 'bug-hunt.html': 'My home turf. Mind the bugs.', 'sharing-simulator.html': 'Who can see what? Not me, apparently.', 'flow-practice.html': 'Go with the flow. Mind the loops.', 'subscribe.html': 'One note a week. I will not spam you. I am a bug, not a spammer.', 'progress.html': 'Look at you go.', 'study-plans.html': 'Day 1: panic. Day 2: plan.'
   };
 
   var el = document.createElement('div'); el.className = 'null-roam'; el.setAttribute('aria-hidden', 'true');
@@ -127,6 +127,17 @@
   // pointer-events are off except on Null himself, so he never blocks a link
   document.addEventListener('visibilitychange', function () { if (document.hidden) bub.classList.remove('on'); });
 
+  // new badges earned since the last homepage visit
+  (function () {
+    try {
+      var got = Object.keys(JSON.parse(localStorage.getItem('fn-badges-v1')) || {}), seenRaw = localStorage.getItem('fn-null-badges'), seenIds = seenRaw ? JSON.parse(seenRaw) : null;
+      localStorage.setItem('fn-null-badges', JSON.stringify(got));
+      if (seenIds && got.length) {
+        var fresh = got.filter(function (id) { return seenIds.indexOf(id) === -1; });
+        if (fresh.length) setTimeout(function () { if (!on()) return; hop(); say(fresh.length === 1 ? 'You earned a new badge! I am not crying. You are.' : 'You earned ' + fresh.length + ' new badges since last time!'); }, 2600);
+      }
+    } catch (e) { /* ignore */ }
+  })();
   restPosition();
   apply();
   var seen = false; try { seen = sessionStorage.getItem('fn-null-hi') === '1'; sessionStorage.setItem('fn-null-hi', '1'); } catch (e) { /* ignore */ }

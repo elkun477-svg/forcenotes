@@ -43,6 +43,24 @@
     return b;
   }
   function activity() { if (window.fnActivity) window.fnActivity(); }
+  /* Limits meter: how much of the simulated budget a run used. Real Salesforce also counts SOQL queries (100) and DML statements (150). */
+  function meterRow(label, used, max, note) {
+    var row = el('div', 'meter-row'), top = el('div', 'meter-top');
+    top.appendChild(el('span', '', label)); top.appendChild(el('strong', '', used.toLocaleString('en-US') + ' of ' + max.toLocaleString('en-US')));
+    var track = el('div', 'meter-track'), fill = el('div', 'meter-fill'), p = Math.min(100, used / max * 100);
+    fill.style.width = Math.max(p, used ? 2 : 0) + '%'; if (p >= 90) fill.className = 'meter-fill hot'; else if (p >= 60) fill.className = 'meter-fill warm';
+    track.appendChild(fill); row.appendChild(top); row.appendChild(track); if (note) row.appendChild(el('p', 'meter-note', note)); return row;
+  }
+  function meterBox(r) {
+    if (!r || !r.stats) return null;
+    var b = el('div', 'apex-debug apex-meter'); b.appendChild(el('h4', '', 'Limits meter'));
+    b.appendChild(meterRow('Statements run (stands in for CPU time)', r.steps || 0, r.max || 200000, 'A runaway loop hits this ceiling. Real Apex has a CPU time limit instead of a step count.'));
+    b.appendChild(meterRow('Loop iterations', r.stats.loops, 20000, 'Not a Salesforce limit by itself, but every iteration costs CPU time.'));
+    b.appendChild(meterRow('Method calls', r.stats.calls, 5000));
+    b.appendChild(meterRow('Deepest call stack', r.stats.maxDepth, 300, 'Deep recursion fails with a stack depth error.'));
+    b.appendChild(el('p', 'meter-note', 'This runner has no database, so it cannot count SOQL queries (limit 100) or DML statements (limit 150). Try the limits lab below to see how a loop uses them up.'));
+    return b;
+  }
 
   function runCode() {
     clear(out); activity();
@@ -50,6 +68,7 @@
     if (!r.ok) out.appendChild(errBox(r.error));
     else out.appendChild(el('p', 'soql-meta', 'Ran without errors.'));
     out.appendChild(debugBox(r.debug));
+    var mb = meterBox(r); if (mb) out.appendChild(mb);
   }
   function runTests() {
     if (!active) { out.appendChild(el('p', 'soql-empty', 'Pick an exercise to run its tests.')); return; }
@@ -108,6 +127,29 @@
     updateList();
     if (c) history.replaceState(null, '', '#' + c.id); else history.replaceState(null, '', location.pathname);
   }
+  /* Limits lab: the same job written two ways, against the real per-transaction limits. */
+  (function () {
+    var det = el('details', 'lab-details'); det.id = 'limits-lab'; det.appendChild(el('summary', '', 'Limits lab: why bulkify?'));
+    var box = el('div', 'lab-panel');
+    box.appendChild(el('p', 'lab-note', 'A trigger gets up to 200 records at a time. Slide the number of records and compare two ways of writing the same job. The limits shown are the synchronous per-transaction limits in Salesforce.'));
+    var row = el('div', 'lab-field'); var lab = el('label', '', 'Records in the transaction: '); var val = el('strong', '', '50'); lab.appendChild(val);
+    var sl = el('input'); sl.type = 'range'; sl.min = 1; sl.max = 200; sl.value = 50; sl.setAttribute('aria-label', 'Records in the transaction'); row.appendChild(lab); row.appendChild(sl); box.appendChild(row);
+    var grid = el('div', 'lab-split'); var a = el('div', 'lab-panel'), b = el('div', 'lab-panel'); grid.appendChild(a); grid.appendChild(b); box.appendChild(grid);
+    var codeA = ['for (Opportunity o : Trigger.new) {', '    Account a = [SELECT Id FROM Account WHERE Id = :o.AccountId];', '    update a;', '}'].join('\n');
+    var codeB = ['Set<Id> ids = new Set<Id>();', 'for (Opportunity o : Trigger.new) { ids.add(o.AccountId); }', 'List<Account> accts = [SELECT Id FROM Account WHERE Id IN :ids];', 'update accts;'].join('\n');
+    function draw(n) {
+      val.textContent = n; U2.clear(a); U2.clear(b);
+      a.appendChild(el('h4', '', 'Query and update inside the loop')); var pa = el('pre', 'apex-pre'); pa.textContent = codeA; a.appendChild(pa);
+      a.appendChild(meterRow('SOQL queries', n, 100)); a.appendChild(meterRow('DML statements', n, 150));
+      a.appendChild(el('p', n > 100 ? 'apex-result bad' : 'apex-result good', n > 100 ? 'Fails: too many SOQL queries (101).' : n > 150 ? 'Fails.' : 'Passes, for now. Add records and it breaks.'));
+      b.appendChild(el('h4', '', 'Bulkified: one query, one update')); var pb = el('pre', 'apex-pre'); pb.textContent = codeB; b.appendChild(pb);
+      b.appendChild(meterRow('SOQL queries', 1, 100)); b.appendChild(meterRow('DML statements', 1, 150));
+      b.appendChild(el('p', 'apex-result good', 'Passes at any size, up to 200 records per batch.'));
+    }
+    var U2 = { clear: clear }; sl.addEventListener('input', function () { draw(+sl.value); }); draw(50);
+    det.appendChild(box); side.appendChild(det);
+  })();
+
   var h = location.hash.slice(1), start = CH.filter(function (c) { return c.id === h; })[0] || null;
   select(start);
 })();

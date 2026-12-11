@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salesforce bug hunt: spot the problem in Apex code | ForceNotes</title>
+<meta name="description" content="Spot the bug in short Apex and trigger snippets. Click the faulty line to learn about governor limits, bulkification, null checks, hardcoded IDs and testing. Two snippets are clean.">
+<link rel="canonical" href="https://elkun477-svg.github.io/forcenotes/bug-hunt.html">
+<meta property="og:title" content="Bug hunt">
+<meta property="og:description" content="Spot the bug in short Apex and trigger snippets. Click the faulty line to learn about governor limits, bulkification, null checks, hardcoded IDs and testing. Two snippets are clean.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elkun477-svg.github.io/forcenotes/bug-hunt.html">
+<meta property="og:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta property="og:site_name" content="ForceNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bug hunt">
+<meta name="twitter:description" content="Spot the bug in short Apex and trigger snippets. Click the faulty line to learn about governor limits, bulkification, null checks, hardcoded IDs and testing. Two snippets are clean.">
+<meta name="twitter:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta name="theme-color" content="#0B0E14">
+<script>try{if(localStorage.getItem("fn-theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json" data-fn="breadcrumb">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ForceNotes",
+      "item": "https://elkun477-svg.github.io/forcenotes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bug hunt",
+      "item": "https://elkun477-svg.github.io/forcenotes/bug-hunt.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" data-fn="page">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Salesforce bug hunt: spot the problem in Apex code",
+  "description": "Spot the bug in short Apex and trigger snippets. Click the faulty line to learn about governor limits, bulkification, null checks, hardcoded IDs and testing. Two snippets are clean.",
+  "url": "https://elkun477-svg.github.io/forcenotes/bug-hunt.html",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Code review practice",
+  "educationalUse": "practice",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Sayed Muneer Mohsin"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ForceNotes"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <a class="brand" href="index.html" aria-label="ForceNotes home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+        <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Learn<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="pillars.html"><strong>Core pillars</strong><span>Six topics, admin to architect</span></a>
+          <a href="roadmap.html"><strong>Study roadmap</strong><span>Three stages, in order</span></a>
+          <a href="how-records-connect.html"><strong>How records connect</strong><span>How records connect</span></a>
+          <a href="design-patterns.html"><strong>Design patterns</strong><span>Apex patterns and SOLID, runnable</span></a>
+          <a href="cheat-sheets.html"><strong>Cheat sheets</strong><span>Limits, SOQL, field types and Flow</span></a>
+          <a href="glossary.html"><strong>Glossary</strong><span>Salesforce terms in plain English</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Practice<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="interview-questions.html"><strong>Interview questions</strong><span>260+ Q&amp;As by level, flashcards</span></a>
+          <a href="certifications.html"><strong>Certification practice</strong><span>Mock exams for nine certifications</span></a>
+          <a href="mock-interview.html"><strong>Mock interview</strong><span>Timed rounds you score yourself</span></a>
+          <a href="scenarios.html"><strong>Scenario walkthroughs</strong><span>Decide what you would do, with feedback</span></a>
+          <a href="daily-challenge.html"><strong>Daily challenge</strong><span>Three new questions every day</span></a>
+          <a href="study-plans.html"><strong>Study plans</strong><span>30-day and 6-week schedules</span></a>
+          <a href="progress.html"><strong>My progress</strong><span>Scores, weak spots, reviews due</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Labs<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="sharing-simulator.html"><strong>Sharing simulator</strong><span>Who can see this record, and why?</span></a>
+          <a href="data-model-builder.html"><strong>Data model builder</strong><span>Pick the right relationship type</span></a>
+          <a href="flow-practice.html"><strong>Flow practice</strong><span>Read a flow, pick the right tool</span></a>
+          <a href="bug-hunt.html"><strong>Bug hunt</strong><span>Click the line with the bug</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Code<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="soql-practice.html"><strong>SOQL practice</strong><span>Run queries on sample data</span></a>
+          <a href="apex-practice.html"><strong>Apex practice</strong><span>Write and test code in the browser</span></a>
+          <a href="formula-practice.html"><strong>Formula practice</strong><span>Formulas and validation rules</span></a>
+          <a href="playground.html"><strong>Try it yourself</strong><span>Run HTML, CSS and JS in your browser</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Read<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="study-notes.html"><strong>Study notes</strong><span>Short worked explanations</span></a>
+          <a href="trending-archive.html"><strong>Trending</strong><span>What's new in the ecosystem</span></a>
+          <a href="release-notes.html"><strong>Release notes</strong><span>What changed, in plain English</span></a>
+          <a href="subscribe.html"><strong>Subscribe</strong><span>One note a week</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="search-toggle" id="searchToggle" aria-label="Open search">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1.4"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="search-toggle theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3.4" stroke="currentColor" stroke-width="1.4"/><path d="M9 1.8V3.4M9 14.6V16.2M1.8 9H3.4M14.6 9H16.2M3.9 3.9L5 5M13 13L14.1 14.1M3.9 14.1L5 13M13 5L14.1 3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 11.2A6 6 0 0 1 6.8 3.5A6 6 0 1 0 14.5 11.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary nav-cta" href="pillars.html">Start learning</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5H16M2 9H16M2 13.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="mobile-menu">
+      <span class="mobile-group">Learn</span>
+      <a href="pillars.html">Core pillars</a>
+      <a href="roadmap.html">Study roadmap</a>
+      <a href="how-records-connect.html">How records connect</a>
+      <a href="design-patterns.html">Design patterns</a>
+      <a href="cheat-sheets.html">Cheat sheets</a>
+      <a href="glossary.html">Glossary</a>
+      <span class="mobile-group">Practice</span>
+      <a href="interview-questions.html">Interview questions</a>
+      <a href="certifications.html">Certification practice</a>
+      <a href="mock-interview.html">Mock interview</a>
+      <a href="scenarios.html">Scenario walkthroughs</a>
+      <a href="daily-challenge.html">Daily challenge</a>
+      <a href="study-plans.html">Study plans</a>
+      <a href="progress.html">My progress</a>
+      <span class="mobile-group">Labs</span>
+      <a href="sharing-simulator.html">Sharing simulator</a>
+      <a href="data-model-builder.html">Data model builder</a>
+      <a href="flow-practice.html">Flow practice</a>
+      <a href="bug-hunt.html">Bug hunt</a>
+      <span class="mobile-group">Code</span>
+      <a href="soql-practice.html">SOQL practice</a>
+      <a href="apex-practice.html">Apex practice</a>
+      <a href="formula-practice.html">Formula practice</a>
+      <a href="playground.html">Try it yourself</a>
+      <span class="mobile-group">Read</span>
+      <a href="study-notes.html">Study notes</a>
+      <a href="trending-archive.html">Trending</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="subscribe.html">Subscribe</a>
+    </div>
+  </div>
+</header>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search ForceNotes..." aria-label="Search"/>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="breadcrumb"><a href="index.html">ForceNotes</a> <span class="crumb-sep">&rsaquo;</span> Bug hunt</div>
+
+  <section class="topic-hero">
+    <span class="eyebrow">With Null</span>
+    <h1>Bug hunt</h1>
+    <p class="lede">Twelve short snippets, usually with one flaw. Click the line you think is wrong, or say the code is fine. Null has seen all of these in real orgs.</p>
+  </section>
+
+  <div class="callout"><strong>Two of the twelve are clean.</strong> Part of the skill is knowing when not to change something. Every answer explains the problem and shows a safer version.</div>
+
+  <div id="bugApp"><noscript><p>This tool needs JavaScript. Please turn it on to use it.</p></noscript></div>
+
+  <nav class="pillar-nav">
+    <a href="index.html">&larr; Back to ForceNotes</a>
+    <a class="next" href="apex-practice.html">Apex practice &rarr;</a>
+  </nav>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+          <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+          <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+          <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+        </div>
+        <p>An independently owned and written study blog covering Salesforce platform fundamentals. Not affiliated with, endorsed by, or sponsored by Salesforce.com.</p>
+        <div class="foot-author">
+          <span class="author-name">Sayed Muneer Mohsin</span>
+          <span class="author-title">Founder &middot; Salesforce Enthusiast</span>
+          <div class="author-links">
+            <a href="https://www.salesforce.com/trailblazer/msayedmuneer" target="_blank" rel="noopener">Trailblazer</a>
+            <a href="https://www.linkedin.com/in/sayed-mohsin-7923a09b/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Study</h4>
+        <a href="pillars.html">Core pillars</a>
+        <a href="how-records-connect.html">How records connect</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="cheat-sheets.html">Cheat sheets</a>
+        <a href="study-plans.html">Study plans</a>
+        <a href="glossary.html">Glossary</a>
+      </div>
+      <div class="foot-col">
+        <h4>Read</h4>
+        <a href="study-notes.html">Latest notes</a>
+        <a href="interview-questions.html">Interview prep</a>
+        <a href="certifications.html">Certification practice</a>
+        <a href="playground.html">Try it yourself</a>
+        <a href="soql-practice.html">SOQL practice</a>
+        <a href="apex-practice.html">Apex practice</a>
+        <a href="formula-practice.html">Formula practice</a>
+        <a href="bug-hunt.html">Bug hunt</a>
+        <a href="mock-interview.html">Mock interview</a>
+        <a href="scenarios.html">Scenario walkthroughs</a>
+        <a href="daily-challenge.html">Daily challenge</a>
+        <a href="flow-practice.html">Flow practice</a>
+        <a href="progress.html">My progress</a>
+        <a href="release-notes.html">Release notes</a>
+        <a href="trending-archive.html">All trending</a>
+        <a href="subscribe.html">Subscribe</a>
+      </div>
+      <div class="foot-col">
+        <h4>Tracks</h4>
+        <a href="platform-crm-basics.html">Administrator</a>
+        <a href="automation.html">App Builder</a>
+        <a href="apex-development.html">Developer</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 ForceNotes. Independently written and maintained.</span>
+      <span>"Salesforce" is a trademark of Salesforce, Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site-config.js"></script>
+<script src="script.js"></script>
+<script src="assistant.js"></script>
+<script src="streak.js"></script>
+<script src="badges.js"></script>
+<script src="lab-ui.js"></script>
+<script src="bughunt-data.js"></script>
+<script src="bughunt-app.js"></script>
+</body>
+</html>

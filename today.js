@@ -20,12 +20,20 @@
   var fc = get('fn-fc-v1', {}), fcDue = 0;
   Object.keys(fc).forEach(function (k) { if (fc[k] && fc[k].due && fc[k].due <= now) fcDue++; });
   if (fcDue) tasks.push({ href: 'interview-questions.html?flashcards=due', t: 'Flip ' + fcDue + ' interview flashcard' + (fcDue === 1 ? '' : 's'), d: 'Cards you marked "Not yet" are ready to try again.' });
+  // daily challenge, once a day
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var nd = new Date(), todayKey = nd.getFullYear() + '-' + pad(nd.getMonth() + 1) + '-' + pad(nd.getDate());
+  if (!((get('fn-daily-v1', { days: {} }).days || {})[todayKey])) tasks.push({ href: 'daily-challenge.html', t: 'Daily challenge', d: 'Three new questions, the same for everyone today. About 2 minutes.' });
+  function left(key, total) { return Object.keys((get(key, { solved: {} }).solved) || {}).length < total; }
   // 3. rotate through the hands-on practice so each day feels different
   var soql = get('fn-soql-v1', { solved: {} }).solved || {}, apex = get('fn-apex-v1', { solved: {} }).solved || {}, scen = get('fn-scen-v1', { done: {} }).done || {};
   function next(list, done) { for (var i = 0; i < list.length; i++) if (!done[list[i].id]) return list[i]; return null; }
   var cand = [
     function () { var c = next(T.soql, soql); return c && { href: 'soql-practice.html#' + c.id, t: 'SOQL challenge: ' + c.title, d: 'Write one query. About 5 minutes.' }; },
     function () { var c = next(T.apex, apex); return c && { href: 'apex-practice.html#' + c.id, t: 'Apex exercise: ' + c.title, d: 'Write a short method and run its tests. About 8 minutes.' }; },
+    function () { return left('fn-bug-v1', 12) && { href: 'bug-hunt.html', t: 'Bug hunt: find the flaw', d: 'Click the faulty line in a short snippet. About 3 minutes.' }; },
+    function () { return left('fn-formula-v1', 12) && { href: 'formula-practice.html', t: 'Formula practice', d: 'Write one formula or validation rule. About 5 minutes.' }; },
+    function () { return left('fn-flow-v1', 16) && { href: 'flow-practice.html', t: 'Flow practice: what happens?', d: 'Read a small flow and predict the result. About 3 minutes.' }; },
     function () { var c = next(T.scen, scen); return c && { href: 'scenarios.html#' + c.id, t: 'Scenario: ' + c.title, d: 'Three decisions with feedback. About ' + c.time + '.' }; }
   ];
   var start = Math.floor(now / DAY) % cand.length;

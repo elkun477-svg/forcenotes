@@ -25,6 +25,6 @@
     var week = 0, weekDays = []; for (var i = 6; i >= 0; i--) { var x = new Date(d); x.setDate(x.getDate() - i); var on = !!s.days[dayKey(x)]; weekDays.push(on); if (on) week++; }
     return { current: cur, best: Math.max(best, cur), doneToday: doneToday, week: week, weekDays: weekDays, total: keys.length };
   }
-  window.fnActivity = function () { var s = load(), k = dayKey(new Date()); s.days[k] = (s.days[k] || 0) + 1; save(s); };
+  window.fnActivity = function () { var s = load(), k = dayKey(new Date()); s.days[k] = (s.days[k] || 0) + 1; save(s); if (window.fnBadgeCheck) window.fnBadgeCheck(); };
   window.fnStreak = stats;
 })();

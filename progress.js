@@ -41,7 +41,8 @@
     var planDone = 0, planTotal = 0; PLANS.forEach(function (p) { planTotal += p.steps.length; planDone += p.steps.filter(function (s) { return plans[p.id] && plans[p.id][s.id]; }).length; });
     var apexN = APEX.filter(function (q) { return apexS.solved && apexS.solved[q.id]; }).length, scenN = SCEN.filter(function (q) { return scenS.done && scenS.done[q.id]; }).length;
     var fcDue = 0; Object.keys(fc).forEach(function (k) { if (fc[k] && fc[k].due && fc[k].due <= now) fcDue++; });
-    var any = totalSeen || studiedN || solvedN || rounds.length || planDone || apexN || scenN || streak.total;
+    var bs = window.FN_BADGES ? window.FN_BADGES.stats() : null, BT = window.FN_BADGES ? window.FN_BADGES.totals : {};
+    var any = (bs && (bs.share || bs.formula || bs.bug || bs.flow || bs.dm || bs.dailyDays)) || totalSeen || studiedN || solvedN || rounds.length || planDone || apexN || scenN || streak.total;
 
     if (!any) {
       var e = el('div', 'pg-empty');
@@ -61,6 +62,14 @@
       tiles.appendChild(tile(scenN + '/' + SCEN.length, 'scenarios completed', ''));
       tiles.appendChild(tile(String(rounds.length), 'mock interview rounds', rounds.length ? 'last score ' + rounds[rounds.length - 1].score + '%' : ''));
       tiles.appendChild(tile(planTotal ? pct(planDone, planTotal) + '%' : '0%', 'study plan steps done', planDone + ' of ' + planTotal));
+      if (bs) {
+        tiles.appendChild(tile(bs.formula + '/' + BT.formula, 'formula challenges solved', ''));
+        tiles.appendChild(tile(bs.bug + '/' + BT.bug, 'bugs found', ''));
+        tiles.appendChild(tile(bs.flow + '/' + BT.flow, 'flow questions right', ''));
+        tiles.appendChild(tile(bs.share + '/' + BT.share, 'sharing goals met', ''));
+        tiles.appendChild(tile(bs.dm + '/' + BT.dm, 'data model choices right', ''));
+        tiles.appendChild(tile(String(bs.dailyDays), 'daily challenges played', bs.dailyPerfect ? bs.dailyPerfect + ' perfect' : ''));
+      }
       root.appendChild(tiles);
 
       if (totalDue || fcDue) {
@@ -108,6 +117,12 @@
       }
     }
 
+    if (any && window.FN_BADGES) {
+      var sb = section('Badges', 'Milestones you earn as you practise. They are worked out from the progress saved on this device.'); sb.id = 'badges';
+      var got = window.FN_BADGES.earned(), nb = 0, grid = el('div', 'pg-badges');
+      window.FN_BADGES.all.forEach(function (b) { var on = !!got[b.id]; if (on) nb++; var c = el('div', 'pg-badge' + (on ? '' : ' locked')); c.appendChild(el('span', 'badge-mark', b.mark)); var t = el('div'); t.appendChild(el('strong', '', b.name)); t.appendChild(el('span', '', b.desc)); c.appendChild(t); grid.appendChild(c); });
+      sb.appendChild(el('p', 'cert-note', nb + ' of ' + window.FN_BADGES.all.length + ' earned.')); sb.appendChild(grid); root.appendChild(sb);
+    }
     if (any) root.appendChild(scoreCard({ streak: streak, seen: totalSeen, right: totalRight, soql: solvedN, soqlTotal: SOQL.length, apex: apexN, apexTotal: APEX.length, scen: scenN, scenTotal: SCEN.length, rounds: rounds.length, studied: studiedN }));
 
     /* backup */

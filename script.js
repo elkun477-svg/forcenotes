@@ -197,7 +197,19 @@ var SEARCH_INDEX = [
   {title:"Data management basics", page:"Platform & CRM basics", url:"platform-crm-basics.html#data-management"},
   {title:"The layered model, in the order it's evaluated", page:"Security & sharing model", url:"security-sharing.html#security-model"},
   {title:"Profiles vs permission sets", page:"Security & sharing model", url:"security-sharing.html#profiles-permsets"},
-  {title:"Field-level security", page:"Security & sharing model", url:"security-sharing.html#field-level-security"}
+  {title:"Field-level security", page:"Security & sharing model", url:"security-sharing.html#field-level-security"},
+  {title:"Sharing simulator: who can see this record?", page:"Sharing simulator", url:"sharing-simulator.html"},
+  {title:"Org-wide defaults, role hierarchy and sharing rules, hands-on", page:"Sharing simulator", url:"sharing-simulator.html"},
+  {title:"Formula and validation rule practice", page:"Formula practice", url:"formula-practice.html"},
+  {title:"Validation rule practice: write a rule that blocks a save", page:"Formula practice", url:"formula-practice.html#v1"},
+  {title:"Bug hunt: spot the problem in Apex code", page:"Bug hunt", url:"bug-hunt.html"},
+  {title:"SOQL in a loop and governor limit mistakes", page:"Bug hunt", url:"bug-hunt.html#b1"},
+  {title:"Flow practice: read a flow and say what happens", page:"Flow practice", url:"flow-practice.html"},
+  {title:"Which automation tool? Flow, approval process, validation rule or Apex", page:"Flow practice", url:"flow-practice.html#pk1"},
+  {title:"Data model builder: lookup vs master-detail", page:"Data model builder", url:"data-model-builder.html"},
+  {title:"Many-to-many relationships and junction objects, hands-on", page:"Data model builder", url:"data-model-builder.html#dm3"},
+  {title:"Daily challenge: three new questions every day", page:"Daily challenge", url:"daily-challenge.html"},
+  {title:"Badges and milestones", page:"My progress", url:"progress.html#badges"}
 ];
 
 (function(){
@@ -207,13 +219,69 @@ var SEARCH_INDEX = [
   var results = document.getElementById('searchResults');
   if(!toggle || !overlay || !input || !results) return;
 
+  /* Command palette: Ctrl+K (or Cmd+K) on any page. Empty box shows recent pages and quick jumps. */
+  var JUMPS = [
+    {title:"Daily challenge", page:"Practice", url:"daily-challenge.html"},
+    {title:"Interview questions and flashcards", page:"Practice", url:"interview-questions.html"},
+    {title:"Certification practice", page:"Practice", url:"certifications.html"},
+    {title:"Mock interview", page:"Practice", url:"mock-interview.html"},
+    {title:"Scenario walkthroughs", page:"Practice", url:"scenarios.html"},
+    {title:"Sharing simulator", page:"Labs", url:"sharing-simulator.html"},
+    {title:"Flow practice", page:"Labs", url:"flow-practice.html"},
+    {title:"Data model builder", page:"Labs", url:"data-model-builder.html"},
+    {title:"Bug hunt", page:"Labs", url:"bug-hunt.html"},
+    {title:"SOQL practice", page:"Code", url:"soql-practice.html"},
+    {title:"Apex practice", page:"Code", url:"apex-practice.html"},
+    {title:"Formula practice", page:"Code", url:"formula-practice.html"},
+    {title:"Cheat sheets", page:"Learn", url:"cheat-sheets.html"},
+    {title:"My progress and badges", page:"Practice", url:"progress.html"}
+  ];
+  var RKEY = 'fn-recent-v1', active = -1, shown = [];
+  function recent(){ try { var r = JSON.parse(localStorage.getItem(RKEY)); return Array.isArray(r) ? r : []; } catch(e){ return []; } }
+  function remember(item){
+    var r = recent().filter(function(x){ return x.url !== item.url; });
+    r.unshift({title:item.title, page:item.page, url:item.url});
+    try { localStorage.setItem(RKEY, JSON.stringify(r.slice(0, 5))); } catch(e){}
+  }
+  function row(item, idx){
+    var a = document.createElement('a');
+    a.href = item.url;
+    var titleEl = document.createElement('span'); titleEl.textContent = item.title;
+    var pageEl = document.createElement('span'); pageEl.className = 'res-page'; pageEl.textContent = item.page;
+    a.appendChild(titleEl); a.appendChild(pageEl);
+    a.addEventListener('click', function(){ remember(item); });
+    a.addEventListener('mousemove', function(){ setActive(idx); });
+    return a;
+  }
+  function head(text){ var h = document.createElement('div'); h.className = 'res-head'; h.textContent = text; return h; }
+  function setActive(i){
+    var links = results.querySelectorAll('a');
+    if(!links.length){ active = -1; return; }
+    active = (i + links.length) % links.length;
+    [].forEach.call(links, function(l, n){ l.classList.toggle('res-active', n === active); });
+    if(links[active].scrollIntoView) links[active].scrollIntoView({block:'nearest'});
+  }
   function render(query){
     var q = query.trim().toLowerCase();
-    results.innerHTML = '';
-    if(!q) return;
-    var matches = SEARCH_INDEX.filter(function(item){
-      return item.title.toLowerCase().indexOf(q) !== -1 || item.page.toLowerCase().indexOf(q) !== -1;
-    }).slice(0, 8);
+    results.innerHTML = ''; shown = []; active = -1;
+    if(!q){
+      var rec = recent();
+      if(rec.length){ results.appendChild(head('Recent')); rec.forEach(function(it){ results.appendChild(row(it, shown.length)); shown.push(it); }); }
+      results.appendChild(head('Jump to'));
+      JUMPS.forEach(function(it){ results.appendChild(row(it, shown.length)); shown.push(it); });
+      setActive(0);
+      return;
+    }
+    var pool = JUMPS.concat(SEARCH_INDEX);
+    var seen = {};
+    var matches = pool.map(function(item){
+      var t = item.title.toLowerCase(), p = item.page.toLowerCase(), score = 0;
+      if(t.indexOf(q) === 0) score = 3; else if(t.indexOf(q) !== -1) score = 2; else if(p.indexOf(q) !== -1) score = 1;
+      return {item:item, score:score};
+    }).filter(function(m){
+      if(!m.score || seen[m.item.url + m.item.title]) return false;
+      seen[m.item.url + m.item.title] = 1; return true;
+    }).sort(function(a, b){ return b.score - a.score; }).slice(0, 8);
     if(matches.length === 0){
       var empty = document.createElement('div');
       empty.className = 'search-empty';
@@ -221,41 +289,51 @@ var SEARCH_INDEX = [
       results.appendChild(empty);
       return;
     }
-    matches.forEach(function(item){
-      var a = document.createElement('a');
-      a.href = item.url;
-      var titleEl = document.createElement('span');
-      titleEl.textContent = item.title;
-      var pageEl = document.createElement('span');
-      pageEl.className = 'res-page';
-      pageEl.textContent = item.page;
-      a.appendChild(titleEl);
-      a.appendChild(pageEl);
-      results.appendChild(a);
-    });
+    matches.forEach(function(m){ results.appendChild(row(m.item, shown.length)); shown.push(m.item); });
+    setActive(0);
   }
+  var hint = document.createElement('div');
+  hint.className = 'search-kbd';
+  hint.textContent = 'Up and down to move, Enter to open, Esc to close';
+  results.parentNode.insertBefore(hint, results.nextSibling);
 
   function openSearch(){
     overlay.hidden = false;
     input.value = '';
-    results.innerHTML = '';
+    render('');
     setTimeout(function(){ input.focus(); }, 0);
   }
-  function closeSearch(){
-    overlay.hidden = true;
-  }
+  function closeSearch(){ overlay.hidden = true; }
 
   toggle.addEventListener('click', openSearch);
   overlay.addEventListener('click', function(e){ if(e.target === overlay) closeSearch(); });
   input.addEventListener('input', function(){ render(input.value); });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown'){ e.preventDefault(); setActive(active + 1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); setActive(active - 1); }
+    else if(e.key === 'Enter'){
+      var item = shown[active];
+      if(item){ e.preventDefault(); remember(item); location.href = item.url; }
+    }
+  });
   document.addEventListener('keydown', function(e){
     if((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)){
       e.preventDefault();
-      var hero = document.getElementById('heroSearch');
-      if(hero){ hero.focus(); hero.select(); } else { openSearch(); }
+      if(overlay.hidden) openSearch(); else closeSearch();
     }
     if(e.key === 'Escape' && !overlay.hidden){ closeSearch(); }
   });
+})();
+
+(function(){
+  /* Print or save as PDF button on the pages people print most */
+  if(!/(cheat-sheets|glossary|study-plans)\.html$/.test(location.pathname)) return;
+  var lede = document.querySelector('.topic-hero .lede');
+  if(!lede || !lede.parentNode) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn btn-ghost print-btn'; b.textContent = 'Print or save as PDF';
+  b.addEventListener('click', function(){ window.print(); });
+  lede.parentNode.insertBefore(b, lede.nextSibling);
 })();
 
 (function(){

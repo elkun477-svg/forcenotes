@@ -14,6 +14,29 @@
   function btn(text, cls, fn) { var b = el('button', 'btn ' + (cls || 'btn-ghost'), text); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; }
 
   var bank = null, session = null, timerId = 0;
+  // same id scheme as the flashcards on interview-questions.html, so a missed answer comes back as a due flashcard
+  function hash(str) { var h = 5381; for (var i = 0; i < str.length; i++) { h = ((h << 5) + h + str.charCodeAt(i)) | 0; } return 'q' + (h >>> 0).toString(36); }
+  function markCard(id, ok) {
+    var FC = 'fn-fc-v1', DAY = 86400000, STEPS = [1, 3, 7], fcs = {}, now = Date.now();
+    try { var raw = JSON.parse(localStorage.getItem(FC)); if (raw && typeof raw === 'object') fcs = raw; } catch (e) { /* ignore */ }
+    var r = fcs[id];
+    if (!ok) fcs[id] = { b: 0, due: now + DAY * STEPS[0], t: now };
+    else if (r && r.due && now >= r.due) { r.b = (r.b || 0) + 1; r.t = now; if (r.b >= STEPS.length) { delete r.due; r.b = STEPS.length; } else r.due = now + DAY * STEPS[r.b]; }
+    try { localStorage.setItem(FC, JSON.stringify(fcs)); } catch (e) { /* ignore */ }
+  }
+  function keyPoints(src) {
+    var node = src.cloneNode(true); [].forEach.call(node.querySelectorAll('pre'), function (p) { p.remove(); });   // code samples are not key points
+    var lis = node.querySelectorAll('li'), pts = [];
+    if (lis.length >= 2) { [].forEach.call(lis, function (li) { var t = li.textContent.replace(/s+/g, ' ').trim(); if (t.length >= 12) pts.push(t); }); }
+    else { var txt = node.textContent.replace(/s+/g, ' ').trim(), m = txt.match(/[^.!?]+[.!?]+/g) || []; m.forEach(function (x) { x = x.trim(); if (x.length >= 30) pts.push(x); }); }
+    return pts.slice(0, 5).map(function (p) { return p.length > 170 ? p.slice(0, 167) + '…' : p; });
+  }
+  function covered(point, typed) {
+    typed = (typed || '').toLowerCase(); if (typed.length < 20) return false;
+    var words = {}; point.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(' ').forEach(function (w) { if (w.length >= 5) words[w] = 1; });
+    var hit = 0; Object.keys(words).forEach(function (w) { if (typed.indexOf(w) !== -1) hit++; });
+    return hit >= 2;
+  }
 
   function loadBank() {
     if (bank) return Promise.resolve(bank);
@@ -25,7 +48,7 @@
         cat.querySelectorAll('.qa-item').forEach(function (it) {
           var q = it.querySelector('.qa-question'), a = it.querySelector('.qa-answer-inner'); if (!q || !a) return;
           var qc = q.cloneNode(true); var tg = qc.querySelector('.qa-toggle'); if (tg) tg.remove();
-          items.push({ topic: topic, level: it.getAttribute('data-level') || 'intermediate', q: qc.textContent.replace(/\s+/g, ' ').trim(), a: a });
+          items.push({ id: hash(qc.innerHTML.trim()), topic: topic, level: it.getAttribute('data-level') || 'intermediate', q: qc.textContent.replace(/\s+/g, ' ').trim(), a: a });
         });
       });
       if (!items.length) throw new Error('no questions found');
@@ -113,12 +136,24 @@
       reveal.hidden = true; ansBox.hidden = false; rate.hidden = false;
       ansBox.appendChild(el('h3', '', 'Model answer'));
       var body = el('div', 'mock-answer-body'); body.appendChild(document.importNode(q.a, true)); ansBox.appendChild(body);
+      var pts = keyPoints(q.a), boxes = [], rbtns = [];
+      if (pts.length >= 2) {
+        rate.appendChild(el('p', 'mock-rate-label', 'Which key points did your answer cover? Tick what you said.'));
+        var ul = el('ul', 'mock-points');
+        pts.forEach(function (p) { var li = el('li'), lb = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = covered(p, it.typed); cb.addEventListener('change', suggest); lb.appendChild(cb); lb.appendChild(el('span', '', p)); li.appendChild(lb); ul.appendChild(li); boxes.push(cb); });
+        rate.appendChild(ul);
+      }
       rate.appendChild(el('p', 'mock-rate-label', 'How did your answer compare?'));
       var row = el('div', 'mock-rate-row');
+      function suggest() {
+        if (!boxes.length) return; var n = boxes.filter(function (b) { return b.checked; }).length, ratio = n / boxes.length, want = ratio >= 0.75 ? 2 : ratio >= 0.4 ? 1 : 0;
+        rbtns.forEach(function (x) { x.b.classList.toggle('suggested', x.v === want); });
+      }
       [['Nailed it', 2, 'good'], ['Partly there', 1, 'mid'], ['Missed it', 0, 'bad']].forEach(function (r) {
-        row.appendChild(btn(r[0], 'btn-ghost rate-' + r[2], function () { it.r = r[1]; if (window.fnActivity) window.fnActivity(); stopTimer(); if (s.idx < s.items.length - 1) { s.idx++; show(); } else finish(); }));
+        var rb = btn(r[0], 'btn-ghost rate-' + r[2], function () { it.r = r[1]; markCard(q.id, r[1] === 2); if (window.fnActivity) window.fnActivity(); stopTimer(); if (s.idx < s.items.length - 1) { s.idx++; show(); } else finish(); });
+        rbtns.push({ b: rb, v: r[1] }); row.appendChild(rb);
       });
-      rate.appendChild(row);
+      rate.appendChild(row); suggest();
       if (window.fnHighlight) { try { window.fnHighlight(); } catch (e) { /* ignore */ } }
       ansBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }

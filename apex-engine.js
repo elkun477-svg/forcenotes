@@ -368,7 +368,7 @@
   Scope.prototype.find = function (l) { var s = this; while (s) { if (s.v.has(l)) return s; s = s.p; } return null; };
 
   function Interp(items, opts) {
-    this.opts = opts || {}; this.max = this.opts.maxSteps || 200000; this.steps = 0;
+    this.opts = opts || {}; this.max = this.opts.maxSteps || 200000; this.steps = 0; this.stats = { loops: 0, calls: 0, maxDepth: 0 };
     this.out = []; this.methods = new Map(); this.classes = new Map(); this.excParents = new Map();
     this.global = new Scope(null); this.main = [];
     var self = this;
@@ -390,6 +390,7 @@
   Interp.prototype.tick = function (line) {
     if (++this.steps > this.max) throw new ApexError('System.LimitException', 'Maximum CPU time exceeded (simulated after ' + this.max + ' steps). Check for an infinite loop.', line);
   };
+  Interp.prototype.loopTick = function (line) { this.stats.loops++; this.tick(line); };
   Interp.prototype.debug = function (s) { if (this.out.length < 500) this.out.push(s); else if (this.out.length === 500) this.out.push('... output truncated after 500 lines'); };
   Interp.prototype.runMain = function () {
     var self = this, sc = this.global;
@@ -402,7 +403,7 @@
     if (!cands.length) throw new ApexError('System.CompileException', 'Method does not exist or incorrect signature: ' + name + ' takes ' + list[0].m.params.length + ' argument(s) but ' + args.length + ' were given', line);
     var m = cands[0].m, sc = new Scope(this.global), self = this;
     m.params.forEach(function (p, i) { var v; try { v = coerce(p.type, args[i], 'argument ' + p.name); } catch (e) { if (e instanceof ApexError) e.line = line; throw e; } sc.v.set(p.name.toLowerCase(), { v: v, t: p.type }); });
-    this.depth = (this.depth || 0) + 1;
+    this.depth = (this.depth || 0) + 1; this.stats.calls++; if (this.depth > this.stats.maxDepth) this.stats.maxDepth = this.depth;
     if (this.depth > 300) { this.depth = 0; throw new ApexError('System.LimitException', 'Maximum stack depth has been reached (simulated at 300). Check for runaway recursion.', line); }
     var res;
     try { res = this.exec(m.body, sc); } finally { this.depth = Math.max(0, (this.depth || 1) - 1); }
@@ -428,13 +429,13 @@
         }
         case 'expr': this.ev(s.e, sc); return null;
         case 'if': { var c = this.ev(s.c, sc); if (typeof c !== 'boolean') this.condError(c, s.line); if (c) return this.exec(s.th, sc); else if (s.el) return this.exec(s.el, sc); return null; }
-        case 'while': { while (true) { this.tick(s.line); var wc = this.ev(s.c, sc); if (typeof wc !== 'boolean') this.condError(wc, s.line); if (!wc) break; var r1 = this.exec(s.body, sc); if (r1) { if (r1.k === 'brk') break; if (r1.k === 'ret') return r1; } } return null; }
-        case 'dowhile': { do { this.tick(s.line); var r2 = this.exec(s.body, sc); if (r2) { if (r2.k === 'brk') break; if (r2.k === 'ret') return r2; } var dc = this.ev(s.c, sc); } while (dc === true); return null; }
+        case 'while': { while (true) { this.loopTick(s.line); var wc = this.ev(s.c, sc); if (typeof wc !== 'boolean') this.condError(wc, s.line); if (!wc) break; var r1 = this.exec(s.body, sc); if (r1) { if (r1.k === 'brk') break; if (r1.k === 'ret') return r1; } } return null; }
+        case 'dowhile': { do { this.loopTick(s.line); var r2 = this.exec(s.body, sc); if (r2) { if (r2.k === 'brk') break; if (r2.k === 'ret') return r2; } var dc = this.ev(s.c, sc); } while (dc === true); return null; }
         case 'for': {
           var fs = new Scope(sc);
           if (s.init) this.exec(s.init, fs);
           while (true) {
-            this.tick(s.line);
+            this.loopTick(s.line);
             if (s.cond) { var fc = this.ev(s.cond, fs); if (typeof fc !== 'boolean') this.condError(fc, s.line); if (!fc) break; }
             var r3 = this.exec(s.body, fs);
             if (r3) { if (r3.k === 'brk') break; if (r3.k === 'ret') return r3; }
@@ -447,7 +448,7 @@
           if (coll === null) throw new ApexError('System.NullPointerException', 'Attempt to de-reference a null object', s.line);
           if (coll instanceof ApexList) arr = coll.a.slice(); else if (coll instanceof ApexSet) arr = Array.from(coll.m.values()); else throw new ApexError('System.TypeException', 'Only a List or Set can be used in a for-each loop', s.line);
           for (var j = 0; j < arr.length; j++) {
-            this.tick(s.line);
+            this.loopTick(s.line);
             var fe = new Scope(sc); fe.v.set(s.name.toLowerCase(), { v: coerce(s.type, arr[j]), t: s.type });
             var r4 = this.exec(s.body, fe);
             if (r4) { if (r4.k === 'brk') break; if (r4.k === 'ret') return r4; }
@@ -826,8 +827,8 @@
   function run(code, opts) {
     var it;
     try { it = prepare(code, opts); } catch (e) { return { ok: false, debug: [], error: describeErr(e) }; }
-    try { it.runMain(); return { ok: true, debug: it.out, steps: it.steps }; }
-    catch (e) { return { ok: false, debug: it.out, error: describeErr(e) }; }
+    try { it.runMain(); return { ok: true, debug: it.out, steps: it.steps, stats: it.stats, max: it.max }; }
+    catch (e) { return { ok: false, debug: it.out, error: describeErr(e), steps: it.steps, stats: it.stats, max: it.max }; }
   }
   // tests: [{ args: [...], expect: ... }]; fn: method name
   function runTests(code, fn, tests, opts) {
