@@ -66,6 +66,7 @@ var SEARCH_INDEX = [
   {title:"Facade pattern in Apex", page:"Design patterns", url:"design-patterns.html#facade"},
   {title:"Trigger handler pattern", page:"Design patterns", url:"design-patterns.html#trigger-handler"},
   {title:"Unit of Work pattern", page:"Design patterns", url:"design-patterns.html#unit-of-work"},
+  {title:"Ask the ForceNotes assistant (live web research)", page:"Assistant", url:"index.html#ask"},
   {title:"Salesforce certification practice", page:"Certifications", url:"certifications.html"},
   {title:"Platform Administrator practice questions and mock exam", page:"Certifications", url:"certifications.html#admin"},
   {title:"Platform App Builder practice questions and mock exam", page:"Certifications", url:"certifications.html#appbuilder"},
@@ -486,7 +487,6 @@ var SEARCH_INDEX = [
 /* ---------- homepage: tabs, chat modal, accordion, collapsed notes ---------- */
 (function(){
   var tabs = [].slice.call(document.querySelectorAll('.seg-tab'));
-  var dialog = document.getElementById('askDialog');
   var panelIds = tabs.map(function(t){ return t.getAttribute('data-panel'); });
 
   function showTab(id, scroll){
@@ -514,37 +514,16 @@ var SEARCH_INDEX = [
     });
   });
 
-  function openAsk(){
-    if(!dialog || dialog.open) return;
-    if(typeof dialog.showModal !== 'function'){ dialog.setAttribute('open', ''); return; }
-    dialog.showModal();
-    document.body.classList.add('modal-open');
-    var f = dialog.querySelector('textarea, input[type="text"], input:not([type])');
-    if(f) setTimeout(function(){ f.focus(); }, 30);
-  }
-  function closeAsk(){ if(dialog && dialog.open && dialog.close) dialog.close(); }
-  if(dialog){
-    var openBtn = document.getElementById('askOpen'), closeBtn = document.getElementById('askClose');
-    if(openBtn) openBtn.addEventListener('click', openAsk);
-    if(closeBtn) closeBtn.addEventListener('click', closeAsk);
-    dialog.addEventListener('click', function(e){ if(e.target === dialog) closeAsk(); });
-    dialog.addEventListener('close', function(){
-      document.body.classList.remove('modal-open');
-      if(location.hash === '#ask') history.replaceState(null, '', location.pathname + location.search);
-    });
-  }
-
   function applyHash(){
     var h = location.hash.replace('#', '');
     if(panelIds.indexOf(h) > -1) showTab(h, true);
-    else if(h === 'ask') openAsk();
   }
   var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href*="#"]');
     if(!a || !onHome || !/(^|\/)(index\.html)?$/.test(a.pathname)) return;
     var h = a.hash.replace('#', '');
-    if(panelIds.indexOf(h) === -1 && !(h === 'ask' && dialog)) return;
+    if(panelIds.indexOf(h) === -1) return;
     e.preventDefault();
     history.pushState(null, '', a.hash);
     applyHash();

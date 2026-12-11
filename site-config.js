@@ -2,6 +2,7 @@
 window.FN_CONFIG = {
   siteUrl: 'https://elkun477-svg.github.io/forcenotes',
   chatEnabled: false,
+  chatElsewhere: 'https://forcenotes.netlify.app',
   chatEndpoint: '',
   subscribeMode: 'mailto',
   subscribeEndpoint: '',
