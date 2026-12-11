@@ -67,6 +67,20 @@
     label.appendChild(input);
     label.appendChild(document.createTextNode(' Mark as studied'));
     item.querySelector('.qa-answer-inner').appendChild(label);
+    var cfg = window.FN_CONFIG || {};
+    if(cfg.subscribeEmail){
+      var NL = String.fromCharCode(10);
+      var qt = item.querySelector('.qa-question').cloneNode(true);
+      ['.qa-toggle', '.qa-check'].forEach(function(sel){ var n = qt.querySelector(sel); if(n) n.remove(); });
+      var qtext = qt.textContent.replace(/s+/g, ' ').trim();
+      var rep = document.createElement('a');
+      rep.className = 'report-link';
+      rep.textContent = 'Report a problem with this answer';
+      rep.href = 'mailto:' + cfg.subscribeEmail + '?subject=' + encodeURIComponent('ForceNotes interview answer issue') +
+        '&body=' + encodeURIComponent(['Please tell us what looks wrong (incorrect, unclear, outdated, typo):', '', '', '---', 'Question: ' + qtext, 'Page: ' + location.href.split('#')[0]].join(NL));
+      var row = document.createElement('div'); row.className = 'report-row'; row.appendChild(rep);
+      item.querySelector('.qa-answer-inner').appendChild(row);
+    }
   });
   var reset = document.getElementById('qaResetProgress');
   if(reset) reset.addEventListener('click', function(){

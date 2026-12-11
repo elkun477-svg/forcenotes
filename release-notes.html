@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salesforce release notes digest: Winter ’27, Summer ’26, Spring ’26 | ForceNotes</title>
+<meta name="description" content="A plain-English digest of the last three Salesforce releases for developers and admins: Winter ’27, Summer ’26 and Spring ’26, with links to the official notes.">
+<link rel="canonical" href="https://elkun477-svg.github.io/forcenotes/release-notes.html">
+<meta property="og:title" content="Salesforce release notes digest">
+<meta property="og:description" content="A plain-English digest of the last three Salesforce releases for developers and admins: Winter ’27, Summer ’26 and Spring ’26, with links to the official notes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elkun477-svg.github.io/forcenotes/release-notes.html">
+<meta property="og:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta property="og:site_name" content="ForceNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salesforce release notes digest">
+<meta name="twitter:description" content="A plain-English digest of the last three Salesforce releases for developers and admins: Winter ’27, Summer ’26 and Spring ’26, with links to the official notes.">
+<meta name="twitter:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta name="theme-color" content="#0B0E14">
+<script>try{if(localStorage.getItem("fn-theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <a class="brand" href="index.html" aria-label="ForceNotes home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+        <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Learn<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="index.html#pillars"><strong>Core pillars</strong><span>Six topics, admin to architect</span></a>
+          <a href="index.html#roadmap"><strong>Study roadmap</strong><span>Three stages, in order</span></a>
+          <a href="index.html#data-model"><strong>Data model</strong><span>How records connect</span></a>
+          <a href="design-patterns.html"><strong>Design patterns</strong><span>Apex patterns and SOLID, runnable</span></a>
+          <a href="cheat-sheets.html"><strong>Cheat sheets</strong><span>Limits, SOQL, field types and Flow</span></a>
+          <a href="study-plans.html"><strong>Study plans</strong><span>30-day and 6-week schedules</span></a>
+          <a href="glossary.html"><strong>Glossary</strong><span>Salesforce terms in plain English</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Practice<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="interview-questions.html"><strong>Interview questions</strong><span>260+ Q&amp;As by level, flashcards</span></a>
+          <a href="playground.html"><strong>Try it yourself</strong><span>Run HTML, CSS and JS in your browser</span></a>
+          <a href="certifications.html"><strong>Certification practice</strong><span>Mock exams for nine certifications</span></a>
+          <a href="soql-practice.html"><strong>SOQL practice</strong><span>Run queries on sample data</span></a>
+          <a href="mock-interview.html"><strong>Mock interview</strong><span>Timed rounds you score yourself</span></a>
+          <a href="progress.html"><strong>My progress</strong><span>Scores, weak spots, reviews due</span></a>
+          <a href="index.html#ask"><strong>Ask the assistant</strong><span>Research topics with live web search</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Read<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="index.html#articles"><strong>Study notes</strong><span>Short worked explanations</span></a>
+          <a href="trending-archive.html"><strong>Trending</strong><span>What's new in the ecosystem</span></a>
+          <a href="release-notes.html"><strong>Release notes</strong><span>What changed, in plain English</span></a>
+          <a href="index.html#subscribe"><strong>Subscribe</strong><span>One note a week</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="search-toggle" id="searchToggle" aria-label="Open search">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1.4"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="search-toggle theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3.4" stroke="currentColor" stroke-width="1.4"/><path d="M9 1.8V3.4M9 14.6V16.2M1.8 9H3.4M14.6 9H16.2M3.9 3.9L5 5M13 13L14.1 14.1M3.9 14.1L5 13M13 5L14.1 3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 11.2A6 6 0 0 1 6.8 3.5A6 6 0 1 0 14.5 11.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary nav-cta" href="index.html#pillars">Start learning</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5H16M2 9H16M2 13.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="mobile-menu">
+      <span class="mobile-group">Learn</span>
+      <a href="index.html#pillars">Core pillars</a>
+      <a href="index.html#roadmap">Study roadmap</a>
+      <a href="index.html#data-model">Data model</a>
+      <a href="design-patterns.html">Design patterns</a>
+      <a href="cheat-sheets.html">Cheat sheets</a>
+      <a href="study-plans.html">Study plans</a>
+      <a href="glossary.html">Glossary</a>
+      <span class="mobile-group">Practice</span>
+      <a href="interview-questions.html">Interview questions</a>
+      <a href="playground.html">Try it yourself</a>
+      <a href="certifications.html">Certification practice</a>
+      <a href="soql-practice.html">SOQL practice</a>
+      <a href="mock-interview.html">Mock interview</a>
+      <a href="progress.html">My progress</a>
+      <a href="index.html#ask">Ask the assistant</a>
+      <span class="mobile-group">Read</span>
+      <a href="index.html#articles">Study notes</a>
+      <a href="trending-archive.html">Trending</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="index.html#subscribe">Subscribe</a>
+    </div>
+  </div>
+</header>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search ForceNotes..." aria-label="Search"/>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="breadcrumb"><a href="index.html">ForceNotes</a> <span class="crumb-sep">&rsaquo;</span> Release notes</div>
+
+  <section class="topic-hero">
+    <span class="eyebrow">Stay current</span>
+    <h1>Salesforce release notes digest</h1>
+    <p class="lede">Three releases a year, hundreds of pages each. This is the short version: what changed for developers and admins in the last three releases, in plain English, with links to the official sources.</p>
+  </section>
+
+  <div class="callout"><strong>A summary, not the official notes.</strong> We read Salesforce’s own developer and admin release blogs and rewrote the highlights in our own words. Features marked Beta or Developer Preview can change before general availability. Always confirm details, API versions and your org’s upgrade date in the official release notes and the Maintenance Calendar. Last reviewed December 11, 2026.</div>
+
+  <nav class="cs-toc rn-toc" aria-label="Releases"><a href="#winter-27">Winter ’27</a><a href="#summer-26">Summer ’26</a><a href="#spring-26">Spring ’26</a></nav>
+
+  <div class="rn-grid">
+  <section class="rn-release" id="winter-27">
+    <header class="rn-head"><h2>Winter ’27</h2><p class="rn-when">Rolled out to production through October 2026, with the final upgrades on October 9.</p></header>
+    <p class="rn-theme"><strong>The big idea:</strong> Headless access to the platform: every major capability available as an API, an MCP tool or a CLI command, so apps and AI agents can use Salesforce directly.</p>
+    <div class="rn-cols">
+      <div><h3>For developers</h3><ul class="rn-list"><li><strong>Higher Apex heap limits</strong> <span class="rn-tag">GA</span><br>The heap limit rises from 6 MB to 10 MB for synchronous work and from 12 MB to 25 MB for asynchronous work. A sandbox setting lets you keep the old limit while production catches up.</li><li><strong>Apex integration tests</strong> <span class="rn-tag">Developer Preview</span><br>Tests that make real callouts from a scratch org to prove named credentials and payloads work. They do not count toward coverage and are not available in production or sandboxes.</li><li><strong>FORMULA() in SOQL</strong> <span class="rn-tag">Beta</span><br>Compare two fields in a WHERE clause without creating a formula field just for the query. Needs API version 68.0.</li><li><strong>Apex Symbol API</strong> <span class="rn-tag">Beta</span><br>A Tooling API resource that returns the same type information the Apex compiler uses, handy for tools and editors.</li><li><strong>Complex template expressions in LWC</strong> <span class="rn-tag">GA</span><br>Write logic directly in Lightning Web Component templates. Third-party web components can also be used with <code>lwc:external</code>.</li><li><strong>Multi-Framework apps</strong> <span class="rn-tag">Embedding is Beta</span><br>Build apps in React or, new this release, Angular and run them on the platform with Salesforce data and security. Internal apps can be embedded in Lightning pages as microfrontends.</li><li><strong>Multi-Agent Orchestration</strong> <span class="rn-tag">GA</span><br>Agents can hand work to specialist agents, which is now generally available.</li><li><strong>Web Console</strong> <span class="rn-tag">GA</span><br>Write and run code in the browser.</li></ul></div>
+      <div><h3>For admins</h3><ul class="rn-list"><li><strong>Flow Builder quality of life</strong><br>Group elements, restore past flow versions, find and remove orphaned resources, see agent actions inside the canvas, and let Flow Builder name elements for you.</li><li><strong>Flow error handling</strong><br>Missing required fields and field length problems are caught before you save, and flows retry automatically on record lock errors.</li><li><strong>Flow Test Mode</strong> <span class="rn-tag">Beta</span><br>Debug and test from one place, and test in isolation using mock outputs for actions and subflows.</li><li><strong>Inline editing on list views</strong><br>More flexible inline editing in list views.</li><li><strong>Field History Tracking for Users</strong> <span class="rn-tag">GA</span><br>Track changes to user fields.</li><li><strong>Manual shares survive transfers</strong><br>Manual shares are no longer lost when record ownership changes.</li><li><strong>Email security</strong><br>Clearer domain verification status, a secondary sender address for sensitive emails, and per-domain verification settings.</li><li><strong>Reports</strong> <span class="rn-tag">Beta</span><br>Preview report rows without losing your place, and a Common Rows Only filter for joined reports.</li></ul></div>
+    </div>
+    <p class="rn-src">Read the full detail: <a href="https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release" target="_blank" rel="noopener noreferrer">Developer’s guide to Winter ’27</a>, <a href="https://admin.salesforce.com/blog/2026/jens-top-winter-27-release-features-for-admins" target="_blank" rel="noopener noreferrer">Top Winter ’27 features for admins</a>.</p>
+  </section>
+  <section class="rn-release" id="summer-26">
+    <header class="rn-head"><h2>Summer ’26</h2><p class="rn-when">Sandbox preview on May 8, 2026, with production rolling out between May 15 and June 13.</p></header>
+    <p class="rn-theme"><strong>The big idea:</strong> Security by default in Apex, and Salesforce Headless 360, which exposes platform capabilities through hosted MCP servers and agent skills.</p>
+    <div class="rn-cols">
+      <div><h3>For developers</h3><ul class="rn-list"><li><strong>User mode is the Apex default</strong> <span class="rn-tag">Newer API versions</span><br>SOQL, SOSL, DML and Database methods now enforce the running user’s object permissions, field-level security and sharing by default, instead of running in system mode. Elevated access is now something you choose explicitly.</li><li><strong><code>with sharing</code> is the default</strong> <span class="rn-tag">Newer API versions</span><br>A class compiled at API 67.0 with no sharing keyword now defaults to <code>with sharing</code>. Bypassing sharing needs an explicit <code>without sharing</code>.</li><li><strong>WITH SECURITY_ENFORCED retired</strong> <span class="rn-tag">Newer API versions</span><br>At API 67.0 the clause no longer compiles. Use <code>WITH USER_MODE</code>, which also checks the WHERE clause and reports every field access violation.</li><li><strong>Triggers always run in system mode</strong><br>Triggers cannot declare sharing or access modes. Put security-sensitive logic in a handler class where you control the mode.</li><li><strong>Multiline strings and String.template()</strong><br>Cleaner string handling in Apex.</li><li><strong>Elastic limits for async jobs</strong> <span class="rn-tag">Beta</span><br>Queueable and future jobs can exceed the daily limit up to twice over, with overflow throttled instead of rejected.</li><li><strong>State managers for LWC</strong><br>Shared state for Lightning Web Components.</li><li><strong>Agentforce Builder and Agent Script</strong> <span class="rn-tag">GA</span><br>Both are generally available, and Agent Script is now open source.</li></ul></div>
+      <div><h3>For admins</h3><ul class="rn-list"><li><strong>Setup with Agentforce</strong> <span class="rn-tag">GA</span><br>An assistant for configuration tasks in Setup, now generally available.</li><li><strong>Multi-Agent Orchestration</strong> <span class="rn-tag">Beta</span><br>Agents working together as a team.</li><li><strong>Default profile filtering</strong> <span class="rn-tag">Release update</span><br>A release update that tightens profile defaults.</li><li><strong>Permission and sharing tools</strong><br>Track permission dependencies in the enhanced profile UI, audit field access in Object Manager, granular list view sharing, and parallel recalculation for org-wide default changes.</li><li><strong>Reports and dashboards</strong><br>Up to two row-level formulas and consistent branding across reports and dashboards.</li><li><strong>Flow Builder</strong><br>Native date operators in Decision logic, collapsing fault paths, and custom batching for schedule-triggered flows.</li><li><strong>Send Email actions survive deployments</strong><br>Deployments no longer break Send Email actions in flows.</li></ul></div>
+    </div>
+    <p class="rn-src">Read the full detail: <a href="https://developer.salesforce.com/blogs/2026/06/the-salesforce-developers-guide-to-the-summer-26-release" target="_blank" rel="noopener noreferrer">Developer’s guide to Summer ’26</a>, <a href="https://admin.salesforce.com/blog/2026/jens-top-summer-26-release-features-for-admins" target="_blank" rel="noopener noreferrer">Top Summer ’26 features for admins</a>.</p>
+  </section>
+  <section class="rn-release" id="spring-26">
+    <header class="rn-head"><h2>Spring ’26</h2><p class="rn-when">Rolled out to production in early 2026. The admin preview post is dated January 21, 2026.</p></header>
+    <p class="rn-theme"><strong>The big idea:</strong> AI in the admin’s toolkit: Setup with Agentforce, AI help for building flows and an AI-powered IDE.</p>
+    <div class="rn-cols">
+      <div><h3>For developers</h3><ul class="rn-list"><li><strong>Dynamic event listeners and template expressions in LWC</strong> <span class="rn-tag">Beta</span><br>More flexible Lightning Web Components, with complex template expressions available in beta.</li><li><strong>Agentforce Vibes</strong><br>An AI-powered IDE experience for building on the platform.</li><li><strong>Developer tooling and API updates</strong><br>Updates across LWC, Apex, Agentforce, Data 360 and the platform APIs.</li></ul></div>
+      <div><h3>For admins</h3><ul class="rn-list"><li><strong>Setup with Agentforce</strong> <span class="rn-tag">Beta</span><br>An agent that helps admins with common configuration tasks.</li><li><strong>AI help building and iterating flows</strong> <span class="rn-tag">GA</span><br>Build flows with AI, and refine them with the Agentforce panel.</li><li><strong>Error Console</strong><br>One place to view and manage page-level errors in Lightning Experience.</li><li><strong>Flow Builder</strong><br>Collapse branching elements, scroll with the mouse, clearer Decision logic labels and visible action descriptions.</li><li><strong>Screen flows</strong><br>Component-level styling overrides, file preview, a Message component, a Kanban board component (beta) and opening screen flows by URL.</li><li><strong>Flow management</strong> <span class="rn-tag">Beta</span><br>A Usage tab for dependencies, Flow Logs, and an Action Hub for tracking invocable action usage (beta).</li><li><strong>Reports and dashboards</strong><br>Custom disclaimers on exported reports and safer folder sharing by username.</li><li><strong>Case management</strong><br>Quick Text in case comments and required org-wide address verification for secure case emails.</li></ul></div>
+    </div>
+    <p class="rn-src">Read the full detail: <a href="https://admin.salesforce.com/blog/2026/jens-top-spring-26-features-for-admins" target="_blank" rel="noopener noreferrer">Top Spring ’26 features for admins</a>, <a href="https://help.salesforce.com/s/articleView?id=release-notes.salesforce_release_notes.htm" target="_blank" rel="noopener noreferrer">Spring ’26 release notes (Salesforce Help)</a>.</p>
+  </section>
+  </div>
+
+  <div class="prose" style="max-width:760px;margin-top:40px;">
+    <h2 id="why">Why this matters for study</h2>
+    <p>Certification exams and interviews follow the current release, but cheat sheets and older articles do not always. When you see a number or a default that looks different from what you studied, such as the Apex heap size or whether Apex runs in user mode by default, check the API version and release it applies to.</p>
+    <p>Official sources: <a href="https://help.salesforce.com/s/articleView?id=release-notes.salesforce_release_notes.htm" target="_blank" rel="noopener noreferrer">Salesforce release notes</a> and the <a href="https://status.salesforce.com/products/all/maintenances" target="_blank" rel="noopener noreferrer">Maintenance Calendar</a>.</p>
+  </div>
+
+  <nav class="pillar-nav">
+    <a href="index.html">&larr; Back to ForceNotes</a>
+    <a class="next" href="cheat-sheets.html">Cheat sheets &rarr;</a>
+  </nav>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+          <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+          <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+          <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+        </div>
+        <p>An independently owned and written study blog covering Salesforce platform fundamentals. Not affiliated with, endorsed by, or sponsored by Salesforce.com.</p>
+        <div class="foot-author">
+          <span class="author-name">Sayed Muneer Mohsin</span>
+          <span class="author-title">Founder &middot; Salesforce Enthusiast</span>
+          <div class="author-links">
+            <a href="https://www.salesforce.com/trailblazer/msayedmuneer" target="_blank" rel="noopener">Trailblazer</a>
+            <a href="https://www.linkedin.com/in/sayed-mohsin-7923a09b/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Study</h4>
+        <a href="index.html#pillars">Core pillars</a>
+        <a href="index.html#data-model">Data model</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="cheat-sheets.html">Cheat sheets</a>
+        <a href="study-plans.html">Study plans</a>
+        <a href="glossary.html">Glossary</a>
+      </div>
+      <div class="foot-col">
+        <h4>Read</h4>
+        <a href="index.html#articles">Latest notes</a>
+        <a href="interview-questions.html">Interview prep</a>
+        <a href="certifications.html">Certification practice</a>
+        <a href="playground.html">Try it yourself</a>
+        <a href="soql-practice.html">SOQL practice</a>
+        <a href="mock-interview.html">Mock interview</a>
+        <a href="progress.html">My progress</a>
+        <a href="release-notes.html">Release notes</a>
+        <a href="trending-archive.html">All trending</a>
+        <a href="index.html#subscribe">Subscribe</a>
+      </div>
+      <div class="foot-col">
+        <h4>Tracks</h4>
+        <a href="platform-crm-basics.html">Administrator</a>
+        <a href="automation.html">App Builder</a>
+        <a href="apex-development.html">Developer</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 ForceNotes. Independently written and maintained.</span>
+      <span>"Salesforce" is a trademark of Salesforce, Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site-config.js"></script>
+<script src="script.js"></script>
+<script src="assistant.js"></script>
+</body>
+</html>

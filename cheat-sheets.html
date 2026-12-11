@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salesforce cheat sheets: limits, SOQL, Flow, security | ForceNotes</title>
+<meta name="description" content="Printable Salesforce cheat sheets: governor limits, SOQL syntax, field types, relationships, security layers, Flow elements, Apex and order of execution.">
+<link rel="canonical" href="https://elkun477-svg.github.io/forcenotes/cheat-sheets.html">
+<meta property="og:title" content="Salesforce cheat sheets">
+<meta property="og:description" content="Printable Salesforce cheat sheets: governor limits, SOQL syntax, field types, relationships, security layers, Flow elements, Apex and order of execution.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elkun477-svg.github.io/forcenotes/cheat-sheets.html">
+<meta property="og:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta property="og:site_name" content="ForceNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salesforce cheat sheets">
+<meta name="twitter:description" content="Printable Salesforce cheat sheets: governor limits, SOQL syntax, field types, relationships, security layers, Flow elements, Apex and order of execution.">
+<meta name="twitter:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta name="theme-color" content="#0B0E14">
+<script>try{if(localStorage.getItem("fn-theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <a class="brand" href="index.html" aria-label="ForceNotes home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+        <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Learn<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="index.html#pillars"><strong>Core pillars</strong><span>Six topics, admin to architect</span></a>
+          <a href="index.html#roadmap"><strong>Study roadmap</strong><span>Three stages, in order</span></a>
+          <a href="index.html#data-model"><strong>Data model</strong><span>How records connect</span></a>
+          <a href="design-patterns.html"><strong>Design patterns</strong><span>Apex patterns and SOLID, runnable</span></a>
+          <a href="cheat-sheets.html"><strong>Cheat sheets</strong><span>Limits, SOQL, field types and Flow</span></a>
+          <a href="study-plans.html"><strong>Study plans</strong><span>30-day and 6-week schedules</span></a>
+          <a href="glossary.html"><strong>Glossary</strong><span>Salesforce terms in plain English</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Practice<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="interview-questions.html"><strong>Interview questions</strong><span>260+ Q&amp;As by level, flashcards</span></a>
+          <a href="playground.html"><strong>Try it yourself</strong><span>Run HTML, CSS and JS in your browser</span></a>
+          <a href="certifications.html"><strong>Certification practice</strong><span>Mock exams for nine certifications</span></a>
+          <a href="soql-practice.html"><strong>SOQL practice</strong><span>Run queries on sample data</span></a>
+          <a href="mock-interview.html"><strong>Mock interview</strong><span>Timed rounds you score yourself</span></a>
+          <a href="progress.html"><strong>My progress</strong><span>Scores, weak spots, reviews due</span></a>
+          <a href="index.html#ask"><strong>Ask the assistant</strong><span>Research topics with live web search</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Read<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="index.html#articles"><strong>Study notes</strong><span>Short worked explanations</span></a>
+          <a href="trending-archive.html"><strong>Trending</strong><span>What's new in the ecosystem</span></a>
+          <a href="release-notes.html"><strong>Release notes</strong><span>What changed, in plain English</span></a>
+          <a href="index.html#subscribe"><strong>Subscribe</strong><span>One note a week</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="search-toggle" id="searchToggle" aria-label="Open search">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1.4"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="search-toggle theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3.4" stroke="currentColor" stroke-width="1.4"/><path d="M9 1.8V3.4M9 14.6V16.2M1.8 9H3.4M14.6 9H16.2M3.9 3.9L5 5M13 13L14.1 14.1M3.9 14.1L5 13M13 5L14.1 3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 11.2A6 6 0 0 1 6.8 3.5A6 6 0 1 0 14.5 11.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary nav-cta" href="index.html#pillars">Start learning</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5H16M2 9H16M2 13.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="mobile-menu">
+      <span class="mobile-group">Learn</span>
+      <a href="index.html#pillars">Core pillars</a>
+      <a href="index.html#roadmap">Study roadmap</a>
+      <a href="index.html#data-model">Data model</a>
+      <a href="design-patterns.html">Design patterns</a>
+      <a href="cheat-sheets.html">Cheat sheets</a>
+      <a href="study-plans.html">Study plans</a>
+      <a href="glossary.html">Glossary</a>
+      <span class="mobile-group">Practice</span>
+      <a href="interview-questions.html">Interview questions</a>
+      <a href="playground.html">Try it yourself</a>
+      <a href="certifications.html">Certification practice</a>
+      <a href="soql-practice.html">SOQL practice</a>
+      <a href="mock-interview.html">Mock interview</a>
+      <a href="progress.html">My progress</a>
+      <a href="index.html#ask">Ask the assistant</a>
+      <span class="mobile-group">Read</span>
+      <a href="index.html#articles">Study notes</a>
+      <a href="trending-archive.html">Trending</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="index.html#subscribe">Subscribe</a>
+    </div>
+  </div>
+</header>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search ForceNotes..." aria-label="Search"/>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="breadcrumb"><a href="index.html">ForceNotes</a> <span class="crumb-sep">&rsaquo;</span> Cheat sheets</div>
+
+  <section class="topic-hero">
+    <span class="eyebrow">Quick reference</span>
+    <h1>Salesforce cheat sheets</h1>
+    <p class="lede">One page each for the facts you keep looking up: limits, SOQL, field types, relationships, security, Flow, Apex and more. Print the page for a clean copy.</p>
+  </section>
+
+  <div class="cs-toolbar">
+    <nav class="cs-toc" aria-label="Cheat sheets"><a href="#limits">Governor limits</a><a href="#soql">SOQL syntax</a><a href="#field-types">Field types</a><a href="#relationships">Relationship types</a><a href="#security">Security layers</a><a href="#flow">Flow elements</a><a href="#apex">Apex quick reference</a><a href="#order">Order of execution</a><a href="#sandboxes">Sandbox types</a></nav>
+    <button type="button" class="btn btn-ghost" id="csPrint">Print or save as PDF</button>
+  </div>
+  <p class="cs-asof">Last reviewed December 2026. Limits and behaviour change between Salesforce releases, so treat the official documentation as the final word.</p>
+
+  <div class="cs-grid">
+  <section class="cs-sheet" id="limits">
+    <header class="cs-head"><h2>Governor limits</h2><p>The per-transaction limits that shape every piece of Apex.</p></header>
+    <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Limit</th><th>Synchronous</th><th>Asynchronous</th></tr></thead><tbody><tr><th scope="row">SOQL queries issued</th><td>100</td><td>200</td></tr><tr><th scope="row">Records returned by SOQL</th><td>50,000</td><td>50,000</td></tr><tr><th scope="row">DML statements issued</th><td>150</td><td>150</td></tr><tr><th scope="row">Records processed by DML</th><td>10,000</td><td>10,000</td></tr><tr><th scope="row">Heap size</th><td>10 MB (6 MB before Winter '27)</td><td>25 MB (12 MB before Winter '27)</td></tr><tr><th scope="row">CPU time</th><td>10,000 ms</td><td>60,000 ms</td></tr><tr><th scope="row">Callouts per transaction</th><td>100</td><td>100</td></tr><tr><th scope="row">Callout timeout (total)</th><td>120 seconds</td><td>120 seconds</td></tr><tr><th scope="row">Future calls per transaction</th><td>50</td><td>0 from batch or a future method, 1 from a queueable</td></tr><tr><th scope="row">Queueable jobs added</th><td>50</td><td>1 from a queueable</td></tr><tr><th scope="row">SOSL queries issued</th><td>20</td><td>20</td></tr><tr><th scope="row">Email invocations (single or mass)</th><td>10</td><td>10</td></tr></tbody></table></div><p class="cs-note">These limits apply to each transaction, and each transaction is counted separately from the next. Always check the official <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm" target="_blank" rel="noopener noreferrer">Apex governor limits reference</a> before you rely on a number, as limits can change between releases.</p><h4>Habits that keep you under the limits</h4><ul><li>No SOQL or DML inside a <code>for</code> loop. Query once, then loop over the results.</li><li>Collect records in a list or map, then run one DML statement.</li><li>Use <code>Limits.getQueries()</code> and its siblings while debugging to see how close you are.</li><li>Move heavy work to Batch or Queueable Apex, which get bigger limits.</li></ul>
+  </section>
+  <section class="cs-sheet" id="soql">
+    <header class="cs-head"><h2>SOQL syntax</h2><p>Clauses in order, plus the operators you reach for daily.</p></header>
+    <pre class="cs-code"><code>SELECT  Id, Name, Account.Name        // fields, parent fields with a dot
+FROM    Contact                       // one object
+WHERE   LastName LIKE 'S%'            // filter rows
+GROUP BY Account.Industry             // group, with aggregates
+HAVING  COUNT(Id) > 5                 // filter groups
+ORDER BY Name ASC NULLS LAST          // sort
+LIMIT   50 OFFSET 100                 // page through results</code></pre><div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Need</th><th>Syntax</th></tr></thead><tbody><tr><th scope="row">Parent field</th><td><code>SELECT Account.Name FROM Contact</code></td></tr><tr><th scope="row">Child records</th><td><code>SELECT Name, (SELECT LastName FROM Contacts) FROM Account</code></td></tr><tr><th scope="row">Match a list</th><td><code>WHERE Industry IN ('Retail', 'Energy')</code></td></tr><tr><th scope="row">Semi-join</th><td><code>WHERE Id IN (SELECT AccountId FROM Opportunity)</code></td></tr><tr><th scope="row">Anti-join</th><td><code>WHERE Id NOT IN (SELECT AccountId FROM Case)</code></td></tr><tr><th scope="row">Empty value</th><td><code>WHERE Phone = null</code></td></tr><tr><th scope="row">Text match</th><td><code>WHERE Name LIKE '%Corp%'</code> (% is any characters)</td></tr><tr><th scope="row">Date literal</th><td><code>WHERE CloseDate = THIS_QUARTER</code>, <code>LAST_N_DAYS:30</code></td></tr><tr><th scope="row">Bind a variable in Apex</th><td><code>WHERE Id IN :accountIds</code></td></tr><tr><th scope="row">Count rows</th><td><code>SELECT COUNT() FROM Account</code></td></tr><tr><th scope="row">Aggregate</th><td><code>SELECT StageName, SUM(Amount) FROM Opportunity GROUP BY StageName</code></td></tr><tr><th scope="row">Lock rows</th><td><code>SELECT Id FROM Account FOR UPDATE</code></td></tr><tr><th scope="row">Include deleted</th><td><code>... ALL ROWS</code></td></tr></tbody></table></div><p class="cs-note">Practise every line of this on the <a href="soql-practice.html">SOQL practice page</a>, where queries run against a sample org in your browser.</p>
+  </section>
+  <section class="cs-sheet" id="field-types">
+    <header class="cs-head"><h2>Field types</h2><p>Pick the right field the first time.</p></header>
+    <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Field type</th><th>Use it for</th><th>Worth knowing</th></tr></thead><tbody><tr><th scope="row">Text / Text Area</th><td>Short and long free text</td><td>Text is up to 255 characters. Long Text Area holds much more but cannot be filtered or sorted on.</td></tr><tr><th scope="row">Number / Currency / Percent</th><td>Quantities, money, ratios</td><td>You choose the decimal places. Currency follows the org's currency settings.</td></tr><tr><th scope="row">Picklist / Multi-select</th><td>A controlled set of choices</td><td>Multi-select is hard to report on. Prefer a related object for anything you will analyse.</td></tr><tr><th scope="row">Checkbox</th><td>True or false</td><td>Defaults to unchecked. Cannot be null.</td></tr><tr><th scope="row">Date / Date/Time</th><td>When something happened or is due</td><td>Date/Time is stored in UTC and shown in the user's time zone.</td></tr><tr><th scope="row">Email / Phone / URL</th><td>Validated contact details</td><td>Email is checked for format. Neither verifies the address is real.</td></tr><tr><th scope="row">Formula</th><td>A value calculated from other fields</td><td>Read-only and calculated when viewed. It cannot be written to by automation.</td></tr><tr><th scope="row">Roll-up Summary</th><td>Count, sum, min or max of child records</td><td>Only on the master side of a master-detail relationship.</td></tr><tr><th scope="row">Lookup</th><td>A loose link to another record</td><td>The child can exist without the parent. Sharing is independent.</td></tr><tr><th scope="row">Master-Detail</th><td>A strong parent-child link</td><td>The child inherits sharing and is deleted with the parent. The relationship field is required.</td></tr><tr><th scope="row">Auto Number</th><td>Readable unique identifiers</td><td>Format such as <code>CASE-{0000}</code>. Cannot be edited.</td></tr><tr><th scope="row">Geolocation</th><td>Latitude and longitude</td><td>Supports distance filtering in SOQL.</td></tr></tbody></table></div>
+  </section>
+  <section class="cs-sheet" id="relationships">
+    <header class="cs-head"><h2>Relationship types</h2><p>Which relationship, and what it means for security.</p></header>
+    <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Type</th><th>Parent needed?</th><th>Sharing</th><th>On delete</th><th>Roll-ups</th></tr></thead><tbody><tr><th scope="row">Lookup</th><td>Optional (can be required)</td><td>Independent of parent</td><td>Child kept, link cleared (default)</td><td>Not built in. Use a flow or Apex</td></tr><tr><th scope="row">Master-Detail</th><td>Always</td><td>Inherited from parent</td><td>Child deleted too</td><td>Yes, on the parent</td></tr><tr><th scope="row">Many-to-many</th><td>Two master-detail links on a junction object</td><td>Follows the primary master</td><td>Junction rows removed</td><td>Yes, from each parent</td></tr><tr><th scope="row">Hierarchical</th><td>Optional, same object (User only)</td><td>n/a</td><td>n/a</td><td>No</td></tr><tr><th scope="row">External lookup</th><td>Links to an external object</td><td>Independent</td><td>n/a</td><td>No</td></tr></tbody></table></div><h4>Choosing quickly</h4><ul><li>Child should not outlive the parent, and you want roll-ups: <strong>master-detail</strong>.</li><li>Records are independent, the link is optional: <strong>lookup</strong>.</li><li>Many records on both sides: a <strong>junction object</strong> with two master-detail fields.</li></ul><p class="cs-note">Deeper explanation and diagrams on the <a href="data-model-relationships.html">data model page</a>.</p>
+  </section>
+  <section class="cs-sheet" id="security">
+    <header class="cs-head"><h2>Security layers</h2><p>Who can see what, from the widest gate to the finest.</p></header>
+    <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Layer</th><th>Controls</th><th>Can it open access?</th></tr></thead><tbody><tr><th scope="row">Organisation settings</th><td>Login hours, IP ranges, password rules</td><td>No, it restricts</td></tr><tr><th scope="row">Profile</th><td>Baseline object, field and system permissions</td><td>Yes (the base)</td></tr><tr><th scope="row">Permission set / group</th><td>Extra object, field and system permissions</td><td>Yes (adds only)</td></tr><tr><th scope="row">Object permissions (CRUD)</th><td>Create, read, edit, delete on an object</td><td>Gate to the object</td></tr><tr><th scope="row">Field-level security</th><td>Visible or read-only per field</td><td>Restricts or opens fields</td></tr><tr><th scope="row">Org-wide defaults</th><td>The most restrictive record access</td><td>Sets the floor</td></tr><tr><th scope="row">Role hierarchy</th><td>Managers see their reports' records</td><td>Opens upward</td></tr><tr><th scope="row">Sharing rules</th><td>Extra record access by criteria or owner</td><td>Opens access</td></tr><tr><th scope="row">Manual sharing and teams</th><td>Case-by-case or team-based access</td><td>Opens access</td></tr><tr><th scope="row">Restriction rules</th><td>Hide records even from users who could otherwise see them</td><td>Restricts</td></tr></tbody></table></div><h4>The order to think in</h4><ol class="cs-steps"><li>Can the user reach the object? (profile or permission set)</li><li>Which records can they see? (org-wide default, then roles, sharing rules, teams)</li><li>Which fields can they see? (field-level security)</li></ol><p class="cs-note"><strong>Check your API version.</strong> Historically Apex ran in system mode unless you opted in with <code>with sharing</code> and <code>WITH USER_MODE</code>. Summer '26 changed the defaults for newer API versions: database operations default to user mode, a class with no sharing keyword defaults to <code>with sharing</code>, <code>WITH SECURITY_ENFORCED</code> no longer compiles at API 67.0, and triggers always run in system mode. See the <a href="release-notes.html#summer-26">release notes digest</a>. More on the <a href="security-sharing.html">security and sharing page</a>.</p>
+  </section>
+  <section class="cs-sheet" id="flow">
+    <header class="cs-head"><h2>Flow elements</h2><p>The building blocks of a Flow, and when to use each.</p></header>
+    <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Element</th><th>What it does</th></tr></thead><tbody><tr><th scope="row">Get Records</th><td>Reads records into a variable. Costs a query.</td></tr><tr><th scope="row">Create / Update / Delete Records</th><td>Writes data. Costs DML.</td></tr><tr><th scope="row">Assignment</th><td>Sets variable values without touching the database.</td></tr><tr><th scope="row">Decision</th><td>Branches the flow on conditions.</td></tr><tr><th scope="row">Loop</th><td>Walks through a collection, one item at a time.</td></tr><tr><th scope="row">Collection Sort / Filter</th><td>Reorders or narrows a collection in memory.</td></tr><tr><th scope="row">Screen</th><td>Collects input from a person (screen flows only).</td></tr><tr><th scope="row">Subflow</th><td>Calls another flow so logic is reused.</td></tr><tr><th scope="row">Action</th><td>Sends email, posts to Chatter, or calls Apex or an invocable action.</td></tr><tr><th scope="row">Transform</th><td>Reshapes data from one structure into another.</td></tr><tr><th scope="row">Fault path</th><td>Handles an error from an element instead of failing the whole flow.</td></tr></tbody></table></div><div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Flow type</th><th>Starts when</th><th>Typical use</th></tr></thead><tbody><tr><th scope="row">Record-triggered</th><td>A record is created, updated or deleted</td><td>Replaces most workflow rules and Process Builder</td></tr><tr><th scope="row">Screen flow</th><td>A person launches it</td><td>Guided forms and wizards</td></tr><tr><th scope="row">Schedule-triggered</th><td>At a set time, on a batch of records</td><td>Nightly clean-up, reminders</td></tr><tr><th scope="row">Autolaunched</th><td>Called by another flow, Apex or an API</td><td>Reusable background logic</td></tr><tr><th scope="row">Platform event-triggered</th><td>An event message is published</td><td>Reacting to integrations</td></tr></tbody></table></div><h4>Rules of thumb</h4><ul><li>Keep Get Records and DML outside loops. Collect, then write once.</li><li>Use a <strong>before-save</strong> record-triggered flow to change the triggering record. It is the fastest option.</li><li>Use <strong>after-save</strong> when you need related records or actions.</li><li>Always add fault paths for anything that can fail.</li></ul><p class="cs-note">Walk-through on the <a href="automation.html">automation page</a>.</p>
+  </section>
+  <section class="cs-sheet" id="apex">
+    <header class="cs-head"><h2>Apex quick reference</h2><p>Syntax you look up often.</p></header>
+    <pre class="cs-code"><code>// Collections
+List&lt;Account> accs = new List&lt;Account>();
+Set&lt;Id> ids = new Set&lt;Id>();
+Map&lt;Id, Account> byId = new Map&lt;Id, Account>([SELECT Id, Name FROM Account]);
+
+// Safe DML with partial success
+Database.SaveResult[] results = Database.insert(records, false);
+
+// Trigger skeleton (one trigger per object, logic in a handler class)
+trigger AccountTrigger on Account (before insert, before update, after update) {
+    AccountTriggerHandler.run(Trigger.new, Trigger.oldMap, Trigger.operationType);
+}
+
+// Bulk-safe pattern
+Set&lt;Id> accountIds = new Set&lt;Id>();
+for (Contact c : Trigger.new) { accountIds.add(c.AccountId); }
+Map&lt;Id, Account> accs = new Map&lt;Id, Account>([SELECT Id, Name FROM Account WHERE Id IN :accountIds]);</code></pre><div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Trigger context variable</th><th>Meaning</th></tr></thead><tbody><tr><th scope="row"><code>Trigger.new</code></th><td>New versions of the records (insert, update, undelete)</td></tr><tr><th scope="row"><code>Trigger.old</code></th><td>Previous versions (update, delete)</td></tr><tr><th scope="row"><code>Trigger.newMap</code> / <code>oldMap</code></th><td>The same records keyed by Id</td></tr><tr><th scope="row"><code>Trigger.isBefore</code> / <code>isAfter</code></th><td>Which phase is running</td></tr><tr><th scope="row"><code>Trigger.operationType</code></th><td>An enum such as BEFORE_INSERT</td></tr></tbody></table></div><div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Async option</th><th>Best for</th></tr></thead><tbody><tr><th scope="row">Future method</th><td>A simple fire-and-forget call, such as a callout after a save</td></tr><tr><th scope="row">Queueable Apex</th><td>Chained jobs, passing complex data, job Ids to monitor</td></tr><tr><th scope="row">Batch Apex</th><td>Processing very large data sets in chunks</td></tr><tr><th scope="row">Schedulable Apex</th><td>Running something on a schedule</td></tr></tbody></table></div><p class="cs-note">Test classes need 75% overall code coverage to deploy to production, but aim for meaningful assertions, not just coverage.</p>
+  </section>
+  <section class="cs-sheet" id="order">
+    <header class="cs-head"><h2>Order of execution</h2><p>What happens, in order, when a record is saved.</p></header>
+    <ol class="cs-steps"><li>Load the record, and run system validation of layout-specific rules and field formats.</li><li>Run <strong>before-save</strong> record-triggered flows.</li><li>Run <strong>before</strong> Apex triggers.</li><li>Run most system validation again, then custom <strong>validation rules</strong>.</li><li>Run duplicate rules.</li><li>Save the record to the database (not yet committed).</li><li>Run <strong>after</strong> Apex triggers.</li><li>Run assignment, auto-response and workflow rules.</li><li>Run <strong>after-save</strong> record-triggered flows.</li><li>Run entitlement rules, then roll-up summary and cross-object updates, which can re-fire parts of the sequence on parent records.</li><li>Commit all changes to the database, then run post-commit logic such as emails and queued jobs.</li></ol><p class="cs-note">This is a simplified order that is stable enough for exam and interview answers. The full official sequence has more detail and occasionally changes, so read the <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_order_of_execution.htm" target="_blank" rel="noopener noreferrer">Triggers and Order of Execution</a> page when exact behaviour matters.</p>
+  </section>
+  <section class="cs-sheet" id="sandboxes">
+    <header class="cs-head"><h2>Sandbox types</h2><p>Which sandbox for which job.</p></header>
+    <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th>Type</th><th>Copies</th><th>Refresh interval</th><th>Typical use</th></tr></thead><tbody><tr><th scope="row">Developer</th><td>Metadata only</td><td>Daily</td><td>One developer's build and unit tests</td></tr><tr><th scope="row">Developer Pro</th><td>Metadata only, more storage</td><td>Daily</td><td>Larger builds and integration tests</td></tr><tr><th scope="row">Partial Copy</th><td>Metadata plus a sample of data</td><td>5 days</td><td>User acceptance testing, training</td></tr><tr><th scope="row">Full</th><td>Metadata and all data</td><td>29 days</td><td>Performance tests, final staging</td></tr></tbody></table></div><p class="cs-note">Storage limits differ per type and per edition, so check your org's Sandboxes page for exact figures. Source of record: <a href="https://help.salesforce.com/s/articleView?id=sf.data_sandbox_environments.htm" target="_blank" rel="noopener noreferrer">Salesforce Help, Sandbox types and templates</a>.</p>
+  </section>
+  </div>
+
+  <nav class="pillar-nav">
+    <a href="index.html">&larr; Back to ForceNotes</a>
+    <a class="next" href="glossary.html">Glossary &rarr;</a>
+  </nav>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+          <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+          <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+          <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+        </div>
+        <p>An independently owned and written study blog covering Salesforce platform fundamentals. Not affiliated with, endorsed by, or sponsored by Salesforce.com.</p>
+        <div class="foot-author">
+          <span class="author-name">Sayed Muneer Mohsin</span>
+          <span class="author-title">Founder &middot; Salesforce Enthusiast</span>
+          <div class="author-links">
+            <a href="https://www.salesforce.com/trailblazer/msayedmuneer" target="_blank" rel="noopener">Trailblazer</a>
+            <a href="https://www.linkedin.com/in/sayed-mohsin-7923a09b/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Study</h4>
+        <a href="index.html#pillars">Core pillars</a>
+        <a href="index.html#data-model">Data model</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="cheat-sheets.html">Cheat sheets</a>
+        <a href="study-plans.html">Study plans</a>
+        <a href="glossary.html">Glossary</a>
+      </div>
+      <div class="foot-col">
+        <h4>Read</h4>
+        <a href="index.html#articles">Latest notes</a>
+        <a href="interview-questions.html">Interview prep</a>
+        <a href="certifications.html">Certification practice</a>
+        <a href="playground.html">Try it yourself</a>
+        <a href="soql-practice.html">SOQL practice</a>
+        <a href="mock-interview.html">Mock interview</a>
+        <a href="progress.html">My progress</a>
+        <a href="release-notes.html">Release notes</a>
+        <a href="trending-archive.html">All trending</a>
+        <a href="index.html#subscribe">Subscribe</a>
+      </div>
+      <div class="foot-col">
+        <h4>Tracks</h4>
+        <a href="platform-crm-basics.html">Administrator</a>
+        <a href="automation.html">App Builder</a>
+        <a href="apex-development.html">Developer</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 ForceNotes. Independently written and maintained.</span>
+      <span>"Salesforce" is a trademark of Salesforce, Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site-config.js"></script>
+<script src="script.js"></script>
+<script src="assistant.js"></script>
+<script>document.getElementById("csPrint").addEventListener("click",function(){window.print();});</script>
+</body>
+</html>

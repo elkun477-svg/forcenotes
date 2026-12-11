@@ -43,6 +43,17 @@
   function qById(cert, id) { for (var i = 0; i < cert.questions.length; i++) if (cert.questions[i].id === id) return cert.questions[i]; return null; }
   function domainName(cert, id) { for (var i = 0; i < cert.domains.length; i++) if (cert.domains[i].id === id) return cert.domains[i].name; return id; }
   function link(href, text) { var a = el('a', '', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+  function reportLink(cert, q) {
+    var cfg = window.FN_CONFIG || {}, to = cfg.subscribeEmail;
+    if (!to) return el('span');
+    var subject = 'ForceNotes question issue: ' + cert.short + ' ' + q.id;
+    var NL = String.fromCharCode(10);
+    var first = q.q.split(NL)[0].slice(0, 200);
+    var body = ['Please tell us what looks wrong (wrong answer, unclear wording, outdated feature, typo):', '', '', '---', 'Exam: ' + cert.name, 'Question ID: ' + q.id, 'Question: ' + first, 'Page: ' + location.href.split('#')[0]].join(NL);
+    var a = el('a', 'report-link', 'Report a problem with this question');
+    a.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    return a;
+  }
   function btn(text, cls, fn) { var b = el('button', 'btn ' + (cls || 'btn-ghost'), text); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; }
 
   function renderStem(container, text) {
@@ -54,10 +65,33 @@
     if (window.fnHighlight) { try { window.fnHighlight(); } catch (e) { /* ignore */ } }
   }
 
+  /* ---------------------------------------------------------------- spaced repetition
+   * A missed question comes back after 1 day, then 3, then 7. Answer it right each time and it graduates.
+   * Record fields: b = box (0..3), due = when it is next due. Older records without these fall back to "missed, due a day after". */
+  var DAY = 86400000, STEPS = [1, 3, 7];
+  function dueTime(r) {
+    if (!r) return null;
+    if (r.due) return r.due;
+    if (r.b === undefined && r.l === false) return (r.t || 0) + DAY;
+    return null;
+  }
+  function isDue(r) { var d = dueTime(r); return d !== null && d <= Date.now(); }
+  function track(r, ok) {
+    var now = Date.now();
+    if (!ok) { r.b = 0; r.due = now + STEPS[0] * DAY; return; }
+    var d = dueTime(r);
+    if (d === null || now < d) return;            // not in the review track, or answered early: leave the schedule alone
+    r.b = (r.b || 0) + 1;
+    if (r.b >= STEPS.length) { r.b = STEPS.length; delete r.due; } else r.due = now + STEPS[r.b] * DAY;
+  }
+  function dueQuestions(cert) { var cs = certStore(cert.id); return cert.questions.filter(function (q) { return isDue(cs.q[q.id]); }); }
+  function nextDue(cert) { var cs = certStore(cert.id), next = null; cert.questions.forEach(function (q) { var d = dueTime(cs.q[q.id]); if (d !== null && (next === null || d < next)) next = d; }); return next; }
+
   /* ---------------------------------------------------------------- selection */
   function priority(certId, q) {
     var r = certStore(certId).q[q.id];
     var p = !r ? 2 : (r.l === false ? 1.6 : 0.6);
+    if (isDue(r)) p += 3;
     return p + Math.random() * 0.9;
   }
   function pickMixed(cert, n, domainIds) {
@@ -135,6 +169,8 @@
       [c.questions.length + ' practice questions', c.exam.questions + ' questions, ' + c.exam.minutes + ' minutes in the real exam', c.exam.passing + '% to pass the real exam'].forEach(function (t) { facts.appendChild(el('li', '', t)); });
       card.appendChild(facts);
       var prog = el('div', 'cert-mini');
+      var dueN = dueQuestions(c).length;
+      if (dueN) card.insertBefore(el('p', 'cert-due-badge', dueN + ' due for review today'), card.querySelector('.cert-facts'));
       prog.appendChild(el('span', '', st.seen ? st.seen + ' of ' + c.questions.length + ' practised' + (st.best !== null ? ', best mock exam ' + st.best + '%' : '') : 'Not started yet'));
       var bar = el('div', 'cert-bar'); var fill = el('span'); fill.style.width = pct(st.seen, c.questions.length) + '%'; bar.appendChild(fill); prog.appendChild(bar);
       card.appendChild(prog);
@@ -185,6 +221,11 @@
     var cs = certStore(cert.id);
     var missed = cert.questions.filter(function (q) { var r = cs.q[q.id]; return r && r.l === false; });
     var modes = el('div', 'cert-modes');
+    var due = dueQuestions(cert), nd = nextDue(cert), dueText;
+    if (due.length) dueText = due.length + ' question' + (due.length === 1 ? ' is' : 's are') + ' ready to come back, on a 1, 3 and 7 day schedule after you miss them. Clear them to lock them in.';
+    else if (nd) dueText = 'Nothing due right now. Your next review is ' + new Date(nd).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' }) + '.';
+    else dueText = 'Questions you miss come back here after 1 day, then 3, then 7, until you get them right each time.';
+    modes.appendChild(modeCard('Due for review', dueText, due.length ? 'Review ' + Math.min(due.length, 15) + ' now' : 'Review due', function () { startSession(cert, 'review', shuffle(due).slice(0, 15)); }, due.length > 0, !due.length));
     modes.appendChild(modeCard('Quick quiz', '10 questions mixed across the exam sections. Unseen and previously missed questions come first. You see the answer after each one.', 'Start quick quiz', function () { startSession(cert, 'quick', pickMixed(cert, 10)); }));
     modes.appendChild(modeCard('Mock exam', mockSize(cert) + ' questions in the real exam proportions, ' + mockMinutes(cert) + ' minutes' + (mockSize(cert) < cert.exam.questions ? ' (scaled down from the real ' + cert.exam.questions + ' questions and ' + cert.exam.minutes + ' minutes)' : '') + ', no answers until you finish. Flag questions and review them like the real exam.', 'Start mock exam', function () { startSession(cert, 'exam', pickExam(cert)); }, true));
     modes.appendChild(modeCard('Review missed', missed.length ? missed.length + ' question' + (missed.length === 1 ? '' : 's') + ' you got wrong last time.' : 'Questions you get wrong will collect here for a second try.', 'Review missed', function () { startSession(cert, 'review', shuffle(missed)); }, false, !missed.length));
@@ -351,6 +392,7 @@
       fb.appendChild(el('p', '', q.e));
       card.appendChild(fb);
     }
+    var rp = el('p', 'report-row'); rp.appendChild(reportLink(cert, q)); card.appendChild(rp);
     root.appendChild(card);
     hl();
     if (exam) root.appendChild(navigator(false));
@@ -372,7 +414,7 @@
     if (item.checked) return;
     item.checked = true;
     var cs = certStore(session.cert), r = cs.q[item.q.id] || { s: 0, c: 0 };
-    r.s++; var ok = isCorrect(item); if (ok) r.c++; r.l = ok; r.t = Date.now(); cs.q[item.q.id] = r; saveStore();
+    r.s++; var ok = isCorrect(item); track(r, ok); if (ok) r.c++; r.l = ok; r.t = Date.now(); cs.q[item.q.id] = r; saveStore();
     viewQuestion();
   }
   function navigator(summary) {
@@ -417,7 +459,7 @@
       var ok = it.sel.length && isCorrect(it);
       if (ok) { right++; d.right++; }
       if (exam && it.sel.length) {
-        var r = cs.q[it.q.id] || { s: 0, c: 0 }; r.s++; if (ok) r.c++; r.l = !!ok; r.t = Date.now(); cs.q[it.q.id] = r;
+        var r = cs.q[it.q.id] || { s: 0, c: 0 }; r.s++; track(r, !!ok); if (ok) r.c++; r.l = !!ok; r.t = Date.now(); cs.q[it.q.id] = r;
       }
     });
     var secs = Math.round((Math.min(Date.now(), session.endsAt || Date.now()) - session.startedAt) / 1000);
@@ -478,7 +520,7 @@
           li.appendChild(el('span', '', (it.q.a.indexOf(orig) !== -1 ? '✓ ' : (it.sel.indexOf(orig) !== -1 ? '✗ ' : '')) + it.q.o[orig] + (it.sel.indexOf(orig) !== -1 ? '  (your answer)' : '')));
           ul.appendChild(li);
         });
-        body.appendChild(ul); body.appendChild(el('p', 'cert-rv-e', it.q.e)); d.appendChild(body); listBox.appendChild(d);
+        body.appendChild(ul); body.appendChild(el('p', 'cert-rv-e', it.q.e)); var rrow = el('p', 'report-row'); rrow.appendChild(reportLink(cert, it.q)); body.appendChild(rrow); d.appendChild(body); listBox.appendChild(d);
       });
       if (!listBox.firstChild) listBox.appendChild(el('p', 'cert-note', 'Nothing here.'));
       hl();

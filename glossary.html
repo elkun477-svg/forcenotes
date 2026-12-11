@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salesforce glossary: terms explained in plain English | ForceNotes</title>
+<meta name="description" content="A searchable A to Z Salesforce glossary: 101 terms such as SOQL, governor limits, Flow, sharing rules and permission sets, explained simply.">
+<link rel="canonical" href="https://elkun477-svg.github.io/forcenotes/glossary.html">
+<meta property="og:title" content="Salesforce glossary">
+<meta property="og:description" content="A searchable A to Z Salesforce glossary: 101 terms such as SOQL, governor limits, Flow, sharing rules and permission sets, explained simply.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elkun477-svg.github.io/forcenotes/glossary.html">
+<meta property="og:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta property="og:site_name" content="ForceNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salesforce glossary">
+<meta name="twitter:description" content="A searchable A to Z Salesforce glossary: 101 terms such as SOQL, governor limits, Flow, sharing rules and permission sets, explained simply.">
+<meta name="twitter:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta name="theme-color" content="#0B0E14">
+<script>try{if(localStorage.getItem("fn-theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <a class="brand" href="index.html" aria-label="ForceNotes home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+        <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Learn<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="index.html#pillars"><strong>Core pillars</strong><span>Six topics, admin to architect</span></a>
+          <a href="index.html#roadmap"><strong>Study roadmap</strong><span>Three stages, in order</span></a>
+          <a href="index.html#data-model"><strong>Data model</strong><span>How records connect</span></a>
+          <a href="design-patterns.html"><strong>Design patterns</strong><span>Apex patterns and SOLID, runnable</span></a>
+          <a href="cheat-sheets.html"><strong>Cheat sheets</strong><span>Limits, SOQL, field types and Flow</span></a>
+          <a href="study-plans.html"><strong>Study plans</strong><span>30-day and 6-week schedules</span></a>
+          <a href="glossary.html"><strong>Glossary</strong><span>Salesforce terms in plain English</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Practice<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="interview-questions.html"><strong>Interview questions</strong><span>260+ Q&amp;As by level, flashcards</span></a>
+          <a href="playground.html"><strong>Try it yourself</strong><span>Run HTML, CSS and JS in your browser</span></a>
+          <a href="certifications.html"><strong>Certification practice</strong><span>Mock exams for nine certifications</span></a>
+          <a href="soql-practice.html"><strong>SOQL practice</strong><span>Run queries on sample data</span></a>
+          <a href="mock-interview.html"><strong>Mock interview</strong><span>Timed rounds you score yourself</span></a>
+          <a href="progress.html"><strong>My progress</strong><span>Scores, weak spots, reviews due</span></a>
+          <a href="index.html#ask"><strong>Ask the assistant</strong><span>Research topics with live web search</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Read<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="index.html#articles"><strong>Study notes</strong><span>Short worked explanations</span></a>
+          <a href="trending-archive.html"><strong>Trending</strong><span>What's new in the ecosystem</span></a>
+          <a href="release-notes.html"><strong>Release notes</strong><span>What changed, in plain English</span></a>
+          <a href="index.html#subscribe"><strong>Subscribe</strong><span>One note a week</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="search-toggle" id="searchToggle" aria-label="Open search">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1.4"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="search-toggle theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3.4" stroke="currentColor" stroke-width="1.4"/><path d="M9 1.8V3.4M9 14.6V16.2M1.8 9H3.4M14.6 9H16.2M3.9 3.9L5 5M13 13L14.1 14.1M3.9 14.1L5 13M13 5L14.1 3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 11.2A6 6 0 0 1 6.8 3.5A6 6 0 1 0 14.5 11.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary nav-cta" href="index.html#pillars">Start learning</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5H16M2 9H16M2 13.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="mobile-menu">
+      <span class="mobile-group">Learn</span>
+      <a href="index.html#pillars">Core pillars</a>
+      <a href="index.html#roadmap">Study roadmap</a>
+      <a href="index.html#data-model">Data model</a>
+      <a href="design-patterns.html">Design patterns</a>
+      <a href="cheat-sheets.html">Cheat sheets</a>
+      <a href="study-plans.html">Study plans</a>
+      <a href="glossary.html">Glossary</a>
+      <span class="mobile-group">Practice</span>
+      <a href="interview-questions.html">Interview questions</a>
+      <a href="playground.html">Try it yourself</a>
+      <a href="certifications.html">Certification practice</a>
+      <a href="soql-practice.html">SOQL practice</a>
+      <a href="mock-interview.html">Mock interview</a>
+      <a href="progress.html">My progress</a>
+      <a href="index.html#ask">Ask the assistant</a>
+      <span class="mobile-group">Read</span>
+      <a href="index.html#articles">Study notes</a>
+      <a href="trending-archive.html">Trending</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="index.html#subscribe">Subscribe</a>
+    </div>
+  </div>
+</header>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search ForceNotes..." aria-label="Search"/>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="breadcrumb"><a href="index.html">ForceNotes</a> <span class="crumb-sep">&rsaquo;</span> Glossary</div>
+
+  <section class="topic-hero">
+    <span class="eyebrow">Plain-English definitions</span>
+    <h1>Salesforce glossary</h1>
+    <p class="lede">The 101 terms you will meet in every study guide and interview, each in a sentence or two, with a link to the full explanation on ForceNotes.</p>
+  </section>
+
+  <div class="gl-tools">
+    <label class="visually-hidden" for="glFilter">Filter terms</label>
+    <input type="search" id="glFilter" class="gl-filter" placeholder="Filter terms, for example sharing or flow" autocomplete="off">
+    <nav class="gl-letters" aria-label="Jump to letter"><a href="#letter-A">A</a><a href="#letter-B">B</a><a href="#letter-C">C</a><a href="#letter-D">D</a><a href="#letter-E">E</a><a href="#letter-F">F</a><a href="#letter-G">G</a><a href="#letter-H">H</a><a href="#letter-I">I</a><a href="#letter-J">J</a><a href="#letter-L">L</a><a href="#letter-M">M</a><a href="#letter-N">N</a><a href="#letter-O">O</a><a href="#letter-P">P</a><a href="#letter-Q">Q</a><a href="#letter-R">R</a><a href="#letter-S">S</a><a href="#letter-T">T</a><a href="#letter-U">U</a><a href="#letter-V">V</a><a href="#letter-W">W</a></nav>
+    <p class="gl-count" id="glCount" aria-live="polite"></p>
+  </div>
+
+  <div class="gl-list" id="glList">
+    <section class="gl-group" data-letter="A" id="letter-A"><h2>A</h2><dl>
+      <div class="gl-item" id="account" data-term="account"><dt>Account</dt><dd>A company or organisation you do business with. Most other CRM records connect back to one. <a class="gl-see" href="platform-crm-basics.html#crm-basics">See: CRM basics</a></dd></div>
+      <div class="gl-item" id="agentforce" data-term="agentforce"><dt>Agentforce</dt><dd>Salesforce's platform for building AI agents that can answer questions and take actions on your data using instructions and tools you configure.</dd></div>
+      <div class="gl-item" id="aggregate-query" data-term="aggregate query"><dt>Aggregate query</dt><dd>A SOQL query that summarises rows with functions such as COUNT, SUM, AVG, MIN and MAX, usually with GROUP BY. <a class="gl-see" href="apex-development.html#soql-sosl">See: SOQL and SOSL</a></dd></div>
+      <div class="gl-item" id="apex" data-term="apex"><dt>Apex</dt><dd>Salesforce's Java-like programming language for server-side logic. It runs on the platform and is subject to governor limits. <a class="gl-see" href="apex-development.html#apex-triggers">See: Apex triggers</a></dd></div>
+      <div class="gl-item" id="apex-trigger" data-term="apex trigger"><dt>Apex trigger</dt><dd>Apex code that runs automatically before or after records are inserted, updated, deleted or undeleted. <a class="gl-see" href="apex-development.html#apex-triggers">See: Apex triggers</a></dd></div>
+      <div class="gl-item" id="api-name" data-term="api name"><dt>API name</dt><dd>The unique technical name of an object or field, used in code and formulas. Custom ones end in <code>__c</code>. <a class="gl-see" href="platform-crm-basics.html#fields">See: Fields</a></dd></div>
+      <div class="gl-item" id="app" data-term="app"><dt>App</dt><dd>A group of tabs and utilities that together serve a job, such as Sales or Service, chosen from the app launcher. <a class="gl-see" href="platform-crm-basics.html#crm-basics">See: CRM basics</a></dd></div>
+      <div class="gl-item" id="appexchange" data-term="appexchange"><dt>AppExchange</dt><dd>The marketplace where you can find packaged apps and components built by Salesforce partners.</dd></div>
+      <div class="gl-item" id="approval-process" data-term="approval process"><dt>Approval process</dt><dd>A defined sequence of approval steps a record goes through, with approvers, actions and rules for each stage. <a class="gl-see" href="automation.html#approval-processes">See: Approval processes</a></dd></div>
+      <div class="gl-item" id="asynchronous-apex" data-term="asynchronous apex"><dt>Asynchronous Apex</dt><dd>Apex that runs outside the user's request, such as future methods, Queueable, Batch and Schedulable classes, usually with higher limits. <a class="gl-see" href="apex-development.html#governor-limits">See: Governor limits</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="B" id="letter-B"><h2>B</h2><dl>
+      <div class="gl-item" id="batch-apex" data-term="batch apex"><dt>Batch Apex</dt><dd>An Apex class that processes very large numbers of records in smaller chunks, each chunk getting its own set of limits. <a class="gl-see" href="apex-development.html#governor-limits">See: Governor limits</a></dd></div>
+      <div class="gl-item" id="before-save-flow" data-term="before-save flow"><dt>Before-save flow</dt><dd>A record-triggered flow that changes the triggering record before it is written to the database. It is the fastest kind of flow. <a class="gl-see" href="automation.html#flow-builder">See: Flow Builder</a></dd></div>
+      <div class="gl-item" id="big-object" data-term="big object"><dt>Big object</dt><dd>A storage option for very large volumes of data, such as audit history, with a limited feature set.</dd></div>
+      <div class="gl-item" id="bulkification" data-term="bulkification"><dt>Bulkification</dt><dd>Writing code so it handles many records at once, with queries and DML outside loops, rather than assuming one record at a time. <a class="gl-see" href="apex-development.html#governor-limits">See: Governor limits</a></dd></div>
+      <div class="gl-item" id="business-analyst" data-term="business analyst"><dt>Business Analyst</dt><dd>A role that gathers requirements and translates them into solutions. Also the name of a Salesforce certification. <a class="gl-see" href="certifications.html">See: Certification practice</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="C" id="letter-C"><h2>C</h2><dl>
+      <div class="gl-item" id="campaign" data-term="campaign"><dt>Campaign</dt><dd>A marketing initiative you track, with members, responses and influenced opportunities. <a class="gl-see" href="platform-crm-basics.html#crm-basics">See: CRM basics</a></dd></div>
+      <div class="gl-item" id="case" data-term="case"><dt>Case</dt><dd>A record of a customer question or problem that support tracks until it is resolved. <a class="gl-see" href="platform-crm-basics.html#crm-basics">See: CRM basics</a></dd></div>
+      <div class="gl-item" id="change-set" data-term="change set"><dt>Change set</dt><dd>A way to move metadata between related orgs, such as sandbox to production, using the Setup UI. <a class="gl-see" href="architecture-integration.html#change-management">See: Change management</a></dd></div>
+      <div class="gl-item" id="chatter" data-term="chatter"><dt>Chatter</dt><dd>The built-in social feed for posting updates, files and mentions on records and groups.</dd></div>
+      <div class="gl-item" id="community-experience-cloud" data-term="community / experience cloud"><dt>Community / Experience Cloud</dt><dd>A site you build for customers, partners or employees outside your main org, with controlled access to records.</dd></div>
+      <div class="gl-item" id="contact" data-term="contact"><dt>Contact</dt><dd>A person associated with an account. Contacts can also exist without an account in the right setup. <a class="gl-see" href="platform-crm-basics.html#crm-basics">See: CRM basics</a></dd></div>
+      <div class="gl-item" id="crud" data-term="crud"><dt>CRUD</dt><dd>Create, Read, Update and Delete: the four basic object-level permissions a user can have. <a class="gl-see" href="security-sharing.html#profiles-permsets">See: Profiles and permission sets</a></dd></div>
+      <div class="gl-item" id="custom-metadata-type" data-term="custom metadata type"><dt>Custom metadata type</dt><dd>A configuration table stored as metadata that can be deployed between orgs, ideal for settings and mappings.</dd></div>
+      <div class="gl-item" id="custom-object" data-term="custom object"><dt>Custom object</dt><dd>An object you create yourself to store data specific to your business. <a class="gl-see" href="platform-crm-basics.html#objects">See: Objects</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="D" id="letter-D"><h2>D</h2><dl>
+      <div class="gl-item" id="dashboard" data-term="dashboard"><dt>Dashboard</dt><dd>A visual page of charts and tables built from reports so you can see the state of the business at a glance. <a class="gl-see" href="platform-crm-basics.html#reports-dashboards">See: Reports and dashboards</a></dd></div>
+      <div class="gl-item" id="data-loader" data-term="data loader"><dt>Data Loader</dt><dd>A client tool for importing, updating, exporting and deleting large numbers of records. <a class="gl-see" href="architecture-integration.html#data-loader">See: Data Loader</a></dd></div>
+      <div class="gl-item" id="data-skew" data-term="data skew"><dt>Data skew</dt><dd>When a very large number of child records point at one parent or one owner, which can cause locking and slow sharing calculations.</dd></div>
+      <div class="gl-item" id="dependency-injection" data-term="dependency injection"><dt>Dependency injection</dt><dd>Passing an object's collaborators in from outside instead of creating them inside, which makes code easier to test and change. <a class="gl-see" href="design-patterns.html">See: Design patterns</a></dd></div>
+      <div class="gl-item" id="deployment" data-term="deployment"><dt>Deployment</dt><dd>Moving configuration and code from one org to another, using change sets, the CLI or a CI pipeline. <a class="gl-see" href="architecture-integration.html#change-management">See: Change management</a></dd></div>
+      <div class="gl-item" id="developer-console" data-term="developer console"><dt>Developer Console</dt><dd>A browser tool for writing and debugging Apex, running queries and reading logs.</dd></div>
+      <div class="gl-item" id="dml" data-term="dml"><dt>DML</dt><dd>Data Manipulation Language: the operations that change records, namely insert, update, upsert, delete and undelete. <a class="gl-see" href="apex-development.html#governor-limits">See: Governor limits</a></dd></div>
+      <div class="gl-item" id="duplicate-rule" data-term="duplicate rule"><dt>Duplicate rule</dt><dd>A rule that decides what happens when someone tries to create a record that looks like an existing one. <a class="gl-see" href="platform-crm-basics.html#data-management">See: Data management</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="E" id="letter-E"><h2>E</h2><dl>
+      <div class="gl-item" id="einstein" data-term="einstein"><dt>Einstein</dt><dd>Salesforce's umbrella name for its AI features embedded in the platform.</dd></div>
+      <div class="gl-item" id="email-template" data-term="email template"><dt>Email template</dt><dd>A reusable email layout with merge fields filled in from record data.</dd></div>
+      <div class="gl-item" id="entitlement" data-term="entitlement"><dt>Entitlement</dt><dd>A record that defines the level of support a customer is owed, such as response times.</dd></div>
+      <div class="gl-item" id="event-platform-event" data-term="event (platform event)"><dt>Event (platform event)</dt><dd>A message published by one system or process that others can subscribe to, supporting loosely coupled integrations. <a class="gl-see" href="architecture-integration.html#integration-patterns">See: Integration patterns</a></dd></div>
+      <div class="gl-item" id="external-id" data-term="external id"><dt>External ID</dt><dd>A custom field marked as a record identifier from another system, used to upsert and match records without knowing the Salesforce Id. <a class="gl-see" href="architecture-integration.html#data-loader">See: Data Loader</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="F" id="letter-F"><h2>F</h2><dl>
+      <div class="gl-item" id="field-level-security" data-term="field-level security"><dt>Field-level security</dt><dd>Controls whether each field on an object is visible or editable for a given user. <a class="gl-see" href="security-sharing.html#field-level-security">See: Field-level security</a></dd></div>
+      <div class="gl-item" id="flow" data-term="flow"><dt>Flow</dt><dd>The main declarative automation tool. Flows can be record-triggered, screen-based, scheduled or autolaunched. <a class="gl-see" href="automation.html#flow-builder">See: Flow Builder</a></dd></div>
+      <div class="gl-item" id="formula-field" data-term="formula field"><dt>Formula field</dt><dd>A read-only field whose value is calculated from other fields, merge fields and functions. <a class="gl-see" href="platform-crm-basics.html#fields">See: Fields</a></dd></div>
+      <div class="gl-item" id="future-method" data-term="future method"><dt>Future method</dt><dd>A simple way to run Apex asynchronously by marking a static method with the <code>@future</code> annotation. <a class="gl-see" href="apex-development.html#governor-limits">See: Governor limits</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="G" id="letter-G"><h2>G</h2><dl>
+      <div class="gl-item" id="governor-limits" data-term="governor limits"><dt>Governor limits</dt><dd>Runtime limits that stop one customer's code using too many shared resources, such as 100 synchronous SOQL queries per transaction. <a class="gl-see" href="apex-development.html#governor-limits">See: Governor limits</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="H" id="letter-H"><h2>H</h2><dl>
+      <div class="gl-item" id="hierarchy-custom-setting" data-term="hierarchy custom setting"><dt>Hierarchy custom setting</dt><dd>A configuration object whose values can differ by org, profile or user.</dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="I" id="letter-I"><h2>I</h2><dl>
+      <div class="gl-item" id="id-record-id" data-term="id (record id)"><dt>Id (record Id)</dt><dd>The unique 15 or 18 character identifier of a record. The 18-character form is case-insensitive and safer for integrations. <a class="gl-see" href="platform-crm-basics.html#fields">See: Fields</a></dd></div>
+      <div class="gl-item" id="idempotent" data-term="idempotent"><dt>Idempotent</dt><dd>An operation that gives the same result however many times you run it, important for safe retries in integrations. <a class="gl-see" href="architecture-integration.html#integration-patterns">See: Integration patterns</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="J" id="letter-J"><h2>J</h2><dl>
+      <div class="gl-item" id="junction-object" data-term="junction object"><dt>Junction object</dt><dd>An object with two master-detail relationships that creates a many-to-many link between two other objects. <a class="gl-see" href="data-model-relationships.html#lookup-master-detail">See: Lookup and master-detail</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="L" id="letter-L"><h2>L</h2><dl>
+      <div class="gl-item" id="lead" data-term="lead"><dt>Lead</dt><dd>A person or company who has shown interest but is not yet qualified. When qualified, a lead is converted into an account, contact and optionally an opportunity. <a class="gl-see" href="platform-crm-basics.html#crm-basics">See: CRM basics</a></dd></div>
+      <div class="gl-item" id="lightning-app-builder" data-term="lightning app builder"><dt>Lightning App Builder</dt><dd>A drag-and-drop tool for composing app, home and record pages from components.</dd></div>
+      <div class="gl-item" id="lightning-web-components-lwc" data-term="lightning web components (lwc)"><dt>Lightning Web Components (LWC)</dt><dd>Salesforce's modern UI framework, built on web standards such as custom elements and modules. <a class="gl-see" href="apex-development.html#lwc">See: Lightning Web Components</a></dd></div>
+      <div class="gl-item" id="lookup-relationship" data-term="lookup relationship"><dt>Lookup relationship</dt><dd>A loose link between two objects. The child can exist without the parent and sharing is independent. <a class="gl-see" href="data-model-relationships.html#lookup-master-detail">See: Lookup and master-detail</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="M" id="letter-M"><h2>M</h2><dl>
+      <div class="gl-item" id="master-detail-relationship" data-term="master-detail relationship"><dt>Master-detail relationship</dt><dd>A tight link where the child record is owned by the parent, inherits its sharing and is deleted with it. <a class="gl-see" href="data-model-relationships.html#lookup-master-detail">See: Lookup and master-detail</a></dd></div>
+      <div class="gl-item" id="metadata" data-term="metadata"><dt>Metadata</dt><dd>The configuration that describes your org, such as objects, fields, flows and page layouts, as opposed to the data in records. <a class="gl-see" href="architecture-integration.html#change-management">See: Change management</a></dd></div>
+      <div class="gl-item" id="metadata-api" data-term="metadata api"><dt>Metadata API</dt><dd>The API used to retrieve and deploy configuration between orgs and tools. <a class="gl-see" href="architecture-integration.html#change-management">See: Change management</a></dd></div>
+      <div class="gl-item" id="multi-org" data-term="multi-org"><dt>Multi-org</dt><dd>Running more than one Salesforce org, often after acquisitions, with decisions about how they share data. <a class="gl-see" href="architecture-integration.html#multi-org">See: Multi-org</a></dd></div>
+      <div class="gl-item" id="my-domain" data-term="my domain"><dt>My Domain</dt><dd>Your org's own sign-in URL and domain name.</dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="N" id="letter-N"><h2>N</h2><dl>
+      <div class="gl-item" id="named-credential" data-term="named credential"><dt>Named credential</dt><dd>A secure place to store the endpoint and authentication details for a callout, so credentials never sit in code. <a class="gl-see" href="architecture-integration.html#integration-patterns">See: Integration patterns</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="O" id="letter-O"><h2>O</h2><dl>
+      <div class="gl-item" id="oauth" data-term="oauth"><dt>OAuth</dt><dd>An authorisation standard that lets one system access another on a user's behalf without sharing the password. <a class="gl-see" href="architecture-integration.html#integration-patterns">See: Integration patterns</a></dd></div>
+      <div class="gl-item" id="object" data-term="object"><dt>Object</dt><dd>A table-like container for one kind of record, such as Account or Invoice. <a class="gl-see" href="platform-crm-basics.html#objects">See: Objects</a></dd></div>
+      <div class="gl-item" id="omni-channel" data-term="omni-channel"><dt>Omni-Channel</dt><dd>A feature that routes work items such as cases and chats to the right available agents.</dd></div>
+      <div class="gl-item" id="opportunity" data-term="opportunity"><dt>Opportunity</dt><dd>A potential sale you are tracking, with an amount, a close date and a stage. <a class="gl-see" href="platform-crm-basics.html#crm-basics">See: CRM basics</a></dd></div>
+      <div class="gl-item" id="org" data-term="org"><dt>Org</dt><dd>A single Salesforce instance with its own data, configuration and users. <a class="gl-see" href="platform-crm-basics.html#crm-basics">See: CRM basics</a></dd></div>
+      <div class="gl-item" id="org-wide-defaults-owd" data-term="org-wide defaults (owd)"><dt>Org-wide defaults (OWD)</dt><dd>The baseline record access for each object, set to the most restrictive level any user needs. Other features open access up from here. <a class="gl-see" href="security-sharing.html#security-model">See: Security model</a></dd></div>
+      <div class="gl-item" id="owner" data-term="owner"><dt>Owner</dt><dd>The user or queue that owns a record. Ownership can drive sharing and reporting. <a class="gl-see" href="security-sharing.html#security-model">See: Security model</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="P" id="letter-P"><h2>P</h2><dl>
+      <div class="gl-item" id="package" data-term="package"><dt>Package</dt><dd>A container for metadata that can be installed in other orgs, either managed (by partners) or unlocked (by teams). <a class="gl-see" href="architecture-integration.html#change-management">See: Change management</a></dd></div>
+      <div class="gl-item" id="page-layout" data-term="page layout"><dt>Page layout</dt><dd>Decides which fields, sections and related lists appear on a record page, and which are required or read-only. <a class="gl-see" href="data-model-relationships.html#record-types">See: Record types</a></dd></div>
+      <div class="gl-item" id="permission-set" data-term="permission set"><dt>Permission set</dt><dd>A collection of permissions that adds access on top of a user's profile. <a class="gl-see" href="security-sharing.html#profiles-permsets">See: Profiles and permission sets</a></dd></div>
+      <div class="gl-item" id="permission-set-group" data-term="permission set group"><dt>Permission set group</dt><dd>A bundle of permission sets assigned together, usually matching a job role. <a class="gl-see" href="security-sharing.html#profiles-permsets">See: Profiles and permission sets</a></dd></div>
+      <div class="gl-item" id="picklist" data-term="picklist"><dt>Picklist</dt><dd>A field where users choose from a defined list of values. <a class="gl-see" href="platform-crm-basics.html#fields">See: Fields</a></dd></div>
+      <div class="gl-item" id="platform-event" data-term="platform event"><dt>Platform event</dt><dd>See Event (platform event). <a class="gl-see" href="architecture-integration.html#integration-patterns">See: Integration patterns</a></dd></div>
+      <div class="gl-item" id="process-builder" data-term="process builder"><dt>Process Builder</dt><dd>The older point-and-click automation tool, now replaced for new work by Flow. <a class="gl-see" href="automation.html#flow-builder">See: Flow Builder</a></dd></div>
+      <div class="gl-item" id="profile" data-term="profile"><dt>Profile</dt><dd>A baseline set of permissions and settings, assigned to every user. <a class="gl-see" href="security-sharing.html#profiles-permsets">See: Profiles and permission sets</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="Q" id="letter-Q"><h2>Q</h2><dl>
+      <div class="gl-item" id="queueable-apex" data-term="queueable apex"><dt>Queueable Apex</dt><dd>An asynchronous Apex interface that supports chaining jobs and passing complex data. <a class="gl-see" href="apex-development.html#governor-limits">See: Governor limits</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="R" id="letter-R"><h2>R</h2><dl>
+      <div class="gl-item" id="record-type" data-term="record type"><dt>Record type</dt><dd>Lets different groups see different picklist values and page layouts on the same object. <a class="gl-see" href="data-model-relationships.html#record-types">See: Record types</a></dd></div>
+      <div class="gl-item" id="record-triggered-flow" data-term="record-triggered flow"><dt>Record-triggered flow</dt><dd>A flow that starts automatically when a record is created, updated or deleted. <a class="gl-see" href="automation.html#flow-builder">See: Flow Builder</a></dd></div>
+      <div class="gl-item" id="relationship" data-term="relationship"><dt>Relationship</dt><dd>A link between two objects. Types include lookup, master-detail, many-to-many and hierarchical. <a class="gl-see" href="data-model-relationships.html#lookup-master-detail">See: Lookup and master-detail</a></dd></div>
+      <div class="gl-item" id="report" data-term="report"><dt>Report</dt><dd>A saved query over your data, displayed as a table, summary or matrix. <a class="gl-see" href="platform-crm-basics.html#reports-dashboards">See: Reports and dashboards</a></dd></div>
+      <div class="gl-item" id="rest-api" data-term="rest api"><dt>REST API</dt><dd>A web API that uses standard HTTP verbs and JSON to create, read, update and delete Salesforce records. <a class="gl-see" href="architecture-integration.html#integration-patterns">See: Integration patterns</a></dd></div>
+      <div class="gl-item" id="role" data-term="role"><dt>Role</dt><dd>A position in the role hierarchy. People higher up can generally see records owned by people below them. <a class="gl-see" href="security-sharing.html#security-model">See: Security model</a></dd></div>
+      <div class="gl-item" id="role-hierarchy" data-term="role hierarchy"><dt>Role hierarchy</dt><dd>A tree of roles that opens record access upwards, so managers can see what their reports own. <a class="gl-see" href="security-sharing.html#security-model">See: Security model</a></dd></div>
+      <div class="gl-item" id="roll-up-summary-field" data-term="roll-up summary field"><dt>Roll-up summary field</dt><dd>A field on a master record that counts, sums or finds the min or max of its detail records. <a class="gl-see" href="data-model-relationships.html#lookup-master-detail">See: Lookup and master-detail</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="S" id="letter-S"><h2>S</h2><dl>
+      <div class="gl-item" id="sales-cloud" data-term="sales cloud"><dt>Sales Cloud</dt><dd>The Salesforce product focused on leads, opportunities, accounts and forecasting.</dd></div>
+      <div class="gl-item" id="sandbox" data-term="sandbox"><dt>Sandbox</dt><dd>A copy of your production org, used for building and testing safely. Types include Developer, Developer Pro, Partial Copy and Full. <a class="gl-see" href="architecture-integration.html#change-management">See: Change management</a></dd></div>
+      <div class="gl-item" id="schema-builder" data-term="schema builder"><dt>Schema Builder</dt><dd>A visual tool for viewing and editing objects, fields and relationships. <a class="gl-see" href="data-model-relationships.html#schema-builder">See: Schema Builder</a></dd></div>
+      <div class="gl-item" id="service-cloud" data-term="service cloud"><dt>Service Cloud</dt><dd>The Salesforce product focused on cases, knowledge and customer support.</dd></div>
+      <div class="gl-item" id="sharing-rule" data-term="sharing rule"><dt>Sharing rule</dt><dd>Gives access to records beyond the org-wide default based on ownership or field criteria. <a class="gl-see" href="security-sharing.html#security-model">See: Security model</a></dd></div>
+      <div class="gl-item" id="soap-api" data-term="soap api"><dt>SOAP API</dt><dd>A web service API that uses XML messages and a WSDL contract. <a class="gl-see" href="architecture-integration.html#integration-patterns">See: Integration patterns</a></dd></div>
+      <div class="gl-item" id="solid" data-term="solid"><dt>SOLID</dt><dd>Five design principles (single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion) for maintainable code. <a class="gl-see" href="design-patterns.html#solid">See: SOLID principles</a></dd></div>
+      <div class="gl-item" id="soql" data-term="soql"><dt>SOQL</dt><dd>Salesforce Object Query Language: how you read records, similar to SQL but object-oriented, with no joins and limited syntax. <a class="gl-see" href="apex-development.html#soql-sosl">See: SOQL and SOSL</a></dd></div>
+      <div class="gl-item" id="sosl" data-term="sosl"><dt>SOSL</dt><dd>Salesforce Object Search Language: searches text across multiple objects at once. <a class="gl-see" href="apex-development.html#soql-sosl">See: SOQL and SOSL</a></dd></div>
+      <div class="gl-item" id="standard-object" data-term="standard object"><dt>Standard object</dt><dd>An object that ships with Salesforce, such as Account, Contact or Opportunity. <a class="gl-see" href="platform-crm-basics.html#objects">See: Objects</a></dd></div>
+      <div class="gl-item" id="static-resource" data-term="static resource"><dt>Static resource</dt><dd>A file such as an image, script or style sheet uploaded to the org for use in pages and components.</dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="T" id="letter-T"><h2>T</h2><dl>
+      <div class="gl-item" id="test-class" data-term="test class"><dt>Test class</dt><dd>Apex code that checks other Apex works. Production deployments need 75% code coverage across the org. <a class="gl-see" href="apex-development.html#apex-triggers">See: Apex triggers</a></dd></div>
+      <div class="gl-item" id="trailhead" data-term="trailhead"><dt>Trailhead</dt><dd>Salesforce's free, hands-on learning platform with modules, projects and badges.</dd></div>
+      <div class="gl-item" id="trigger-handler" data-term="trigger handler"><dt>Trigger handler</dt><dd>A class that holds trigger logic so the trigger itself stays tiny, making the code testable and reusable. <a class="gl-see" href="design-patterns.html">See: Design patterns</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="U" id="letter-U"><h2>U</h2><dl>
+      <div class="gl-item" id="unlocked-package" data-term="unlocked package"><dt>Unlocked package</dt><dd>A package type that groups metadata for a team to version, install and upgrade between orgs. <a class="gl-see" href="architecture-integration.html#change-management">See: Change management</a></dd></div>
+      <div class="gl-item" id="user" data-term="user"><dt>User</dt><dd>A person with a login to the org, having a profile, optional role, and permission sets. <a class="gl-see" href="security-sharing.html#security-model">See: Security model</a></dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="V" id="letter-V"><h2>V</h2><dl>
+      <div class="gl-item" id="validation-rule" data-term="validation rule"><dt>Validation rule</dt><dd>A formula that stops a record being saved when it evaluates to true, showing an error message you write. <a class="gl-see" href="automation.html#validation-rules">See: Validation rules</a></dd></div>
+      <div class="gl-item" id="visualforce" data-term="visualforce"><dt>Visualforce</dt><dd>The older server-side page framework using markup tags, still found in many orgs but not used for new UI work.</dd></div>
+    </dl></section>
+    <section class="gl-group" data-letter="W" id="letter-W"><h2>W</h2><dl>
+      <div class="gl-item" id="wire-service" data-term="wire service"><dt>Wire service</dt><dd>The LWC feature that provisions data to a component reactively from Apex methods or the platform. <a class="gl-see" href="apex-development.html#lwc">See: Lightning Web Components</a></dd></div>
+      <div class="gl-item" id="with-sharing" data-term="with sharing"><dt>With sharing</dt><dd>An Apex keyword that makes a class respect the running user's record access instead of running with full access. <a class="gl-see" href="security-sharing.html#security-model">See: Security model</a></dd></div>
+      <div class="gl-item" id="workflow-rule" data-term="workflow rule"><dt>Workflow rule</dt><dd>The older automation tool for simple field updates and alerts. Replaced by Flow for new work. <a class="gl-see" href="automation.html#flow-builder">See: Flow Builder</a></dd></div>
+    </dl></section>
+  </div>
+  <p class="gl-empty" id="glEmpty" hidden>No terms match that search. Try a shorter word.</p>
+
+  <nav class="pillar-nav">
+    <a href="index.html">&larr; Back to ForceNotes</a>
+    <a class="next" href="cheat-sheets.html">Cheat sheets &rarr;</a>
+  </nav>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+          <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+          <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+          <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+        </div>
+        <p>An independently owned and written study blog covering Salesforce platform fundamentals. Not affiliated with, endorsed by, or sponsored by Salesforce.com.</p>
+        <div class="foot-author">
+          <span class="author-name">Sayed Muneer Mohsin</span>
+          <span class="author-title">Founder &middot; Salesforce Enthusiast</span>
+          <div class="author-links">
+            <a href="https://www.salesforce.com/trailblazer/msayedmuneer" target="_blank" rel="noopener">Trailblazer</a>
+            <a href="https://www.linkedin.com/in/sayed-mohsin-7923a09b/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Study</h4>
+        <a href="index.html#pillars">Core pillars</a>
+        <a href="index.html#data-model">Data model</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="cheat-sheets.html">Cheat sheets</a>
+        <a href="study-plans.html">Study plans</a>
+        <a href="glossary.html">Glossary</a>
+      </div>
+      <div class="foot-col">
+        <h4>Read</h4>
+        <a href="index.html#articles">Latest notes</a>
+        <a href="interview-questions.html">Interview prep</a>
+        <a href="certifications.html">Certification practice</a>
+        <a href="playground.html">Try it yourself</a>
+        <a href="soql-practice.html">SOQL practice</a>
+        <a href="mock-interview.html">Mock interview</a>
+        <a href="progress.html">My progress</a>
+        <a href="release-notes.html">Release notes</a>
+        <a href="trending-archive.html">All trending</a>
+        <a href="index.html#subscribe">Subscribe</a>
+      </div>
+      <div class="foot-col">
+        <h4>Tracks</h4>
+        <a href="platform-crm-basics.html">Administrator</a>
+        <a href="automation.html">App Builder</a>
+        <a href="apex-development.html">Developer</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 ForceNotes. Independently written and maintained.</span>
+      <span>"Salesforce" is a trademark of Salesforce, Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site-config.js"></script>
+<script src="script.js"></script>
+<script src="assistant.js"></script>
+<script>(function(){var f=document.getElementById('glFilter'),items=[].slice.call(document.querySelectorAll('.gl-item')),groups=[].slice.call(document.querySelectorAll('.gl-group')),c=document.getElementById('glCount'),e=document.getElementById('glEmpty');
+function run(){var q=f.value.trim().toLowerCase(),n=0;items.forEach(function(i){var m=!q||i.textContent.toLowerCase().indexOf(q)>-1;i.hidden=!m;if(m)n++;});groups.forEach(function(g){g.hidden=!g.querySelector('.gl-item:not([hidden])');});c.textContent=q?n+' of '+items.length+' terms':items.length+' terms';e.hidden=n>0;}
+f.addEventListener('input',run);run();})();</script>
+</body>
+</html>
