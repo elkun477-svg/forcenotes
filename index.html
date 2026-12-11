@@ -183,85 +183,115 @@
       <p>Every certification path and every real Salesforce org is built from the same underlying concepts. These are the pillars this blog organizes its notes around.</p>
     </div>
     <div class="pillars-layout">
-    <div class="pillar-grid">
+    <div class="pillar-grid pillar-acc">
 
-      <div class="pillar">
-        <div class="icon cat-admin"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/></svg></div>
-        <h3>Platform &amp; CRM basics</h3>
-        <p>What a CRM is for, how Salesforce organizes records, and how to navigate Setup without getting lost.</p>
-        <div class="chips">
+      <details class="pacc" name="pillars">
+        <summary>
+          <span class="icon cat-admin"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          <span class="pacc-text"><span class="pacc-title">Platform &amp; CRM basics</span><span class="pacc-tag">Objects, fields and finding your way around Setup</span></span>
+          <svg class="pacc-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pacc-body">
+          <p>What a CRM is for, how Salesforce organizes records, and how to navigate Setup without getting lost.</p>
+          <div class="chips">
           <span class="chip">Standard vs Custom Objects</span>
           <span class="chip">Fields &amp; Data Types</span>
           <span class="chip">Lightning Experience</span>
           <span class="chip">App Builder</span>
         </div>
-        <a class="go" href="platform-crm-basics.html">Explore notes →</a>
-      </div>
+          <a class="go" href="platform-crm-basics.html">Explore notes →</a>
+        </div>
+      </details>
 
-      <div class="pillar">
-        <div class="icon cat-data-model"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="5" cy="5" r="2.2" stroke="currentColor" stroke-width="1.4"/><circle cx="13" cy="5" r="2.2" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="13" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 6.2L11.4 6.2M6.6 6.8L8 11.2M11.4 6.8L10 11.2" stroke="currentColor" stroke-width="1.2"/></svg></div>
-        <h3>Data model &amp; relationships</h3>
-        <p>How records connect to each other, and why the choice between relationship types shapes everything downstream.</p>
-        <div class="chips">
+      <details class="pacc" name="pillars">
+        <summary>
+          <span class="icon cat-data-model"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="5" cy="5" r="2.2" stroke="currentColor" stroke-width="1.4"/><circle cx="13" cy="5" r="2.2" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="13" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 6.2L11.4 6.2M6.6 6.8L8 11.2M11.4 6.8L10 11.2" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          <span class="pacc-text"><span class="pacc-title">Data model &amp; relationships</span><span class="pacc-tag">How records connect, and why the type matters</span></span>
+          <svg class="pacc-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pacc-body">
+          <p>How records connect to each other, and why the choice between relationship types shapes everything downstream.</p>
+          <div class="chips">
           <span class="chip">Lookup vs Master-Detail</span>
           <span class="chip">Schema Builder</span>
           <span class="chip">Record Types</span>
           <span class="chip">Page Layouts</span>
         </div>
-        <a class="go" href="data-model-relationships.html">Explore notes →</a>
-      </div>
+          <a class="go" href="data-model-relationships.html">Explore notes →</a>
+        </div>
+      </details>
 
-      <div class="pillar">
-        <div class="icon cat-security"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L15 4.5V8.5C15 12 12.5 14.7 9 16C5.5 14.7 3 12 3 8.5V4.5L9 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
-        <h3>Security &amp; sharing model</h3>
-        <p>Who can see what, and why. The layered model that decides record and field-level visibility across an org.</p>
-        <div class="chips">
+      <details class="pacc" name="pillars">
+        <summary>
+          <span class="icon cat-security"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L15 4.5V8.5C15 12 12.5 14.7 9 16C5.5 14.7 3 12 3 8.5V4.5L9 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+          <span class="pacc-text"><span class="pacc-title">Security &amp; sharing model</span><span class="pacc-tag">Who can see what, and why</span></span>
+          <svg class="pacc-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pacc-body">
+          <p>Who can see what, and why. The layered model that decides record and field-level visibility across an org.</p>
+          <div class="chips">
           <span class="chip">Org-Wide Defaults</span>
           <span class="chip">Role Hierarchy</span>
           <span class="chip">Profiles &amp; Perm Sets</span>
           <span class="chip">Sharing Rules</span>
         </div>
-        <a class="go" href="security-sharing.html">Explore notes →</a>
-      </div>
+          <a class="go" href="security-sharing.html">Explore notes →</a>
+        </div>
+      </details>
 
-      <div class="pillar">
-        <div class="icon cat-automation"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9H15M15 9L11 5M15 9L11 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Automation, clicks not code</h3>
-        <p>Building logic declaratively — the tools that let admins encode a business process without writing Apex.</p>
-        <div class="chips">
+      <details class="pacc" name="pillars">
+        <summary>
+          <span class="icon cat-automation"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9H15M15 9L11 5M15 9L11 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="pacc-text"><span class="pacc-title">Automation, clicks not code</span><span class="pacc-tag">Flow, validation rules and approvals</span></span>
+          <svg class="pacc-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pacc-body">
+          <p>Building logic declaratively — the tools that let admins encode a business process without writing Apex.</p>
+          <div class="chips">
           <span class="chip">Flow Builder</span>
           <span class="chip">Validation Rules</span>
           <span class="chip">Approval Processes</span>
           <span class="chip">Automation Limits</span>
         </div>
-        <a class="go" href="automation.html">Explore notes →</a>
-      </div>
+          <a class="go" href="automation.html">Explore notes →</a>
+        </div>
+      </details>
 
-      <div class="pillar">
-        <div class="icon cat-development"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4L2 9L6 14M12 4L16 9L12 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Apex &amp; development</h3>
-        <p>When declarative tools aren't enough — writing and testing code that runs safely inside the platform's limits.</p>
-        <div class="chips">
+      <details class="pacc" name="pillars">
+        <summary>
+          <span class="icon cat-development"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4L2 9L6 14M12 4L16 9L12 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="pacc-text"><span class="pacc-title">Apex &amp; development</span><span class="pacc-tag">Triggers, SOQL, governor limits and LWC</span></span>
+          <svg class="pacc-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pacc-body">
+          <p>When declarative tools aren't enough — writing and testing code that runs safely inside the platform's limits.</p>
+          <div class="chips">
           <span class="chip">Apex Triggers</span>
           <span class="chip">SOQL &amp; SOSL</span>
           <span class="chip">Governor Limits</span>
           <span class="chip">Lightning Web Components</span>
         </div>
-        <a class="go" href="apex-development.html">Explore notes →</a>
-      </div>
+          <a class="go" href="apex-development.html">Explore notes →</a>
+        </div>
+      </details>
 
-      <div class="pillar">
-        <div class="icon cat-architecture"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="7" width="5" height="9" stroke="currentColor" stroke-width="1.4"/><rect x="7.5" y="3" width="5" height="13" stroke="currentColor" stroke-width="1.4"/><rect x="13" y="10" width="5" height="6" stroke="currentColor" stroke-width="1.4" transform="translate(-2 0)"/></svg></div>
-        <h3>Architecture &amp; integration</h3>
-        <p>Connecting Salesforce to the rest of a company's systems, and moving changes through orgs safely.</p>
-        <div class="chips">
+      <details class="pacc" name="pillars">
+        <summary>
+          <span class="icon cat-architecture"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="7" width="5" height="9" stroke="currentColor" stroke-width="1.4"/><rect x="7.5" y="3" width="5" height="13" stroke="currentColor" stroke-width="1.4"/><rect x="13" y="10" width="5" height="6" stroke="currentColor" stroke-width="1.4" transform="translate(-2 0)"/></svg></span>
+          <span class="pacc-text"><span class="pacc-title">Architecture &amp; integration</span><span class="pacc-tag">APIs, data loading and moving changes safely</span></span>
+          <svg class="pacc-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pacc-body">
+          <p>Connecting Salesforce to the rest of a company's systems, and moving changes through orgs safely.</p>
+          <div class="chips">
           <span class="chip">REST &amp; SOAP APIs</span>
           <span class="chip">Data Loader / ETL</span>
           <span class="chip">Change Sets &amp; CI/CD</span>
           <span class="chip">Multi-Org Strategy</span>
         </div>
-        <a class="go" href="architecture-integration.html">Explore notes →</a>
-      </div>
+          <a class="go" href="architecture-integration.html">Explore notes →</a>
+        </div>
+      </details>
 
     </div>
 
@@ -290,59 +320,13 @@
 
   <hr class="rule"/>
 
-  <section id="data-model">
-    <div class="section-head">
-      <span class="eyebrow">Fundamental #1</span>
-      <h2>How records actually connect</h2>
-      <p>Almost every Salesforce concept — sharing, automation, reporting — sits on top of this one shape. An Account is the hub; Contacts, Opportunities, and Cases hang off it as child records.</p>
+  <section id="learn" class="tabbed">
+    <span class="eyebrow">Start here</span>
+    <div class="seg-tabs" role="tablist" aria-label="Study map">
+      <button type="button" class="seg-tab active" role="tab" id="tab-roadmap" aria-controls="roadmap" aria-selected="true" data-panel="roadmap">Study roadmap</button>
+      <button type="button" class="seg-tab" role="tab" id="tab-data-model" aria-controls="data-model" aria-selected="false" tabindex="-1" data-panel="data-model">How records connect</button>
     </div>
-    <div class="diagram-shell">
-      <!-- dm-diagram:start (generated by tools/build-datamodel-diagram.js) -->
-<svg class="dm dm-desktop" viewBox="0 0 1000 540" role="img" aria-labelledby="dmd-t dmd-d" preserveAspectRatio="xMidYMid meet">
-  <title id="dmd-t">Account data model</title><desc id="dmd-d">The Account object is the parent record. Contact, Opportunity and Case are each linked to it by a lookup in a one-to-many relationship, and Opportunity Line Item is linked to Opportunity by a master-detail relationship, also one-to-many.</desc><defs>
-    <pattern id="dd-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" class="dm-dot"/></pattern>
-    <linearGradient id="dd-hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="dm-hub-top"/><stop offset="1" class="dm-hub-bot"/></linearGradient>
-    <filter id="dd-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
-  </defs>
-  <rect width="1000" height="540" fill="url(#dd-dots)" class="dm-dots"/><text x="20" y="38" class="dm-mono dm-kicker">HOW TO READ</text>
-  <text x="20" y="62" class="dm-mono dm-faint">Each child record stores its</text>
-  <text x="20" y="80" class="dm-mono dm-faint">parent's Id in a relationship</text>
-  <text x="20" y="98" class="dm-mono dm-faint">field, so one Account can own</text>
-  <text x="20" y="116" class="dm-mono dm-faint">many Contacts, Opportunities</text>
-  <text x="20" y="134" class="dm-mono dm-faint">and Cases.</text><path d="M282 270 V106 Q282 92 296 92 H404" class="dm-link"/><path d="M230 270 H404" class="dm-link"/><path d="M282 270 V434 Q282 448 296 448 H404" class="dm-link"/><path d="M628 270 H748" class="dm-link dm-md"/><path d="M282 270 V106 Q282 92 296 92 H404" class="dm-flow"/><path d="M230 270 H404" class="dm-flow"/><path d="M282 270 V434 Q282 448 296 448 H404" class="dm-flow"/><path d="M628 270 H748" class="dm-flow"/><path d="M242 262 V278" class="dm-link dm-foot"/><path d="M640 262 V278" class="dm-link dm-foot"/><path d="M386 92 L404 83 M386 92 L404 101" class="dm-link dm-foot"/><path d="M386 270 L404 261 M386 270 L404 279" class="dm-link dm-foot"/><path d="M386 448 L404 439 M386 448 L404 457" class="dm-link dm-foot"/><path d="M730 270 L748 261 M730 270 L748 279" class="dm-link dm-foot"/><g class="c-teal"><rect x="20" y="150" width="210" height="240" rx="16" class="dm-glow" filter="url(#dd-blur)"/>
-  <rect x="20" y="150" width="210" height="240" rx="16" class="dm-hub" style="fill:url(#dd-hub)"/>
-  <rect x="36" y="168" width="122" height="20" rx="10" class="dm-tagbg"/>
-  <text x="45" y="182" class="dm-mono dm-tagtxt">STANDARD OBJECT</text>
-  <text x="36" y="224" class="dm-hub-name">Account</text>
-  <text x="36" y="246" class="dm-desc">The parent record</text>
-  <path d="M36 260 H214" class="dm-rule"/>
-  <text x="36" y="284" class="dm-mono">Id</text><text x="214" y="284" text-anchor="end" class="dm-mono dm-faint dm-small">ID</text><text x="36" y="305" class="dm-mono">Name</text><text x="214" y="305" text-anchor="end" class="dm-mono dm-faint dm-small">Text</text><text x="36" y="326" class="dm-mono">Industry</text><text x="214" y="326" text-anchor="end" class="dm-mono dm-faint dm-small">Picklist</text><text x="36" y="347" class="dm-mono">OwnerId</text><text x="214" y="347" text-anchor="end" class="dm-mono dm-faint dm-small">Lookup</text><text x="36" y="368" class="dm-mono">ParentId</text><text x="214" y="368" text-anchor="end" class="dm-mono dm-faint dm-small">Lookup</text></g><g class="c-cyan"><clipPath id="dd-clip1"><rect x="404" y="36" width="224" height="112" rx="14"/></clipPath><rect x="404" y="36" width="224" height="112" rx="14" class="dm-card"/><rect x="404" y="36" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip1)"/><text x="428" y="70" class="dm-name">Contact</text><text x="428" y="92" class="dm-desc">People at the account</text><rect x="428" y="110" width="75" height="24" rx="12" class="dm-fk"/><text x="465.5" y="126" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="511" y="110" width="49" height="24" rx="12" class="dm-fld"/><text x="535.5" y="126" text-anchor="middle" class="dm-mono ">Email</text></g><g class="c-violet"><clipPath id="dd-clip2"><rect x="404" y="214" width="224" height="112" rx="14"/></clipPath><rect x="404" y="214" width="224" height="112" rx="14" class="dm-card"/><rect x="404" y="214" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip2)"/><text x="428" y="248" class="dm-name">Opportunity</text><text x="428" y="270" class="dm-desc">Deals in progress</text><rect x="428" y="288" width="75" height="24" rx="12" class="dm-fk"/><text x="465.5" y="304" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="511" y="288" width="56" height="24" rx="12" class="dm-fld"/><text x="539" y="304" text-anchor="middle" class="dm-mono ">Amount</text></g><g class="c-coral"><clipPath id="dd-clip3"><rect x="404" y="392" width="224" height="112" rx="14"/></clipPath><rect x="404" y="392" width="224" height="112" rx="14" class="dm-card"/><rect x="404" y="392" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip3)"/><text x="428" y="426" class="dm-name">Case</text><text x="428" y="448" class="dm-desc">Support requests</text><rect x="428" y="466" width="75" height="24" rx="12" class="dm-fk"/><text x="465.5" y="482" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="511" y="466" width="56" height="24" rx="12" class="dm-fld"/><text x="539" y="482" text-anchor="middle" class="dm-mono ">Status</text></g><g class="c-gold"><clipPath id="dd-clip4"><rect x="748" y="214" width="236" height="112" rx="14"/></clipPath><rect x="748" y="214" width="236" height="112" rx="14" class="dm-card"/><rect x="748" y="214" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip4)"/><text x="772" y="248" class="dm-name">Opportunity Line Item</text><text x="772" y="270" class="dm-desc">Products on the deal</text><rect x="772" y="288" width="102" height="24" rx="12" class="dm-fk"/><text x="823" y="304" text-anchor="middle" class="dm-mono dm-fk-t">OpportunityId</text><rect x="882" y="288" width="69" height="24" rx="12" class="dm-fld"/><text x="916.5" y="304" text-anchor="middle" class="dm-mono ">Quantity</text></g><text x="343" y="73" text-anchor="middle" class="dm-mono dm-faint dm-small ">lookup</text><rect x="308" y="80" width="70" height="24" rx="12" class="dm-rel "/><text x="343" y="96" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><text x="343" y="251" text-anchor="middle" class="dm-mono dm-faint dm-small ">lookup</text><rect x="308" y="258" width="70" height="24" rx="12" class="dm-rel "/><text x="343" y="274" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><text x="343" y="429" text-anchor="middle" class="dm-mono dm-faint dm-small ">lookup</text><rect x="308" y="436" width="70" height="24" rx="12" class="dm-rel "/><text x="343" y="452" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><text x="686" y="251" text-anchor="middle" class="dm-mono dm-faint dm-small dm-md-t">master-detail</text><rect x="651" y="258" width="70" height="24" rx="12" class="dm-rel dm-rel-md"/><text x="686" y="274" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><g class="dm-legend"><path d="M20 462 H48" class="dm-link"/><text x="58" y="466" class="dm-mono dm-faint">Lookup: child can stand alone</text>
-  <path d="M20 486 H48" class="dm-link dm-md"/><text x="58" y="490" class="dm-mono dm-faint">Master-detail: child needs its parent</text>
-  <path d="M20 510 H36 M36 510 L48 503 M36 510 L48 517" class="dm-link dm-foot"/><text x="58" y="514" class="dm-mono dm-faint">Crow's foot: the "many" side</text></g>
-</svg>
-<svg class="dm dm-mobile" viewBox="0 0 360 740" role="img" aria-labelledby="dmm-t dmm-d" preserveAspectRatio="xMidYMid meet">
-  <title id="dmm-t">Account data model</title><desc id="dmm-d">The Account object is the parent record. Contact, Opportunity and Case are each linked to it by a lookup in a one-to-many relationship, and Opportunity Line Item is linked to Opportunity by a master-detail relationship, also one-to-many.</desc><defs>
-    <pattern id="dm-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" class="dm-dot"/></pattern>
-    <linearGradient id="dm-hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="dm-hub-top"/><stop offset="1" class="dm-hub-bot"/></linearGradient>
-    <filter id="dm-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
-  </defs>
-  <rect width="360" height="740" fill="url(#dm-dots)" class="dm-dots"/><path d="M40 206 V272 Q40 286 54 286 H72" class="dm-link"/><path d="M40 206 V400 Q40 414 54 414 H72" class="dm-link"/><path d="M40 206 V528 Q40 542 54 542 H72" class="dm-link"/><path d="M96 594 V656 Q96 670 110 670 H132" class="dm-link dm-md"/><path d="M40 206 V272 Q40 286 54 286 H72" class="dm-flow"/><path d="M40 206 V400 Q40 414 54 414 H72" class="dm-flow"/><path d="M40 206 V528 Q40 542 54 542 H72" class="dm-flow"/><path d="M96 594 V656 Q96 670 110 670 H132" class="dm-flow"/><path d="M32 218 H48" class="dm-link dm-foot"/><path d="M88 606 H104" class="dm-link dm-foot"/><path d="M54 286 L72 277 M54 286 L72 295" class="dm-link dm-foot"/><path d="M54 414 L72 405 M54 414 L72 423" class="dm-link dm-foot"/><path d="M54 542 L72 533 M54 542 L72 551" class="dm-link dm-foot"/><path d="M114 670 L132 661 M114 670 L132 679" class="dm-link dm-foot"/><g class="c-teal"><rect x="20" y="16" width="320" height="190" rx="16" class="dm-glow" filter="url(#dm-blur)"/>
-  <rect x="20" y="16" width="320" height="190" rx="16" class="dm-hub" style="fill:url(#dm-hub)"/>
-  <rect x="38" y="34" width="122" height="20" rx="10" class="dm-tagbg"/>
-  <text x="47" y="48" class="dm-mono dm-tagtxt">STANDARD OBJECT</text>
-  <text x="38" y="88" class="dm-hub-name">Account</text>
-  <text x="38" y="108" class="dm-desc">The parent record: one company or customer</text>
-  <path d="M38 122 H322" class="dm-rule"/>
-  <text x="38" y="146" class="dm-mono">Id</text><text x="168" y="146" text-anchor="end" class="dm-mono dm-faint dm-small">ID</text><text x="38" y="166" class="dm-mono">Name</text><text x="168" y="166" text-anchor="end" class="dm-mono dm-faint dm-small">Text</text><text x="38" y="186" class="dm-mono">Industry</text><text x="168" y="186" text-anchor="end" class="dm-mono dm-faint dm-small">Pick</text>
-  <text x="190" y="146" class="dm-mono">OwnerId</text><text x="322" y="146" text-anchor="end" class="dm-mono dm-faint dm-small">Lkp</text><text x="190" y="166" class="dm-mono">ParentId</text><text x="322" y="166" text-anchor="end" class="dm-mono dm-faint dm-small">Lkp</text><text x="190" y="186" class="dm-mono">Type</text><text x="322" y="186" text-anchor="end" class="dm-mono dm-faint dm-small">Pick</text></g><g class="c-cyan"><clipPath id="dm-clip5"><rect x="72" y="234" width="268" height="104" rx="14"/></clipPath><rect x="72" y="234" width="268" height="104" rx="14" class="dm-card"/><rect x="72" y="234" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip5)"/><text x="96" y="268" class="dm-name">Contact</text><text x="324" y="267" text-anchor="end" class="dm-mono dm-faint dm-small">lookup · 1 : many</text><text x="96" y="290" class="dm-desc">People at the account</text><rect x="96" y="300" width="75" height="24" rx="12" class="dm-fk"/><text x="133.5" y="316" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="179" y="300" width="49" height="24" rx="12" class="dm-fld"/><text x="203.5" y="316" text-anchor="middle" class="dm-mono ">Email</text></g><g class="c-coral"><clipPath id="dm-clip6"><rect x="72" y="362" width="268" height="104" rx="14"/></clipPath><rect x="72" y="362" width="268" height="104" rx="14" class="dm-card"/><rect x="72" y="362" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip6)"/><text x="96" y="396" class="dm-name">Case</text><text x="324" y="395" text-anchor="end" class="dm-mono dm-faint dm-small">lookup · 1 : many</text><text x="96" y="418" class="dm-desc">Support requests</text><rect x="96" y="428" width="75" height="24" rx="12" class="dm-fk"/><text x="133.5" y="444" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="179" y="428" width="56" height="24" rx="12" class="dm-fld"/><text x="207" y="444" text-anchor="middle" class="dm-mono ">Status</text></g><g class="c-violet"><clipPath id="dm-clip7"><rect x="72" y="490" width="268" height="104" rx="14"/></clipPath><rect x="72" y="490" width="268" height="104" rx="14" class="dm-card"/><rect x="72" y="490" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip7)"/><text x="96" y="524" class="dm-name">Opportunity</text><text x="324" y="523" text-anchor="end" class="dm-mono dm-faint dm-small">lookup · 1 : many</text><text x="96" y="546" class="dm-desc">Deals in progress</text><rect x="96" y="556" width="75" height="24" rx="12" class="dm-fk"/><text x="133.5" y="572" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="179" y="556" width="56" height="24" rx="12" class="dm-fld"/><text x="207" y="572" text-anchor="middle" class="dm-mono ">Amount</text></g><g class="c-gold"><clipPath id="dm-clip8"><rect x="132" y="618" width="208" height="104" rx="14"/></clipPath><rect x="132" y="618" width="208" height="104" rx="14" class="dm-card"/><rect x="132" y="618" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip8)"/><text x="156" y="652" class="dm-name">Line Item</text><text x="324" y="651" text-anchor="end" class="dm-mono dm-faint dm-small">master-detail</text><text x="156" y="674" class="dm-desc">Products on the deal</text><rect x="156" y="684" width="102" height="24" rx="12" class="dm-fk"/><text x="207" y="700" text-anchor="middle" class="dm-mono dm-fk-t">OpportunityId</text></g><text x="156" y="736" class="dm-mono dm-faint dm-small">1 : many from Opportunity</text>
-</svg>
-<!-- dm-diagram:end -->
-    </div>
-  </section>
-
-  <hr class="rule"/>
-
-  <section id="roadmap">
+    <div class="tab-panel" id="roadmap" role="tabpanel" aria-labelledby="tab-roadmap">
     <div class="section-head">
       <span class="eyebrow">How to use this blog</span>
       <h2>A three-stage study roadmap</h2>
@@ -396,31 +380,74 @@
       </div>
 
     </div>
-  </section>
-
-  <hr class="rule"/>
-
-  <section id="interview-prep" class="tight">
-    <div class="interview-promo">
-      <div>
-        <span class="eyebrow">Get interview-ready</span>
-        <h2>Real Salesforce interview questions, with real answers</h2>
-        <p>260+ questions across 16 topics, from Admin and Security to Flow, Apex, LWC, design patterns and Agentforce, each tagged Beginner, Intermediate or Advanced, plus scenario questions, coding exercises and cheat sheets. The kind that actually come up, not textbook definitions. Refreshed monthly.</p>
-      </div>
-      <div class="promo-actions"><a class="btn btn-primary" href="interview-questions.html">Start practicing →</a> <a class="btn btn-ghost" href="playground.html">Try it yourself</a></div>
+  </div>
+    <div class="tab-panel" id="data-model" role="tabpanel" aria-labelledby="tab-data-model" hidden>
+    <div class="section-head">
+      <span class="eyebrow">Fundamental #1</span>
+      <h2>How records actually connect</h2>
+      <p>Almost every Salesforce concept — sharing, automation, reporting — sits on top of this one shape. An Account is the hub; Contacts, Opportunities, and Cases hang off it as child records.</p>
     </div>
+    <div class="diagram-shell">
+      <!-- dm-diagram:start (generated by tools/build-datamodel-diagram.js) -->
+<svg class="dm dm-desktop" viewBox="0 0 1000 540" role="img" aria-labelledby="dmd-t dmd-d" preserveAspectRatio="xMidYMid meet">
+  <title id="dmd-t">Account data model</title><desc id="dmd-d">The Account object is the parent record. Contact, Opportunity and Case are each linked to it by a lookup in a one-to-many relationship, and Opportunity Line Item is linked to Opportunity by a master-detail relationship, also one-to-many.</desc><defs>
+    <pattern id="dd-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" class="dm-dot"/></pattern>
+    <linearGradient id="dd-hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="dm-hub-top"/><stop offset="1" class="dm-hub-bot"/></linearGradient>
+    <filter id="dd-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1000" height="540" fill="url(#dd-dots)" class="dm-dots"/><text x="20" y="38" class="dm-mono dm-kicker">HOW TO READ</text>
+  <text x="20" y="62" class="dm-mono dm-faint">Each child record stores its</text>
+  <text x="20" y="80" class="dm-mono dm-faint">parent's Id in a relationship</text>
+  <text x="20" y="98" class="dm-mono dm-faint">field, so one Account can own</text>
+  <text x="20" y="116" class="dm-mono dm-faint">many Contacts, Opportunities</text>
+  <text x="20" y="134" class="dm-mono dm-faint">and Cases.</text><path d="M282 270 V106 Q282 92 296 92 H404" class="dm-link"/><path d="M230 270 H404" class="dm-link"/><path d="M282 270 V434 Q282 448 296 448 H404" class="dm-link"/><path d="M628 270 H748" class="dm-link dm-md"/><path d="M282 270 V106 Q282 92 296 92 H404" class="dm-flow"/><path d="M230 270 H404" class="dm-flow"/><path d="M282 270 V434 Q282 448 296 448 H404" class="dm-flow"/><path d="M628 270 H748" class="dm-flow"/><path d="M242 262 V278" class="dm-link dm-foot"/><path d="M640 262 V278" class="dm-link dm-foot"/><path d="M386 92 L404 83 M386 92 L404 101" class="dm-link dm-foot"/><path d="M386 270 L404 261 M386 270 L404 279" class="dm-link dm-foot"/><path d="M386 448 L404 439 M386 448 L404 457" class="dm-link dm-foot"/><path d="M730 270 L748 261 M730 270 L748 279" class="dm-link dm-foot"/><g class="c-teal"><rect x="20" y="150" width="210" height="240" rx="16" class="dm-glow" filter="url(#dd-blur)"/>
+  <rect x="20" y="150" width="210" height="240" rx="16" class="dm-hub" style="fill:url(#dd-hub)"/>
+  <rect x="36" y="168" width="122" height="20" rx="10" class="dm-tagbg"/>
+  <text x="45" y="182" class="dm-mono dm-tagtxt">STANDARD OBJECT</text>
+  <text x="36" y="224" class="dm-hub-name">Account</text>
+  <text x="36" y="246" class="dm-desc">The parent record</text>
+  <path d="M36 260 H214" class="dm-rule"/>
+  <text x="36" y="284" class="dm-mono">Id</text><text x="214" y="284" text-anchor="end" class="dm-mono dm-faint dm-small">ID</text><text x="36" y="305" class="dm-mono">Name</text><text x="214" y="305" text-anchor="end" class="dm-mono dm-faint dm-small">Text</text><text x="36" y="326" class="dm-mono">Industry</text><text x="214" y="326" text-anchor="end" class="dm-mono dm-faint dm-small">Picklist</text><text x="36" y="347" class="dm-mono">OwnerId</text><text x="214" y="347" text-anchor="end" class="dm-mono dm-faint dm-small">Lookup</text><text x="36" y="368" class="dm-mono">ParentId</text><text x="214" y="368" text-anchor="end" class="dm-mono dm-faint dm-small">Lookup</text></g><g class="c-cyan"><clipPath id="dd-clip1"><rect x="404" y="36" width="224" height="112" rx="14"/></clipPath><rect x="404" y="36" width="224" height="112" rx="14" class="dm-card"/><rect x="404" y="36" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip1)"/><text x="428" y="70" class="dm-name">Contact</text><text x="428" y="92" class="dm-desc">People at the account</text><rect x="428" y="110" width="75" height="24" rx="12" class="dm-fk"/><text x="465.5" y="126" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="511" y="110" width="49" height="24" rx="12" class="dm-fld"/><text x="535.5" y="126" text-anchor="middle" class="dm-mono ">Email</text></g><g class="c-violet"><clipPath id="dd-clip2"><rect x="404" y="214" width="224" height="112" rx="14"/></clipPath><rect x="404" y="214" width="224" height="112" rx="14" class="dm-card"/><rect x="404" y="214" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip2)"/><text x="428" y="248" class="dm-name">Opportunity</text><text x="428" y="270" class="dm-desc">Deals in progress</text><rect x="428" y="288" width="75" height="24" rx="12" class="dm-fk"/><text x="465.5" y="304" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="511" y="288" width="56" height="24" rx="12" class="dm-fld"/><text x="539" y="304" text-anchor="middle" class="dm-mono ">Amount</text></g><g class="c-coral"><clipPath id="dd-clip3"><rect x="404" y="392" width="224" height="112" rx="14"/></clipPath><rect x="404" y="392" width="224" height="112" rx="14" class="dm-card"/><rect x="404" y="392" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip3)"/><text x="428" y="426" class="dm-name">Case</text><text x="428" y="448" class="dm-desc">Support requests</text><rect x="428" y="466" width="75" height="24" rx="12" class="dm-fk"/><text x="465.5" y="482" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="511" y="466" width="56" height="24" rx="12" class="dm-fld"/><text x="539" y="482" text-anchor="middle" class="dm-mono ">Status</text></g><g class="c-gold"><clipPath id="dd-clip4"><rect x="748" y="214" width="236" height="112" rx="14"/></clipPath><rect x="748" y="214" width="236" height="112" rx="14" class="dm-card"/><rect x="748" y="214" width="6" height="112" class="dm-bar" clip-path="url(#dd-clip4)"/><text x="772" y="248" class="dm-name">Opportunity Line Item</text><text x="772" y="270" class="dm-desc">Products on the deal</text><rect x="772" y="288" width="102" height="24" rx="12" class="dm-fk"/><text x="823" y="304" text-anchor="middle" class="dm-mono dm-fk-t">OpportunityId</text><rect x="882" y="288" width="69" height="24" rx="12" class="dm-fld"/><text x="916.5" y="304" text-anchor="middle" class="dm-mono ">Quantity</text></g><text x="343" y="73" text-anchor="middle" class="dm-mono dm-faint dm-small ">lookup</text><rect x="308" y="80" width="70" height="24" rx="12" class="dm-rel "/><text x="343" y="96" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><text x="343" y="251" text-anchor="middle" class="dm-mono dm-faint dm-small ">lookup</text><rect x="308" y="258" width="70" height="24" rx="12" class="dm-rel "/><text x="343" y="274" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><text x="343" y="429" text-anchor="middle" class="dm-mono dm-faint dm-small ">lookup</text><rect x="308" y="436" width="70" height="24" rx="12" class="dm-rel "/><text x="343" y="452" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><text x="686" y="251" text-anchor="middle" class="dm-mono dm-faint dm-small dm-md-t">master-detail</text><rect x="651" y="258" width="70" height="24" rx="12" class="dm-rel dm-rel-md"/><text x="686" y="274" text-anchor="middle" class="dm-mono dm-rel-t">1 : many</text><g class="dm-legend"><path d="M20 462 H48" class="dm-link"/><text x="58" y="466" class="dm-mono dm-faint">Lookup: child can stand alone</text>
+  <path d="M20 486 H48" class="dm-link dm-md"/><text x="58" y="490" class="dm-mono dm-faint">Master-detail: child needs its parent</text>
+  <path d="M20 510 H36 M36 510 L48 503 M36 510 L48 517" class="dm-link dm-foot"/><text x="58" y="514" class="dm-mono dm-faint">Crow's foot: the "many" side</text></g>
+</svg>
+<svg class="dm dm-mobile" viewBox="0 0 360 740" role="img" aria-labelledby="dmm-t dmm-d" preserveAspectRatio="xMidYMid meet">
+  <title id="dmm-t">Account data model</title><desc id="dmm-d">The Account object is the parent record. Contact, Opportunity and Case are each linked to it by a lookup in a one-to-many relationship, and Opportunity Line Item is linked to Opportunity by a master-detail relationship, also one-to-many.</desc><defs>
+    <pattern id="dm-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" class="dm-dot"/></pattern>
+    <linearGradient id="dm-hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="dm-hub-top"/><stop offset="1" class="dm-hub-bot"/></linearGradient>
+    <filter id="dm-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="360" height="740" fill="url(#dm-dots)" class="dm-dots"/><path d="M40 206 V272 Q40 286 54 286 H72" class="dm-link"/><path d="M40 206 V400 Q40 414 54 414 H72" class="dm-link"/><path d="M40 206 V528 Q40 542 54 542 H72" class="dm-link"/><path d="M96 594 V656 Q96 670 110 670 H132" class="dm-link dm-md"/><path d="M40 206 V272 Q40 286 54 286 H72" class="dm-flow"/><path d="M40 206 V400 Q40 414 54 414 H72" class="dm-flow"/><path d="M40 206 V528 Q40 542 54 542 H72" class="dm-flow"/><path d="M96 594 V656 Q96 670 110 670 H132" class="dm-flow"/><path d="M32 218 H48" class="dm-link dm-foot"/><path d="M88 606 H104" class="dm-link dm-foot"/><path d="M54 286 L72 277 M54 286 L72 295" class="dm-link dm-foot"/><path d="M54 414 L72 405 M54 414 L72 423" class="dm-link dm-foot"/><path d="M54 542 L72 533 M54 542 L72 551" class="dm-link dm-foot"/><path d="M114 670 L132 661 M114 670 L132 679" class="dm-link dm-foot"/><g class="c-teal"><rect x="20" y="16" width="320" height="190" rx="16" class="dm-glow" filter="url(#dm-blur)"/>
+  <rect x="20" y="16" width="320" height="190" rx="16" class="dm-hub" style="fill:url(#dm-hub)"/>
+  <rect x="38" y="34" width="122" height="20" rx="10" class="dm-tagbg"/>
+  <text x="47" y="48" class="dm-mono dm-tagtxt">STANDARD OBJECT</text>
+  <text x="38" y="88" class="dm-hub-name">Account</text>
+  <text x="38" y="108" class="dm-desc">The parent record: one company or customer</text>
+  <path d="M38 122 H322" class="dm-rule"/>
+  <text x="38" y="146" class="dm-mono">Id</text><text x="168" y="146" text-anchor="end" class="dm-mono dm-faint dm-small">ID</text><text x="38" y="166" class="dm-mono">Name</text><text x="168" y="166" text-anchor="end" class="dm-mono dm-faint dm-small">Text</text><text x="38" y="186" class="dm-mono">Industry</text><text x="168" y="186" text-anchor="end" class="dm-mono dm-faint dm-small">Pick</text>
+  <text x="190" y="146" class="dm-mono">OwnerId</text><text x="322" y="146" text-anchor="end" class="dm-mono dm-faint dm-small">Lkp</text><text x="190" y="166" class="dm-mono">ParentId</text><text x="322" y="166" text-anchor="end" class="dm-mono dm-faint dm-small">Lkp</text><text x="190" y="186" class="dm-mono">Type</text><text x="322" y="186" text-anchor="end" class="dm-mono dm-faint dm-small">Pick</text></g><g class="c-cyan"><clipPath id="dm-clip5"><rect x="72" y="234" width="268" height="104" rx="14"/></clipPath><rect x="72" y="234" width="268" height="104" rx="14" class="dm-card"/><rect x="72" y="234" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip5)"/><text x="96" y="268" class="dm-name">Contact</text><text x="324" y="267" text-anchor="end" class="dm-mono dm-faint dm-small">lookup · 1 : many</text><text x="96" y="290" class="dm-desc">People at the account</text><rect x="96" y="300" width="75" height="24" rx="12" class="dm-fk"/><text x="133.5" y="316" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="179" y="300" width="49" height="24" rx="12" class="dm-fld"/><text x="203.5" y="316" text-anchor="middle" class="dm-mono ">Email</text></g><g class="c-coral"><clipPath id="dm-clip6"><rect x="72" y="362" width="268" height="104" rx="14"/></clipPath><rect x="72" y="362" width="268" height="104" rx="14" class="dm-card"/><rect x="72" y="362" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip6)"/><text x="96" y="396" class="dm-name">Case</text><text x="324" y="395" text-anchor="end" class="dm-mono dm-faint dm-small">lookup · 1 : many</text><text x="96" y="418" class="dm-desc">Support requests</text><rect x="96" y="428" width="75" height="24" rx="12" class="dm-fk"/><text x="133.5" y="444" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="179" y="428" width="56" height="24" rx="12" class="dm-fld"/><text x="207" y="444" text-anchor="middle" class="dm-mono ">Status</text></g><g class="c-violet"><clipPath id="dm-clip7"><rect x="72" y="490" width="268" height="104" rx="14"/></clipPath><rect x="72" y="490" width="268" height="104" rx="14" class="dm-card"/><rect x="72" y="490" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip7)"/><text x="96" y="524" class="dm-name">Opportunity</text><text x="324" y="523" text-anchor="end" class="dm-mono dm-faint dm-small">lookup · 1 : many</text><text x="96" y="546" class="dm-desc">Deals in progress</text><rect x="96" y="556" width="75" height="24" rx="12" class="dm-fk"/><text x="133.5" y="572" text-anchor="middle" class="dm-mono dm-fk-t">AccountId</text><rect x="179" y="556" width="56" height="24" rx="12" class="dm-fld"/><text x="207" y="572" text-anchor="middle" class="dm-mono ">Amount</text></g><g class="c-gold"><clipPath id="dm-clip8"><rect x="132" y="618" width="208" height="104" rx="14"/></clipPath><rect x="132" y="618" width="208" height="104" rx="14" class="dm-card"/><rect x="132" y="618" width="6" height="104" class="dm-bar" clip-path="url(#dm-clip8)"/><text x="156" y="652" class="dm-name">Line Item</text><text x="324" y="651" text-anchor="end" class="dm-mono dm-faint dm-small">master-detail</text><text x="156" y="674" class="dm-desc">Products on the deal</text><rect x="156" y="684" width="102" height="24" rx="12" class="dm-fk"/><text x="207" y="700" text-anchor="middle" class="dm-mono dm-fk-t">OpportunityId</text></g><text x="156" y="736" class="dm-mono dm-faint dm-small">1 : many from Opportunity</text>
+</svg>
+<!-- dm-diagram:end -->
+    </div>
+  </div>
   </section>
 
   <hr class="rule"/>
 
-  <section id="cert-promo" class="tight">
-    <div class="interview-promo">
-      <div>
+  <section id="practice" class="tight">
+    <div class="practice-strip">
+      <div class="practice-col" id="interview-prep">
+        <span class="eyebrow">Get interview-ready</span>
+        <h2>260+ real interview questions, with real answers</h2>
+        <p>16 topics from Admin and Security to Flow, Apex, LWC and Agentforce, each tagged Beginner, Intermediate or Advanced. Plus scenarios, coding exercises and cheat sheets. Refreshed monthly.</p>
+        <div class="promo-actions"><a class="btn btn-primary" href="interview-questions.html">Start practicing →</a> <a class="btn btn-ghost" href="playground.html">Try it yourself</a></div>
+      </div>
+      <div class="practice-col" id="cert-promo">
         <span class="eyebrow">Get certified</span>
         <h2>Practise for nine Salesforce certifications</h2>
-        <p>Administrator, App Builder, Developer I and II, JavaScript Developer, Agentforce Sales and Service Consultant, Agentforce Specialist and Business Analyst. Original exam-style questions mapped to the official exam sections, timed mock exams, and explanations for every answer. Free, no sign-up, and your progress stays on your device.</p>
+        <p>Original exam-style questions mapped to the official exam sections, timed mock exams, and an explanation for every answer. Free, no sign-up, and your progress stays on your device.</p>
+        <div class="promo-actions"><a class="btn btn-primary" href="certifications.html">Start certification practice &rarr;</a></div>
       </div>
-      <div class="promo-actions"><a class="btn btn-primary" href="certifications.html">Start certification practice &rarr;</a></div>
     </div>
   </section>
 
@@ -443,7 +470,7 @@
       <button class="filter-tab" data-filter="cat-architecture">Architecture</button>
     </div>
 
-    <div class="article-grid">
+    <div class="article-grid is-collapsed" id="articleGrid">
 
       <a class="article" href="platform-crm-basics.html" data-category="cat-admin">
         <div class="meta"><span class="tag cat-admin">Admin</span><span class="time">6 min read</span></div>
@@ -509,6 +536,7 @@
       </a>
 
     </div>
+    <div class="more-row"><button type="button" class="btn btn-ghost" id="articleMore" aria-controls="articleGrid" aria-expanded="false">Show all notes</button></div>
   </section>
 
   <hr class="rule"/>

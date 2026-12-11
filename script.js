@@ -482,3 +482,105 @@ var SEARCH_INDEX = [
   window.fnHighlight = run;
   run();
 })();
+
+/* ---------- homepage: tabs, chat modal, accordion, collapsed notes ---------- */
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('.seg-tab'));
+  var dialog = document.getElementById('askDialog');
+  var panelIds = tabs.map(function(t){ return t.getAttribute('data-panel'); });
+
+  function showTab(id, scroll){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-panel') === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute('data-panel'));
+      if(p) p.hidden = !on;
+    });
+    if(scroll){
+      var bar = document.querySelector('.seg-tabs');
+      if(bar) bar.scrollIntoView({block:'start'});
+    }
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ showTab(t.getAttribute('data-panel'), false); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      showTab(n.getAttribute('data-panel'), false); n.focus();
+    });
+  });
+
+  function openAsk(){
+    if(!dialog || dialog.open) return;
+    if(typeof dialog.showModal !== 'function'){ dialog.setAttribute('open', ''); return; }
+    dialog.showModal();
+    document.body.classList.add('modal-open');
+    var f = dialog.querySelector('textarea, input[type="text"], input:not([type])');
+    if(f) setTimeout(function(){ f.focus(); }, 30);
+  }
+  function closeAsk(){ if(dialog && dialog.open && dialog.close) dialog.close(); }
+  if(dialog){
+    var openBtn = document.getElementById('askOpen'), closeBtn = document.getElementById('askClose');
+    if(openBtn) openBtn.addEventListener('click', openAsk);
+    if(closeBtn) closeBtn.addEventListener('click', closeAsk);
+    dialog.addEventListener('click', function(e){ if(e.target === dialog) closeAsk(); });
+    dialog.addEventListener('close', function(){
+      document.body.classList.remove('modal-open');
+      if(location.hash === '#ask') history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
+
+  function applyHash(){
+    var h = location.hash.replace('#', '');
+    if(panelIds.indexOf(h) > -1) showTab(h, true);
+    else if(h === 'ask') openAsk();
+  }
+  var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if(!a || !onHome || !/(^|\/)(index\.html)?$/.test(a.pathname)) return;
+    var h = a.hash.replace('#', '');
+    if(panelIds.indexOf(h) === -1 && !(h === 'ask' && dialog)) return;
+    e.preventDefault();
+    history.pushState(null, '', a.hash);
+    applyHash();
+  });
+  window.addEventListener('hashchange', applyHash);
+  if(location.hash) applyHash();
+  /* late layout (fonts, images) can shift the page after the first jump, so settle once more on load */
+  window.addEventListener('load', function(){ if(panelIds.indexOf(location.hash.replace('#','')) > -1) setTimeout(applyHash, 60); });
+
+  /* pillar accordion: keep one open even where <details name> is unsupported */
+  var pacc = [].slice.call(document.querySelectorAll('details.pacc'));
+  pacc.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if(d.open) pacc.forEach(function(o){ if(o !== d) o.open = false; });
+    });
+  });
+
+  /* latest notes: show six, reveal the rest on request; filters always show every match */
+  var grid = document.getElementById('articleGrid'), more = document.getElementById('articleMore');
+  if(grid && more){
+    var LIMIT = 6, row = more.parentNode, expanded = false;
+    var total = grid.querySelectorAll('.article').length;
+    if(total <= LIMIT){ grid.classList.remove('is-collapsed'); row.hidden = true; }
+    else {
+      var label = 'Show all ' + total + ' notes';
+      more.textContent = label;
+      var sync = function(){
+        var active = document.querySelector('.filter-tabs .filter-tab.active');
+        var filtered = active && active.getAttribute('data-filter') !== 'all';
+        grid.classList.toggle('is-collapsed', !expanded && !filtered);
+        row.hidden = !!filtered;
+        more.textContent = expanded ? 'Show fewer notes' : label;
+        more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      };
+      more.addEventListener('click', function(){ expanded = !expanded; sync(); });
+      document.querySelectorAll('.filter-tabs .filter-tab').forEach(function(t){ t.addEventListener('click', sync); });
+    }
+  }
+})();
