@@ -137,6 +137,8 @@ var SEARCH_INDEX = [
   {title:"Salesforce Opens AIforce to Lovable, Gamma, Replit and More", page:"Trending", url:"trending-60.html"},
   {title:"Salesforce Plugs Into AWS Quick, With Tableau and Informatica Along", page:"Trending", url:"trending-61.html"},
   {title:"Slack Can Now Keep Its AI Thinking Inside the EU", page:"Trending", url:"trending-62.html"},
+  {title:"Geminiforce Puts Salesforce, Slack and Tableau Inside Google's Gemini", page:"Trending", url:"trending-63.html"},
+  {title:"Salesforce Releases a Free Voice Model That Acts on What You Say", page:"Trending", url:"trending-64.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
