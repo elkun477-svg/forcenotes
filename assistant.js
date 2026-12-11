@@ -1,7 +1,7 @@
 /* ForceNotes assistant launcher.
  * A floating button in the bottom-right corner of every page. Clicking it opens the study chat in a panel
  * that stays open while you read. The chat code (chat.js) is only downloaded the first time it is opened.
- * Hosts without the /api/chat function set chatEnabled:false; if they also set chatElsewhere (a URL), the
+ * Hosts without the chat function set chatEnabled:false; if they also set chatElsewhere (a URL), the
  * panel points people to the main site instead of hiding the button. */
 (function () {
   var CFG = window.FN_CONFIG || {};
