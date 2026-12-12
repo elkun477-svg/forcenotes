@@ -209,7 +209,25 @@ var SEARCH_INDEX = [
   {title:"Data model builder: lookup vs master-detail", page:"Data model builder", url:"data-model-builder.html"},
   {title:"Many-to-many relationships and junction objects, hands-on", page:"Data model builder", url:"data-model-builder.html#dm3"},
   {title:"Daily challenge: three new questions every day", page:"Daily challenge", url:"daily-challenge.html"},
-  {title:"Badges and milestones", page:"My progress", url:"progress.html#badges"}
+  {title:"Badges and milestones", page:"My progress", url:"progress.html#badges"},
+  {title:"Role paths: Administrator, Developer, Architect, Consultant, Business Analyst", page:"Role paths", url:"roles.html"},
+  {title:"Administrator path: skills, study order and certifications", page:"Role paths", url:"role-administrator.html"},
+  {title:"Developer path: Apex, SOQL and Lightning Web Components", page:"Role paths", url:"role-developer.html"},
+  {title:"Architect path: design, integration and sharing", page:"Role paths", url:"role-architect.html"},
+  {title:"Consultant path: discovery, design and delivery", page:"Role paths", url:"role-consultant.html"},
+  {title:"Business analyst path: requirements, process mapping and user stories", page:"Role paths", url:"role-business-analyst.html"},
+  {title:"Career hub: get a Salesforce job", page:"Career hub", url:"career.html"},
+  {title:"Portfolio and resume checklists", page:"Career hub", url:"career.html#portfolio"},
+  {title:"Your first 90 days in a Salesforce job", page:"Career hub", url:"career.html#first90"},
+  {title:"Which certification next? A four-question quiz", page:"Certification guide", url:"cert-guide.html"},
+  {title:"Compare Salesforce exams: questions, time, passing score and fee", page:"Certification guide", url:"cert-guide.html#compare"},
+  {title:"Salesforce calendar: release dates, deadlines and exam dates", page:"Calendar", url:"calendar.html"},
+  {title:"Spring '27 release dates and sandbox preview", page:"Calendar", url:"calendar.html"},
+  {title:"Org health check: score an org on security, data, automation and releases", page:"Org health check", url:"org-check.html"},
+  {title:"My notebook: saved pages, questions and notes", page:"My notebook", url:"notebook.html"},
+  {title:"AI and Agentforce hub", page:"AI hub", url:"ai-hub.html"},
+  {title:"Agents, topics, actions and grounding explained", page:"AI hub", url:"ai-hub.html#concepts"},
+  {title:"Resources: official docs, Trailhead and communities", page:"Resources", url:"resources.html"}
 ];
 
 (function(){
@@ -234,7 +252,14 @@ var SEARCH_INDEX = [
     {title:"Apex practice", page:"Code", url:"apex-practice.html"},
     {title:"Formula practice", page:"Code", url:"formula-practice.html"},
     {title:"Cheat sheets", page:"Learn", url:"cheat-sheets.html"},
-    {title:"My progress and badges", page:"Practice", url:"progress.html"}
+    {title:"My progress and badges", page:"Practice", url:"progress.html"},
+    {title:"Role paths", page:"Learn", url:"roles.html"},
+    {title:"Career hub", page:"Learn", url:"career.html"},
+    {title:"Which certification next?", page:"Practice", url:"cert-guide.html"},
+    {title:"Org health check", page:"Labs", url:"org-check.html"},
+    {title:"My notebook", page:"Practice", url:"notebook.html"},
+    {title:"Salesforce calendar", page:"Read", url:"calendar.html"},
+    {title:"AI and Agentforce hub", page:"Read", url:"ai-hub.html"}
   ];
   var RKEY = 'fn-recent-v1', active = -1, shown = [];
   function recent(){ try { var r = JSON.parse(localStorage.getItem(RKEY)); return Array.isArray(r) ? r : []; } catch(e){ return []; } }

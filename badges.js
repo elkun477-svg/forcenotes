@@ -17,6 +17,7 @@
       mock: (get('fn-mock-v1', { rounds: [] }).rounds || []).length, examQs: seen, studied: (get('fn-studied-v1', []) || []).length,
       share: count(get('fn-share-v1', {}), 'solved'), formula: count(get('fn-formula-v1', {}), 'solved'), bug: count(get('fn-bug-v1', {}), 'solved'),
       flow: count(get('fn-flow-v1', {}), 'solved'), dm: count(get('fn-dm-v1', {}), 'solved'),
+      notes: count(get('fn-notebook-v1', {}), 'items'), orgCheck: get('fn-orgcheck-v1', {}).done ? 1 : 0, career: count(get('fn-career-v1', {})), guide: get('fn-guide-v1', {}).q1 ? 1 : 0,
       dailyDays: dailyKeys.length, dailyPerfect: dailyKeys.filter(function (k) { return daily[k] && daily[k].s >= daily[k].of && daily[k].of > 0; }).length
     };
   }
@@ -47,6 +48,10 @@
     ['daily-1', 'Daily player', 'Played a daily challenge', 'D', function (s) { return s.dailyDays >= 1; }],
     ['daily-7', 'Seven dailies', 'Played the daily challenge on 7 different days', 'D7', function (s) { return s.dailyDays >= 7; }],
     ['daily-perfect', 'Perfect day', 'Got every daily question right', '3/3', function (s) { return s.dailyPerfect >= 1; }],
+    ['notes-5', 'Note taker', 'Saved 5 items to your notebook', 'N5', function (s) { return s.notes >= 5; }],
+    ['org-check', 'Org inspector', 'Finished the org health check', 'OC', function (s) { return s.orgCheck >= 1; }],
+    ['career-10', 'Career builder', 'Ticked 10 items in the career hub', 'CH', function (s) { return s.career >= 10; }],
+    ['cert-plan', 'Exam planner', 'Used the certification guide', 'CG', function (s) { return s.guide >= 1; }],
     ['all-rounder', 'All-rounder', 'Solved something in SOQL, Apex, formulas, the bug hunt and flows', '*', function (s) { return s.soql && s.apex && s.formula && s.bug && s.flow; }]
   ].map(function (b) { return { id: b[0], name: b[1], desc: b[2], mark: b[3], test: b[4] }; });
 

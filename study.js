@@ -72,7 +72,7 @@
       var NL = String.fromCharCode(10);
       var qt = item.querySelector('.qa-question').cloneNode(true);
       ['.qa-toggle', '.qa-check'].forEach(function(sel){ var n = qt.querySelector(sel); if(n) n.remove(); });
-      var qtext = qt.textContent.replace(/s+/g, ' ').trim();
+      var qtext = qt.textContent.replace(/\s+/g, ' ').trim();
       var rep = document.createElement('a');
       rep.className = 'report-link';
       rep.textContent = 'Report a problem with this answer';

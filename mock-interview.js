@@ -27,8 +27,8 @@
   function keyPoints(src) {
     var node = src.cloneNode(true); [].forEach.call(node.querySelectorAll('pre'), function (p) { p.remove(); });   // code samples are not key points
     var lis = node.querySelectorAll('li'), pts = [];
-    if (lis.length >= 2) { [].forEach.call(lis, function (li) { var t = li.textContent.replace(/s+/g, ' ').trim(); if (t.length >= 12) pts.push(t); }); }
-    else { var txt = node.textContent.replace(/s+/g, ' ').trim(), m = txt.match(/[^.!?]+[.!?]+/g) || []; m.forEach(function (x) { x = x.trim(); if (x.length >= 30) pts.push(x); }); }
+    if (lis.length >= 2) { [].forEach.call(lis, function (li) { var t = li.textContent.replace(/\s+/g, ' ').trim(); if (t.length >= 12) pts.push(t); }); }
+    else { var txt = node.textContent.replace(/\s+/g, ' ').trim(), m = txt.match(/.+?[.!?]+(?=\s|$)/g) || []; m.forEach(function (x) { x = x.trim(); if (x.length >= 30) pts.push(x); }); }
     return pts.slice(0, 5).map(function (p) { return p.length > 170 ? p.slice(0, 167) + '…' : p; });
   }
   function covered(point, typed) {

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salesforce AI and Agentforce hub: concepts, costs, security and news | ForceNotes</title>
+<meta name="description" content="A plain-English guide to Salesforce AI: what agents, topics, actions and grounding mean, plus our articles on costs, security, certifications and the latest announcements, grouped in one place.">
+<link rel="canonical" href="https://elkun477-svg.github.io/forcenotes/ai-hub.html">
+<meta property="og:title" content="Salesforce AI and Agentforce hub">
+<meta property="og:description" content="A plain-English guide to Salesforce AI: what agents, topics, actions and grounding mean, plus our articles on costs, security, certifications and the latest announcements, grouped in one place.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elkun477-svg.github.io/forcenotes/ai-hub.html">
+<meta property="og:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta property="og:site_name" content="ForceNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salesforce AI and Agentforce hub">
+<meta name="twitter:description" content="A plain-English guide to Salesforce AI: what agents, topics, actions and grounding mean, plus our articles on costs, security, certifications and the latest announcements, grouped in one place.">
+<meta name="twitter:image" content="https://elkun477-svg.github.io/forcenotes/og-image.png">
+<meta name="theme-color" content="#0B0E14">
+<script>try{if(localStorage.getItem("fn-theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json" data-fn="breadcrumb">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ForceNotes",
+      "item": "https://elkun477-svg.github.io/forcenotes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI and Agentforce hub",
+      "item": "https://elkun477-svg.github.io/forcenotes/ai-hub.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" data-fn="page">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Salesforce AI and Agentforce hub: concepts, costs, security and news",
+  "description": "A plain-English guide to Salesforce AI: what agents, topics, actions and grounding mean, plus our articles on costs, security, certifications and the latest announcements, grouped in one place.",
+  "url": "https://elkun477-svg.github.io/forcenotes/ai-hub.html",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Explainer and article collection",
+  "educationalUse": "practice",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Sayed Muneer Mohsin"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ForceNotes"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <a class="brand" href="index.html" aria-label="ForceNotes home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+        <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Learn<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="pillars.html"><strong>Core pillars</strong><span>Six topics, admin to architect</span></a>
+          <a href="roles.html"><strong>Role paths</strong><span>Admin, developer, architect and more</span></a>
+          <a href="roadmap.html"><strong>Study roadmap</strong><span>Three stages, in order</span></a>
+          <a href="how-records-connect.html"><strong>How records connect</strong><span>How records connect</span></a>
+          <a href="design-patterns.html"><strong>Design patterns</strong><span>Apex patterns and SOLID, runnable</span></a>
+          <a href="cheat-sheets.html"><strong>Cheat sheets</strong><span>Limits, SOQL, field types and Flow</span></a>
+          <a href="glossary.html"><strong>Glossary</strong><span>Salesforce terms in plain English</span></a>
+          <a href="career.html"><strong>Career hub</strong><span>Portfolio, resume and first 90 days</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Practice<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="interview-questions.html"><strong>Interview questions</strong><span>260+ Q&amp;As by level, flashcards</span></a>
+          <a href="certifications.html"><strong>Certification practice</strong><span>Mock exams for nine certifications</span></a>
+          <a href="cert-guide.html"><strong>Which cert next?</strong><span>A short quiz and exam comparison</span></a>
+          <a href="mock-interview.html"><strong>Mock interview</strong><span>Timed rounds you score yourself</span></a>
+          <a href="scenarios.html"><strong>Scenario walkthroughs</strong><span>Decide what you would do, with feedback</span></a>
+          <a href="daily-challenge.html"><strong>Daily challenge</strong><span>Three new questions every day</span></a>
+          <a href="study-plans.html"><strong>Study plans</strong><span>30-day and 6-week schedules</span></a>
+          <a href="progress.html"><strong>My progress</strong><span>Scores, weak spots, reviews due</span></a>
+          <a href="notebook.html"><strong>My notebook</strong><span>Saved pages, questions and notes</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Labs<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="sharing-simulator.html"><strong>Sharing simulator</strong><span>Who can see this record, and why?</span></a>
+          <a href="data-model-builder.html"><strong>Data model builder</strong><span>Pick the right relationship type</span></a>
+          <a href="flow-practice.html"><strong>Flow practice</strong><span>Read a flow, pick the right tool</span></a>
+          <a href="bug-hunt.html"><strong>Bug hunt</strong><span>Click the line with the bug</span></a>
+          <a href="org-check.html"><strong>Org health check</strong><span>Score an org and see what to fix</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Code<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="soql-practice.html"><strong>SOQL practice</strong><span>Run queries on sample data</span></a>
+          <a href="apex-practice.html"><strong>Apex practice</strong><span>Write and test code in the browser</span></a>
+          <a href="formula-practice.html"><strong>Formula practice</strong><span>Formulas and validation rules</span></a>
+          <a href="playground.html"><strong>Try it yourself</strong><span>Run HTML, CSS and JS in your browser</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false">Read<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <a href="study-notes.html"><strong>Study notes</strong><span>Short worked explanations</span></a>
+          <a href="trending-archive.html"><strong>Trending</strong><span>What's new in the ecosystem</span></a>
+          <a href="ai-hub.html"><strong>AI and Agentforce</strong><span>Concepts and articles in one place</span></a>
+          <a href="calendar.html"><strong>Calendar</strong><span>Release windows and deadlines</span></a>
+          <a href="release-notes.html"><strong>Release notes</strong><span>What changed, in plain English</span></a>
+          <a href="resources.html"><strong>Resources</strong><span>Official docs and learning sites</span></a>
+          <a href="subscribe.html"><strong>Subscribe</strong><span>One note a week</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="search-toggle" id="searchToggle" aria-label="Open search">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1.4"/><line x1="12" y1="12" x2="16" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="search-toggle theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3.4" stroke="currentColor" stroke-width="1.4"/><path d="M9 1.8V3.4M9 14.6V16.2M1.8 9H3.4M14.6 9H16.2M3.9 3.9L5 5M13 13L14.1 14.1M3.9 14.1L5 13M13 5L14.1 3.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 11.2A6 6 0 0 1 6.8 3.5A6 6 0 1 0 14.5 11.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary nav-cta" href="pillars.html">Start learning</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5H16M2 9H16M2 13.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="mobile-menu">
+      <span class="mobile-group">Learn</span>
+      <a href="pillars.html">Core pillars</a>
+      <a href="roles.html">Role paths</a>
+      <a href="roadmap.html">Study roadmap</a>
+      <a href="how-records-connect.html">How records connect</a>
+      <a href="design-patterns.html">Design patterns</a>
+      <a href="cheat-sheets.html">Cheat sheets</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="career.html">Career hub</a>
+      <span class="mobile-group">Practice</span>
+      <a href="interview-questions.html">Interview questions</a>
+      <a href="certifications.html">Certification practice</a>
+      <a href="cert-guide.html">Which cert next?</a>
+      <a href="mock-interview.html">Mock interview</a>
+      <a href="scenarios.html">Scenario walkthroughs</a>
+      <a href="daily-challenge.html">Daily challenge</a>
+      <a href="study-plans.html">Study plans</a>
+      <a href="progress.html">My progress</a>
+      <a href="notebook.html">My notebook</a>
+      <span class="mobile-group">Labs</span>
+      <a href="sharing-simulator.html">Sharing simulator</a>
+      <a href="data-model-builder.html">Data model builder</a>
+      <a href="flow-practice.html">Flow practice</a>
+      <a href="bug-hunt.html">Bug hunt</a>
+      <a href="org-check.html">Org health check</a>
+      <span class="mobile-group">Code</span>
+      <a href="soql-practice.html">SOQL practice</a>
+      <a href="apex-practice.html">Apex practice</a>
+      <a href="formula-practice.html">Formula practice</a>
+      <a href="playground.html">Try it yourself</a>
+      <span class="mobile-group">Read</span>
+      <a href="study-notes.html">Study notes</a>
+      <a href="trending-archive.html">Trending</a>
+      <a href="ai-hub.html">AI and Agentforce</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="resources.html">Resources</a>
+      <a href="subscribe.html">Subscribe</a>
+    </div>
+  </div>
+</header>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search ForceNotes..." aria-label="Search"/>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="breadcrumb"><a href="index.html">ForceNotes</a> <span class="crumb-sep">&rsaquo;</span> AI and Agentforce hub</div>
+
+  <section class="topic-hero">
+    <span class="eyebrow">Plain English</span>
+    <h1>AI and Agentforce hub</h1>
+    <p class="lede">The ideas behind Salesforce AI, explained without the marketing, and every ForceNotes article on the topic grouped by what you want to know.</p>
+  </section>
+
+  <div class="callout"><strong>Names change fast.</strong> Product names and prices in this area move often, so the concepts below are the part to learn. For the latest details, open the linked articles and the <a href="release-notes.html">release notes</a>, and check Salesforce’s own pages before you rely on anything.</div>
+
+  <div class="prose" style="max-width:760px;">
+    <h2 id="concepts">The ideas to know</h2>
+  </div>
+  <div class="hub-acc" style="max-width:760px;">
+    <details open><summary>Agent</summary><p>An AI helper that reads a request, decides what to do and can take actions in Salesforce or other systems, within limits you configure. The important word is <em>limits</em>: an agent can do only what you give it access to.</p></details>
+    <details><summary>Topic</summary><p>A job the agent is allowed to handle, such as "check an order status". Each topic has instructions and a set of actions, so the agent stays on task and does not wander.</p></details>
+    <details><summary>Action</summary><p>Something the agent can do: run a flow, call Apex, fill in a prompt template or call an API. Actions are where the real work happens, so they deserve the same care as any other automation.</p></details>
+    <details><summary>Instructions</summary><p>Plain-language rules that shape how an agent behaves, such as the tone to use and what to do when it is unsure. Treat them like code: write them clearly, test them and keep a record of changes.</p></details>
+    <details><summary>Grounding</summary><p>Giving the language model real facts from your org before it answers, so it replies from your data rather than from guesswork. Poor data in the org means poor answers out of the agent.</p></details>
+    <details><summary>Trust layer and guardrails</summary><p>Controls between your data and the language model, such as hiding sensitive values, filtering harmful output and keeping an audit trail. They reduce risk but do not replace good permissions.</p></details>
+    <details><summary>Prompt template</summary><p>A reusable prompt with merge fields that pull in record data. Changing the template changes every place that uses it, so version and test it.</p></details>
+    <details><summary>Permissions and identity</summary><p>An agent acts with some set of permissions, either its own or the user’s. Least privilege applies here exactly as it does for people: give the minimum access the job needs.</p></details>
+    <details><summary>Testing and monitoring</summary><p>Try an agent on a list of realistic requests, including awkward ones, before you switch it on. Afterwards, read real conversations to find the cases it handles badly.</p></details>
+  </div>
+  <div class="prose" style="max-width:760px;">
+    <p>Looking up a term? The <a href="glossary.html">glossary</a> has short definitions, and the <a href="interview-questions.html?q=agentforce">interview questions</a> include AI topics. The <a href="cert-guide.html">certification guide</a> compares the Agentforce Specialist exam with the others.</p>
+  </div>
+
+  <h2 class="hub-h2" id="agents-and-what-they-can-do">Agents and what they can do</h2>
+  <div class="archive-list">
+<a class="archive-item" href="trending-10.html">
+  <img src="trending-10-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">November 1, 2026</span>
+    <h3>Agentforce Is Switching Itself On. Here's What Admins Should Check</h3>
+    <p>With Winter '27, Salesforce is rolling Agentforce out to eligible existing orgs automatically. Here is what that means and what admins should review.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-16.html">
+  <img src="trending-16-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">November 3, 2026</span>
+    <h3>Meet Hunter, the Agentforce Agent That Works a Deal for Weeks</h3>
+    <p>Hunter, Salesforce's outbound sales agent, is the first to run on a long-horizon runtime that pursues goals over days and weeks, with GA planned for November 2026.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-43.html">
+  <img src="trending-43-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 1, 2026</span>
+    <h3>Agentforce Coworker Can Now Learn Your Routine Tasks With AI Skills</h3>
+    <p>AI Skills are now generally available in Agentforce Coworker, letting users save a routine task as reusable instructions, share it with teammates and run it with a slash command.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-33.html">
+  <img src="trending-33-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">November 25, 2026</span>
+    <h3>Agentforce Coworker Is Now Included in Starter and Pro Suite</h3>
+    <p>Salesforce now includes Agentforce Coworker in Starter Suite and Pro Suite at no extra cost, so small businesses get an AI assistant that works on their own CRM data.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-11.html">
+  <img src="trending-11-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">November 1, 2026</span>
+    <h3>GPT-4o Is Retiring, So Older Agentforce Agents Need a New Brain</h3>
+    <p>OpenAI is deprecating GPT-4o, the model behind the legacy Agentforce Builder reasoning engine. Admins can upgrade to the new builder or switch the model.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+  </div>
+
+  <h2 class="hub-h2" id="costs-billing-and-limits">Costs, billing and limits</h2>
+  <div class="archive-list">
+<a class="archive-item" href="trending-49.html">
+  <img src="trending-49-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 3, 2026</span>
+    <h3>Salesforce Publishes Its Price List for AI Agents in Your Org</h3>
+    <p>Salesforce has published how outside AI agents will be charged: personal agents are included with seats up to a monthly action allowance, enterprise agents pay per action, and existing personal agents must be registered by March 8, 2027.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-26.html">
+  <img src="trending-26-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">November 17, 2026</span>
+    <h3>Salesforce Will Bill Flex Credits When AI Agents Call Your Org</h3>
+    <p>Salesforce plans to meter successful AI agent calls through MCP or API as Headless Platform Interactions that draw down Flex Credits; the per-call rate is not yet published.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-59.html">
+  <img src="trending-59-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 6, 2026</span>
+    <h3>Salesforce Swaps Agentforce Revenue for 'Agentic Work Units' in Q3</h3>
+    <p>Salesforce's Q3 results showed $11.6 billion in revenue and 7.2 billion Agentic Work Units, but dropped the Agentforce revenue figure it reported in earlier quarters.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+  </div>
+
+  <h2 class="hub-h2" id="security-and-identity-for-agents">Security and identity for agents</h2>
+  <div class="archive-list">
+<a class="archive-item" href="trending-52.html">
+  <img src="trending-52-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 4, 2026</span>
+    <h3>Salesforce Gives AI Agents Their Own ID Badge and a Shared Memory</h3>
+    <p>Salesforce announced Agent Identity and Scoped Access, generally available December 8, so AI agents act under their own identity with limited permissions, while Agent Memory and Intelligent Context are available now.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+  </div>
+
+  <h2 class="hub-h2" id="ai-inside-other-tools">AI inside other tools</h2>
+  <div class="archive-list">
+<a class="archive-item" href="trending-48.html">
+  <img src="trending-48-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 3, 2026</span>
+    <h3>ChatGPTforce Brings Your Salesforce Data Into ChatGPT</h3>
+    <p>Salesforce and OpenAI announced ChatGPTforce, with an enhanced Salesforce plugin for ChatGPT now in beta that works only with the records each user is allowed to see.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-30.html">
+  <img src="trending-30-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">November 23, 2026</span>
+    <h3>Salesforce Moves Into Microsoft Copilot With Copilotforce</h3>
+    <p>At Microsoft Ignite, Salesforce and Microsoft announced Copilotforce: a Salesforce plugin for Copilot in preview, Sales Cloud in Teams in pilot and a zero-copy Data 360 and Fabric link.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-63.html">
+  <img src="trending-63-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 11, 2026</span>
+    <h3>Geminiforce Puts Salesforce, Slack and Tableau Inside Google's Gemini</h3>
+    <p>Salesforce and Google Cloud launched Geminiforce, with a beta of Salesforce in Gemini for drafting briefs and follow-ups from live CRM data, plus Slack and Tableau access inside Google's AI assistant.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-61.html">
+  <img src="trending-61-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 8, 2026</span>
+    <h3>Salesforce Plugs Into AWS Quick, With Tableau and Informatica Along</h3>
+    <p>A new beta plugin puts Sales Cloud data and actions inside Amazon's AWS Quick workspace, while Salesforce's Tableau and Informatica plugins for Quick are now generally available.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-60.html">
+  <img src="trending-60-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 7, 2026</span>
+    <h3>Salesforce Opens AIforce to Lovable, Gamma, Replit and More</h3>
+    <p>Salesforce is opening its AIforce tools to AI app makers such as Legora, Lovable, Gamma, Replit and Vercel, with its Salesforce MCP Server expected to be generally available this month.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+  </div>
+
+  <h2 class="hub-h2" id="skills-jobs-and-certifications">Skills, jobs and certifications</h2>
+  <div class="archive-list">
+<a class="archive-item" href="trending-45.html">
+  <img src="trending-45-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 2, 2026</span>
+    <h3>Salesforce Launches an AIforce Foundations Certification for $39</h3>
+    <p>Salesforce has announced AIforce Foundations, an entry-level certification on the Headless Toolkit, AI Skills, Slack and Agentforce Coworker, priced at $39 until March 31, 2027.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-54.html">
+  <img src="trending-54-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 5, 2026</span>
+    <h3>Claude Code Overtakes Copilot Among Salesforce Developers</h3>
+    <p>A new Salesforce Ben developer survey finds 55% of Salesforce developers now use Claude Code, up from 17% a year ago, while technical debt remains their top challenge.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-2.html">
+  <img src="trending-2-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">September 19, 2026</span>
+    <h3>Salesforce Says AI Replaces the UI. Should You Panic?</h3>
+    <p>At Dreamforce '26, Salesforce unveiled AIforce. Here's what it actually is for admins and developers, minus the keynote theatrics.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-4.html">
+  <img src="trending-4-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">September 19, 2026</span>
+    <h3>Admin or Developer? In 2026, the Line Just Got Blurrier</h3>
+    <p>The classic Salesforce career fork is getting harder to answer cleanly — and that's good news for almost everyone in the ecosystem.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+  </div>
+
+  <h2 class="hub-h2" id="more">More on AI</h2>
+  <p class="lab-note">This list fills itself from new articles whose titles mention AI.</p>
+  <div class="archive-list">
+<a class="archive-item" href="trending-64.html">
+  <img src="trending-64-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 11, 2026</span>
+    <h3>Salesforce Releases a Free Voice Model That Acts on What You Say</h3>
+    <p>Salesforce released SOV-Omni-1-Mini, an open-weight, English-only voice model that turns spoken requests into text or tool calls and can be run on your own servers.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-62.html">
+  <img src="trending-62-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 8, 2026</span>
+    <h3>Slack Can Now Keep Its AI Thinking Inside the EU</h3>
+    <p>Business+ and Enterprise+ customers can now ask Slack to process prompts and responses for its built-in AI inside the EU, an opt-in setting that is separate from data residency.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-55.html">
+  <img src="trending-55-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 5, 2026</span>
+    <h3>AI Agents Influenced $77.5 Billion of Cyber Week Shopping</h3>
+    <p>Salesforce's Cyber Week 2026 results say AI and agents influenced $77.5 billion of a record $352.4 billion in global online sales, slightly above its forecast.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-47.html">
+  <img src="trending-47-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 2, 2026</span>
+    <h3>Missionforce Foundry Lets Governments Train AI Behind Their Own Walls</h3>
+    <p>Salesforce launched Missionforce Foundry, a sovereign platform where government and regulated organisations build agents and train their own AI models inside their own security boundary, even air-gapped.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-46.html">
+  <img src="trending-46-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">December 2, 2026</span>
+    <h3>Three New Agentforce Helpers Take On Nonprofit Fundraising</h3>
+    <p>Salesforce has made three fundraising agents generally available for nonprofits: a donor engagement agent, a 24/7 donor support agent and an applicant and grantee support agent.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-34.html">
+  <img src="trending-34-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">November 25, 2026</span>
+    <h3>AI Is Expected to Influence $75.8 Billion of Cyber Week Shopping</h3>
+    <p>Salesforce forecasts $357 billion in global Cyber Week online sales, with $75.8 billion, about 21%, influenced by AI recommendations and shopping agents.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-32.html">
+  <img src="trending-32-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">November 23, 2026</span>
+    <h3>Salesforce Gets a US Government Badge to Sell AI Abroad</h3>
+    <p>Salesforce will anchor one of 33 consortia picked for the US Commerce Department's American AI Exports Program, which lets trade officials pitch its package to buyers abroad.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+<a class="archive-item" href="trending-27.html">
+  <img src="trending-27-cover.svg" alt="" loading="lazy"/>
+  <div class="archive-item-body">
+    <span class="archive-date">November 18, 2026</span>
+    <h3>Salesforce Is Buying Listen Labs to Put AI Customer Researchers in the CRM</h3>
+    <p>Salesforce signed a deal to acquire Listen Labs, whose AI agents design and run customer research; terms are undisclosed and the deal is expected to close in Q4 of fiscal 2027.</p>
+    <span class="archive-read">Read the article &rarr;</span>
+  </div>
+</a>
+  </div>
+
+  <nav class="pillar-nav">
+    <a href="index.html">&larr; Back to ForceNotes</a>
+    <a class="next" href="release-notes.html">Release notes &rarr;</a>
+  </nav>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="27" height="23" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+          <circle cx="7.2" cy="9.2" r="1.15" fill="var(--coral)"/><circle cx="10.6" cy="9.2" r="1.15" fill="var(--gold)"/><circle cx="14" cy="9.2" r="1.15" fill="var(--accent)"/>
+          <path d="M8 15.2L11.6 18.4L8 21.6" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20.2 13.6L16.6 19.2H20.8L18.2 24.4" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+          <span class="brand-name">Force<span class="brand-accent">Notes</span><span class="brand-cursor" aria-hidden="true">_</span></span>
+        </div>
+        <p>An independently owned and written study blog covering Salesforce platform fundamentals. Not affiliated with, endorsed by, or sponsored by Salesforce.com.</p>
+        <div class="foot-author">
+          <span class="author-name">Sayed Muneer Mohsin</span>
+          <span class="author-title">Founder &middot; Salesforce Enthusiast</span>
+          <div class="author-links">
+            <a href="https://www.salesforce.com/trailblazer/msayedmuneer" target="_blank" rel="noopener">Trailblazer</a>
+            <a href="https://www.linkedin.com/in/sayed-mohsin-7923a09b/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Learn</h4>
+        <a href="pillars.html">Core pillars</a>
+        <a href="roles.html">Role paths</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="how-records-connect.html">How records connect</a>
+        <a href="design-patterns.html">Design patterns</a>
+        <a href="cheat-sheets.html">Cheat sheets</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="career.html">Career hub</a>
+      </div>
+      <div class="foot-col">
+        <h4>Practice</h4>
+        <a href="interview-questions.html">Interview questions</a>
+        <a href="certifications.html">Certification practice</a>
+        <a href="cert-guide.html">Which cert next?</a>
+        <a href="mock-interview.html">Mock interview</a>
+        <a href="scenarios.html">Scenario walkthroughs</a>
+        <a href="daily-challenge.html">Daily challenge</a>
+        <a href="study-plans.html">Study plans</a>
+        <a href="progress.html">My progress</a>
+        <a href="notebook.html">My notebook</a>
+      </div>
+      <div class="foot-col">
+        <h4>Labs</h4>
+        <a href="sharing-simulator.html">Sharing simulator</a>
+        <a href="data-model-builder.html">Data model builder</a>
+        <a href="flow-practice.html">Flow practice</a>
+        <a href="bug-hunt.html">Bug hunt</a>
+        <a href="org-check.html">Org health check</a>
+        <h4 class="foot-sub">Code</h4>
+        <a href="soql-practice.html">SOQL practice</a>
+        <a href="apex-practice.html">Apex practice</a>
+        <a href="formula-practice.html">Formula practice</a>
+        <a href="playground.html">Try it yourself</a>
+      </div>
+      <div class="foot-col">
+        <h4>Read</h4>
+        <a href="study-notes.html">Study notes</a>
+        <a href="trending-archive.html">Trending</a>
+        <a href="ai-hub.html">AI and Agentforce</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="release-notes.html">Release notes</a>
+        <a href="resources.html">Resources</a>
+        <a href="subscribe.html">Subscribe</a>
+        <h4 class="foot-sub">Tracks</h4>
+        <a href="platform-crm-basics.html">Administrator</a>
+        <a href="automation.html">App Builder</a>
+        <a href="apex-development.html">Developer</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 ForceNotes. Independently written and maintained.</span>
+      <span>"Salesforce" is a trademark of Salesforce, Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site-config.js"></script>
+<script src="script.js"></script>
+<script src="assistant.js"></script>
+<script src="streak.js"></script>
+<script src="badges.js"></script>
+<script src="notebook.js"></script>
+<script src="terms.js"></script>
+</body>
+</html>
