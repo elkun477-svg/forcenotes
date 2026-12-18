@@ -166,6 +166,7 @@ var SEARCH_INDEX = [
   {title:"Slack Can Now Keep Its AI Thinking Inside the EU", page:"Trending", url:"trending-62.html"},
   {title:"Geminiforce Puts Salesforce, Slack and Tableau Inside Google's Gemini", page:"Trending", url:"trending-63.html"},
   {title:"Salesforce Releases a Free Voice Model That Acts on What You Say", page:"Trending", url:"trending-64.html"},
+  {title:"Salesforce for Outlook Retires on January 30. Check Who Still Uses It", page:"Trending", url:"trending-65.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
