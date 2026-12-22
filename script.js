@@ -167,6 +167,8 @@ var SEARCH_INDEX = [
   {title:"Geminiforce Puts Salesforce, Slack and Tableau Inside Google's Gemini", page:"Trending", url:"trending-63.html"},
   {title:"Salesforce Releases a Free Voice Model That Acts on What You Say", page:"Trending", url:"trending-64.html"},
   {title:"Salesforce for Outlook Retires on January 30. Check Who Still Uses It", page:"Trending", url:"trending-65.html"},
+  {title:"Spring '27 Release Notes Are Out: Flow Gets Monthly and Yearly Schedules", page:"Trending", url:"trending-66.html"},
+  {title:"Salesforce Reportedly in Talks to Buy AI Security Startup Noma", page:"Trending", url:"trending-67.html"},
   {title:"Platform & CRM basics", page:"Pillar", url:"platform-crm-basics.html"},
   {title:"Data model & relationships", page:"Pillar", url:"data-model-relationships.html"},
   {title:"Security & sharing model", page:"Pillar", url:"security-sharing.html"},
